@@ -1,0 +1,7 @@
+# Python / API
+.venv/
+.venv-api/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env

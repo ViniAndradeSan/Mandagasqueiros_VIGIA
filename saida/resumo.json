@@ -1,0 +1,16 @@
+{
+  "video": "ine.mp4",
+  "frames": 364,
+  "alertas_criticos": 0,
+  "fps_medio": 4.9,
+  "pct_indeterminado": 0.0,
+  "pct_aproximado": 0.0,
+  "angulo_max_observado_deg": 5.9,
+  "cobertura_balanco_pct": 100.0,
+  "escala_px_por_m": 27.3,
+  "escala_fonte": "homography_local_scale",
+  "modelo": "yolo26x.pt",
+  "imgsz": 928,
+  "largura_carga_m": 1.5,
+  "video_processado": "C:\\Users\\vinic\\OneDrive\\\u00c1rea de Trabalho\\Projector\\saida\\ine_processado.mp4"
+}

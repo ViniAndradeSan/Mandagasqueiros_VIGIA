@@ -1,0 +1,20 @@
+{
+  "video": "C:/Users/vinic/OneDrive/Área de Trabalho/Projector/ine.mp4",
+  "modelo": "yolo26x.pt",
+  "imgsz": "928",
+  "device": "auto",
+  "ref_w": "4.0",
+  "ref_h": "6.0",
+  "larg": "1.5",
+  "aruco_lado": "0.15",
+  "lente": "nenhuma",
+  "opt": {
+    "aruco": false,
+    "reusar": false,
+    "grade": false,
+    "mov": false,
+    "icada": false,
+    "dump": false,
+    "cliente": true
+  }
+}

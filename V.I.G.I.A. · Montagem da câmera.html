@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V.I.G.I.A. · Montagem da câmera</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--tx:#14181f;--mut:#5a6270;--bd:#d9d6cc;--ok:#188a4a;--wa:#b87800;--ko:#c93a34;--ac:#e8730c;--cam:#2563eb;--floor:#e7e3d8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1318;--card:#171c23;--tx:#e8eaee;--mut:#9aa3b0;--bd:#2a313b;--ok:#3ecf7e;--wa:#f0b429;--ko:#ff6b63;--floor:#222a33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1318;--card:#171c23;--tx:#e8eaee;--mut:#9aa3b0;--bd:#2a313b;--ok:#3ecf7e;--wa:#f0b429;--ko:#ff6b63;--floor:#222a33;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:21px;margin:4px 0 2px}h2{font-size:14px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+p.sub{margin:0 0 14px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-bottom:8px;font-size:14px}.ctl input[type=range]{grid-column:1/3;width:100%;accent-color:var(--ac)}
+.ctl b{font-variant-numeric:tabular-nums}
+select,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 10px}button{cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.verdict{display:flex;gap:10px;align-items:center;font-weight:600;font-size:16px}
+.badge{display:inline-block;min-width:74px;text-align:center;padding:2px 8px;border-radius:99px;font-size:13px;font-weight:700;border:1.5px solid currentColor}
+.l2{color:var(--ok)}.l1{color:var(--wa)}.l0{color:var(--ko)}
+.chk{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;padding:8px 0;border-top:1px solid var(--bd);font-size:14px}.chk:first-of-type{border-top:0}
+.chk small{display:block;color:var(--mut)}
+svg,canvas{width:100%;height:auto;display:block}
+.wrap{overflow-x:auto}
+ul{margin:6px 0 0;padding-left:18px}li{margin:3px 0}
+.note{font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>Como montar a câmera para a calibração</h1>
+<p class="sub">Mexa nos controles e veja o que o celular enxerga. A câmera <b>não funciona em qualquer distância</b>: marcadores no chão ficam achatados com a distância, e quem manda é a altura.</p>
+
+<div class="card"><h2>Controles</h2><div class="grid" id="ctls"></div>
+<div class="row"><label>Resolução <select id="res"><option>1280x720</option><option selected>1920x1080</option><option>3840x2160</option></select></label>
+<label>imgsz do YOLO <select id="imgsz"><option selected>480</option><option>640</option><option>928</option></select></label></div>
+<div class="row"><button id="b70">FOV celular 1x (≈70°)</button><button id="b110">FOV ultra-wide (≈110°)</button><button id="bc">Centralizar o retângulo no quadro</button></div>
+<div class="note">O FOV real varia por celular e por modo de vídeo (estabilização corta e muda o FOV). Meça o seu, por exemplo com o GeoCalib.</div></div>
+
+<div class="card"><div class="verdict" id="verdict"></div><div id="checks"></div></div>
+
+<div class="card"><h2>Distância boa para este conjunto (altura, inclinação, FOV, marcador)</h2>
+<canvas id="bar" width="900" height="70"></canvas><div class="note" id="bartxt"></div></div>
+
+<div class="grid">
+<div class="card"><h2>O que o celular vê</h2><canvas id="cv" width="640" height="360"></canvas></div>
+<div class="card"><h2>Vista de cima</h2><div class="wrap" id="top"></div></div>
+</div>
+<div class="card"><h2>Vista de lado (altura e ângulo)</h2><div class="wrap" id="side"></div></div>
+
+<div class="card"><h2>Regras práticas</h2><ul>
+<li>Câmera <b>alta</b> ajuda mais que câmera perto: quanto mais baixa, mais os marcadores do fundo viram faixas finas.</li>
+<li>Lente principal 1x, sem zoom, <b>estabilização desligada</b>, mesma resolução da calibração.</li>
+<li>Se o fundo falhar: suba a câmera, reduza o comprimento do retângulo, imprima marcadores maiores (A3) ou aproxime a câmera.</li>
+<li>Sempre confirme no <code>aruco_check.jpg</code> e na grade (tecla G).</li></ul>
+<p class="note">Geometria exata (câmera pinhole, sem distorção). Os limites de aprovação (4 px por célula do marcador, pessoa de 40 px no tamanho do modelo, 3 cm por pixel) são estimativas conservadoras, <b>não foram medidos</b> com o seu celular. Use como guia e valide no teste real.</p></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),rad=d=>d*Math.PI/180;
+const P={h:2.5,tilt:32,fov:70,D:2,RW:3,RL:4,S:0.25,res:"1920x1080",imgsz:480};
+const SPEC=[["h","Altura da câmera (m)",0.5,6,0.1],["tilt","Inclinação para baixo (°)",0,80,1],["fov","FOV horizontal (°)",50,120,1],["D","Distância até a borda próxima do retângulo (m)",0.5,15,0.1],["RW","Retângulo: largura (m)",1,10,0.1],["RL","Retângulo: comprimento (m)",1,12,0.1],["S","Lado do marcador impresso (m)",0.08,0.5,0.01]];
+const nf=(n,d=1)=>n.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const LVT=["FALHA","NO LIMITE","OK"],LVI=["✗","!","✓"];
+SPEC.forEach(([k,l,a,b,s])=>{const d=document.createElement("div");d.className="ctl";d.innerHTML=`<span>${l}</span><b id="v_${k}"></b><input type="range" id="r_${k}" min="${a}" max="${b}" step="${s}" value="${P[k]}">`;$("ctls").appendChild(d);$("r_"+k).oninput=e=>{P[k]=+e.target.value;render()}});
+$("res").onchange=e=>{P.res=e.target.value;render()};$("imgsz").onchange=e=>{P.imgsz=+e.target.value;render()};
+$("b70").onclick=()=>{P.fov=70;sync();render()};$("b110").onclick=()=>{P.fov=110;sync();render()};
+$("bc").onclick=()=>{P.tilt=Math.round(Math.atan(P.h/(P.D+P.RL/2))*180/Math.PI);sync();render()};
+function sync(){SPEC.forEach(([k])=>$("r_"+k).value=P[k])}
+function cam(q){const[W,H]=q.res.split("x").map(Number);return{W,H,f:(W/2)/Math.tan(rad(q.fov)/2),t:rad(q.tilt),h:q.h}}
+function proj(c,x,y,z){const vz=z-c.h,zc=x*Math.cos(c.t)-vz*Math.sin(c.t),yc=x*Math.sin(c.t)+vz*Math.cos(c.t);if(zc<=0.05)return null;return{u:c.W/2+c.f*y/zc,v:c.H/2-c.f*yc/zc,zc}}
+const dist=(a,b)=>Math.hypot(a.u-b.u,a.v-b.v);
+function layout(q){const{D,RW,RL,S}=q,y0=-RW/2,y1=RW/2-S,x1=D+RL-S;return[[D,y0],[D,y1],[x1,y0],[x1,y1]]}
+function evalP(q){const c=cam(q),mk=layout(q).map(([x,y])=>{const pts=[[x,y],[x,y+q.S],[x+q.S,y+q.S],[x+q.S,y]].map(([a,b])=>proj(c,a,b,0));
+ if(pts.some(p=>!p||p.u<c.W*.01||p.u>c.W*.99||p.v<c.H*.01||p.v>c.H*.99))return{pts,minpx:0,cell:0,lv:0,fora:true};
+ const w=(dist(pts[0],pts[1])+dist(pts[2],pts[3]))/2,d=(dist(pts[1],pts[2])+dist(pts[3],pts[0]))/2,m=Math.min(w,d),cell=m/6;return{pts,minpx:m,cell,lv:cell>=4?2:cell>=2.5?1:0}});
+ const xf=q.D+q.RL,f0=proj(c,xf,0,0),hd=proj(c,xf,0,1.7);let person={px:0,model:0,lv:0};
+ if(f0&&hd&&f0.v<=c.H&&f0.v>=0){const px=Math.abs(f0.v-hd.v),md=px*q.imgsz/Math.max(c.W,c.H);person={px,model:md,lv:md>=40?2:md>=25?1:0}}
+ const a=proj(c,xf,0,0),b=proj(c,xf-.5,0,0);let cm=99,elv=0;if(a&&b){const ppm=Math.abs(b.v-a.v)/.5;cm=ppm>0?100/ppm:99;elv=cm<=3?2:cm<=6?1:0}
+ const lv=Math.min(...mk.map(m=>m.lv),person.lv,elv);return{c,mk,person,cm,elv,lv,hor:q.tilt-Math.atan(Math.tan(rad(q.fov)/2)*c.H/c.W)*180/Math.PI<=0}}
+function render(){try{draw()}catch(e){$("verdict").textContent="Erro: "+e.message}}
+function draw(){SPEC.forEach(([k])=>$("v_"+k).textContent=nf(P[k],k==="S"?2:1)+(k==="tilt"||k==="fov"?"°":" m"));
+ const r=evalP(P),mkMin=r.mk.reduce((a,m)=>m.minpx<a.minpx||a.minpx<0?m:a,{minpx:-1}),worst=r.mk.reduce((a,m)=>m.lv<a.lv?m:a,r.mk[0]);
+ $("verdict").innerHTML=`<span class="badge l${r.lv}">${LVI[r.lv]} ${LVT[r.lv]}</span><span>${["Com esta montagem a calibração por marcadores tende a falhar.","Funciona no limite: pode falhar com ruído, desfoque ou compressão.","Montagem boa para a calibração, segundo as regras práticas."][r.lv]}</span>`;
+ const rows=[[worst.lv,"Os 4 marcadores aparecem e dá para decodificar",worst.fora?"Algum marcador sai do quadro: ajuste inclinação, distância ou FOV.":`Pior marcador: ${nf(worst.minpx,0)} px no lado menor (${nf(worst.cell,1)} px por célula; bom é a partir de 4).`],
+ [r.person.lv,"Pessoa no fundo da área é detectável pelo YOLO",`Uma pessoa de 1,7 m no fundo: ~${nf(r.person.px,0)} px no vídeo, ~${nf(r.person.model,0)} px no tamanho do modelo (bom é a partir de 40).`],
+ [r.elv,"Precisão da escala no fundo",`1 pixel de erro no fundo vale ~${nf(r.cm,1)} cm (bom é até 3 cm).`],
+ [r.hor?1:2,"Horizonte no quadro",r.hor?"O horizonte aparece: sobra céu e o chão perde resolução. Incline mais para baixo.":"O quadro mostra só o chão."]];
+ $("checks").innerHTML=rows.map(([l,t,s])=>`<div class="chk"><span class="badge l${l}">${LVI[l]} ${LVT[l]}</span><div><b>${t}</b><small>${s}</small></div></div>`).join("");
+ // faixa de distancia boa
+ const cv=$("bar"),g=cv.getContext("2d"),N=160,W=cv.width,seg=W/N,res=[];for(let i=0;i<N;i++){const D=0.3+i*0.1;res.push(evalP({...P,D}).lv)}
+ g.clearRect(0,0,W,70);res.forEach((l,i)=>{g.fillStyle=[css("--ko"),css("--wa"),css("--ok")][l];g.fillRect(i*seg,10,seg+.5,30)});
+ g.fillStyle=css("--tx");g.font="13px system-ui";for(let m=1;m<=15;m+=2){const x=(m-0.3)/0.1*seg;g.fillRect(x,40,1,6);g.fillText(m+" m",x-10,60)}
+ const xc=(P.D-0.3)/0.1*seg;g.fillStyle=css("--cam");g.fillRect(xc-2,2,4,44);
+ const rg=[];let s=-1;res.forEach((l,i)=>{if(l===2&&s<0)s=i;if((l!==2||i===N-1)&&s>=0){rg.push([0.3+s*0.1,0.3+(l===2?i:i-1)*0.1]);s=-1}});
+ let hmin=null;for(let h=0.8;h<=6;h+=0.1){const q={...P,h,tilt:Math.round(Math.atan(h/(P.D+P.RL/2))*180/Math.PI)};if(evalP(q).lv===2){hmin=h;break}}
+ $("bartxt").innerHTML=(rg.length?`Verde (distância da câmera até a borda próxima do retângulo): <b>${rg.map(([a,b])=>nf(a)+" a "+nf(b)+" m").join(" e ")}</b>. Fora disso falha ou fica no limite. `:`<b>Nenhuma distância boa</b> com esses valores: mude altura, inclinação, FOV ou o marcador. `)+(hmin?`Com esta distância e o retângulo centralizado, a altura mínima boa é de ~${nf(hmin)} m.`:`Mesmo com a câmera até 6 m e o retângulo centralizado não fica bom: reduza o retângulo ou aumente o marcador.`)+" A barra azul é a sua posição atual.";
+ // o que o celular ve
+ const c=r.c,v=$("cv");v.height=Math.round(v.width*c.H/c.W);const k=v.width/c.W,x=v.getContext("2d");x.clearRect(0,0,v.width,v.height);x.fillStyle=css("--floor");x.fillRect(0,0,v.width,v.height);
+ const hz=c.H/2-c.f*Math.tan(c.t);if(hz>0&&hz<c.H){x.fillStyle="rgba(120,160,220,.25)";x.fillRect(0,0,v.width,hz*k);x.fillStyle=css("--mut");x.font="12px system-ui";x.fillText("horizonte",6,hz*k-4)}
+ const poly=(pts,fill,line)=>{if(pts.some(p=>!p))return;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p.u*k,p.v*k):x.moveTo(p.u*k,p.v*k));x.closePath();if(fill){x.fillStyle=fill;x.fill()}if(line){x.strokeStyle=line;x.lineWidth=2;x.stroke()}};
+ const RWh=P.RW/2;poly([[P.D,-RWh],[P.D,RWh],[P.D+P.RL,RWh],[P.D+P.RL,-RWh]].map(([a,b])=>proj(c,a,b,0)),"rgba(232,115,12,.12)",css("--ac"));
+ r.mk.forEach(m=>poly(m.pts,[css("--ko"),css("--wa"),css("--ok")][m.lv],null));
+ const f0=proj(c,P.D+P.RL,0,0),hd=proj(c,P.D+P.RL,0,1.7);if(f0&&hd){x.strokeStyle=css("--cam");x.lineWidth=4;x.beginPath();x.moveTo(f0.u*k,f0.v*k);x.lineTo(hd.u*k,hd.v*k);x.stroke()}
+ x.strokeStyle=css("--tx");x.lineWidth=2;x.strokeRect(1,1,v.width-2,v.height-2);
+ // vista de cima
+ const xm=Math.max(P.D+P.RL+1.5,6),lat=Math.max(P.RW/2+1,xm*0.45),sc=Math.min(300/(2*lat),270/xm),ox=160,oy=290,X=y=>ox+y*sc,Y=xx=>oy-xx*sc;
+ const fp=[[0,0],[c.W,0],[c.W,c.H],[0,c.H]].map(([u,w])=>{const xc2=(u-c.W/2)/c.f,yd=(w-c.H/2)/c.f,dx=Math.cos(c.t)-yd*Math.sin(c.t),dz=-Math.sin(c.t)-yd*Math.cos(c.t);if(dz<0){const L=P.h/-dz;return[Math.min(L*dx,xm),L*xc2*Math.min(1,xm/Math.max(L*dx,.01))]}return[xm,xm*xc2/Math.max(dx,.1)]});
+ const sq=(m,l)=>`<rect x="${X(m[1])}" y="${Y(m[0]+P.S)}" width="${P.S*sc}" height="${P.S*sc}" fill="${[css("--ko"),css("--wa"),css("--ok")][l]}"/>`;
+ $("top").innerHTML=`<svg viewBox="0 0 320 300" role="img" aria-label="Vista de cima"><polygon points="${fp.map(p=>X(p[1])+","+Y(p[0])).join(" ")}" fill="${css("--cam")}" opacity=".13" stroke="${css("--cam")}" stroke-dasharray="4 3"/><rect x="${X(-RWh)}" y="${Y(P.D+P.RL)}" width="${P.RW*sc}" height="${P.RL*sc}" fill="none" stroke="${css("--ac")}" stroke-width="2"/>${layout(P).map((m,i)=>sq(m,r.mk[i].lv)).join("")}<circle cx="${X(0)}" cy="${Y(P.D+P.RL)}" r="5" fill="${css("--cam")}"/><circle cx="${X(0)}" cy="${Y(0)}" r="7" fill="${css("--tx")}"/><text x="${X(0)+10}" y="${Y(0)+4}" fill="${css("--tx")}" font-size="12">câmera</text><text x="${X(RWh)+6}" y="${Y(P.D+P.RL/2)}" fill="${css("--mut")}" font-size="12">${nf(P.RW)} × ${nf(P.RL)} m</text></svg>`;
+ // vista de lado
+ const xs=Math.max(P.D+P.RL+1.5,6),zs=Math.max(P.h+.7,2.4),s2=Math.min(600/xs,215/zs),a0=20,b0=240,SX=xx=>a0+xx*s2,SY=z=>b0-z*s2,fov_v=Math.atan(Math.tan(rad(P.fov)/2)*c.H/c.W)*180/Math.PI;
+ const end=ang=>{const a=rad(ang);const xx=a>0.001?Math.min(xs,P.h/Math.tan(a)):xs;return[xx,P.h-xx*Math.tan(a)]},e1=end(P.tilt-fov_v),e2=end(P.tilt+fov_v);
+ const near=P.h/Math.tan(rad(Math.min(P.tilt+fov_v,89.5))),lvN=Math.min(r.mk[0].lv,r.mk[1].lv),lvF=Math.min(r.mk[2].lv,r.mk[3].lv),col=l=>[css("--ko"),css("--wa"),css("--ok")][l];
+ $("side").innerHTML=`<svg viewBox="0 0 640 260" role="img" aria-label="Vista de lado" style="min-width:520px"><polygon points="${SX(0)},${SY(P.h)} ${SX(e1[0])},${SY(e1[1])} ${SX(e2[0])},${SY(e2[1])}" fill="${css("--cam")}" opacity=".13"/><line x1="${SX(0)}" y1="${SY(P.h)}" x2="${SX(e1[0])}" y2="${SY(e1[1])}" stroke="${css("--cam")}" stroke-dasharray="5 4"/><line x1="${SX(0)}" y1="${SY(P.h)}" x2="${SX(e2[0])}" y2="${SY(e2[1])}" stroke="${css("--cam")}" stroke-dasharray="5 4"/><line x1="${a0-10}" y1="${b0}" x2="630" y2="${b0}" stroke="${css("--mut")}" stroke-width="2"/><line x1="${SX(near)}" y1="${b0+6}" x2="${SX(Math.min(e1[1]<=0?e1[0]:xs,xs))}" y2="${b0+6}" stroke="${css("--cam")}" stroke-width="4"/><line x1="${SX(P.D)}" y1="${b0-4}" x2="${SX(P.D+P.RL)}" y2="${b0-4}" stroke="${css("--ac")}" stroke-width="4"/><line x1="${SX(P.D)}" y1="${b0-8}" x2="${SX(P.D+P.S)}" y2="${b0-8}" stroke="${col(lvN)}" stroke-width="5"/><line x1="${SX(P.D+P.RL-P.S)}" y1="${b0-8}" x2="${SX(P.D+P.RL)}" y2="${b0-8}" stroke="${col(lvF)}" stroke-width="5"/><line x1="${SX(P.D+P.RL)}" y1="${b0}" x2="${SX(P.D+P.RL)}" y2="${SY(1.7)}" stroke="${css("--tx")}" stroke-width="3"/><circle cx="${SX(P.D+P.RL)}" cy="${SY(1.7)-4}" r="4" fill="${css("--tx")}"/><line x1="${SX(0)}" y1="${SY(P.h)}" x2="${SX(0)}" y2="${b0}" stroke="${css("--tx")}" stroke-width="3"/><circle cx="${SX(0)}" cy="${SY(P.h)}" r="7" fill="${css("--tx")}"/><text x="${SX(0)+10}" y="${(SY(P.h)+b0)/2}" fill="${css("--tx")}" font-size="12">altura ${nf(P.h)} m</text><text x="${SX(0)+14}" y="${SY(P.h)-8}" fill="${css("--cam")}" font-size="12">inclinação ${nf(P.tilt,0)}°</text><text x="${SX(P.D)}" y="${b0+24}" fill="${css("--ac")}" font-size="12">${nf(P.D)} m até o retângulo · comprimento ${nf(P.RL)} m</text><text x="${SX(P.D+P.RL)+8}" y="${SY(1.7)+4}" fill="${css("--tx")}" font-size="12">pessoa 1,7 m</text></svg>`}
+render();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
+</script>
+</body>
+</html>
