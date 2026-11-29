@@ -1,0 +1,7 @@
+{
+  "video": "simulacao.mp4", "frames": 31, "alertas_criticos": 1,
+  "fps_medio": 10.0, "pct_indeterminado": 0.0, "pct_aproximado": 0.0,
+  "angulo_max_observado_deg": 5.9, "cobertura_balanco_pct": 100.0,
+  "escala_px_por_m": 27.3, "escala_fonte": "homography_local_scale",
+  "modelo": "modelo-simulado.pt", "imgsz": 928, "largura_carga_m": 1.5
+}

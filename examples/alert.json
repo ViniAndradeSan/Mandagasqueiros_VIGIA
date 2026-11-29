@@ -1,0 +1,14 @@
+{
+  "frame_id": 30,
+  "timestamp_ms": 1000,
+  "person_ids": [3],
+  "level": "red",
+  "assessment": "homography_2d",
+  "approximate": false,
+  "scale": {"person_height_px": 75.0, "source": "homography_local_scale"},
+  "swing_radius_m": 2.4,
+  "load_moving": true,
+  "unassessed_people": 1,
+  "signals": ["strong_sway"],
+  "clip": "saida/clipes/alerta_01_t1.0s.mp4"
+}

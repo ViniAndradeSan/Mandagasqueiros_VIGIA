@@ -1,0 +1,5 @@
+# Use o ambiente do motor. Para GPU, instale PyTorch CUDA adequado primeiro (iniciar.bat).
+ultralytics
+opencv-contrib-python
+shapely
+numpy

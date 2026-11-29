@@ -17,7 +17,7 @@ def test_openapi_contract():
     response = client.get("/openapi.json")
     assert response.status_code == 200
     schema = response.json()
-    assert schema["info"]["version"] == "0.1.0"
+    assert schema["info"]["version"] == "0.4.0"
     assert "get" in schema["paths"]["/api/v1/health"]
 
 

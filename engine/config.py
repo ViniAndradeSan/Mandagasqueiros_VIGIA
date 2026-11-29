@@ -1,0 +1,37 @@
+import math
+import cv2
+
+ANGULO_MAX_GRAUS = 20.0                 # pior caso assumido de balanco
+SIN_MAX = math.sin(math.radians(ANGULO_MAX_GRAUS))
+ALTURA_PESSOA_M = 1.75                  # regua humana para escala vertical
+MARGEM_AMARELA_M = 2.0                  # margem da zona amarela (metros reais)
+RAIO_PESSOA_M = 0.35                    # "pegada" da pessoa no chao
+T_ANTECIPA_S = 1.0                      # zona avanca na direcao do movimento: velocidade x este tempo
+D_ANTECIPA_MAX_M = 2.0                  # ... limitado a esta distancia (m)
+LIM_CHAO_M = 300.0                      # limite de distancia no chao (evita infinitos da homografia)
+
+# Regras temporais de alerta (dwell time, graca, cooldown e movimento)
+T_ALERTA_S = 1.0                        # tempo continuo na zona vermelha para disparar
+T_GRACA_S = 0.4                         # tolerancia a falhas rapidas de deteccao
+T_COOLDOWN_S = 10.0                     # tempo minimo entre alertas para o mesmo ID
+VEL_MIN_MOVIMENTO_MS = 0.12             # velocidade minima (m/s) para considerar a carga em movimento
+
+ICADA_LIGA_FRAC = 0.10                  # liga a zona: base da carga acima do prumo (ou deslocada) > 10% da altura dela
+ICADA_DESLIGA_FRAC = 0.05               # desliga so abaixo disto (histerese)
+CLIP_ANTES_S, CLIP_DEPOIS_S = 3.0, 3.0
+TOL_PERDA_CARGA = 8
+TOL_PERDA_GANCHO = 4
+HOOK_BOX_PX = 28
+JANELA_BALANCO_S = 2.0
+FATOR_CARGA_ALTURA = {1: 2.0, 2: 4.0, 3: 7.0}   # L ~ fator x altura da carga (so sem gancho)
+ANGULO_SWAY_FORTE = 12.0
+VEL_SWAY_MS = 1.5
+VEL_DESCIDA_RAPIDA_MS = 1.0
+DIST_AGLOMERADO_M = 1.5
+FONT = cv2.FONT_HERSHEY_SIMPLEX
+JANELA = "Hack IA++ - Desafio 06"
+
+# Cores BGR
+C_VERDE, C_AMARELO, C_VERMELHO = (80, 200, 80), (0, 220, 255), (40, 40, 240)
+C_LARANJA, C_AZUL, C_CIANO, C_BRANCO = (0, 150, 255), (255, 150, 40), (255, 255, 0), (255, 255, 255)
+C_CINZA = (150, 150, 150)                # pessoa fora da area calibrada: risco NAO avaliado

@@ -1,0 +1,16 @@
+{
+  "frame_id": 30,
+  "timestamp_ms": 1000,
+  "vision": {
+    "load": {"bbox": [100, 100, 200, 170], "status": "tracking", "velocity_px_s": [12.0, 0.0]},
+    "hook": {"point": [150, 60], "status": "tracking"},
+    "people": [{"id": 3, "bbox": [145, 170, 170, 245], "foot_point": [157, 245]}, {"id": -1, "bbox": [300, 160, 330, 240], "foot_point": [315, 240]}]
+  },
+  "risk": {
+    "scale": {"person_height_px": 75.0, "source": "homography_local_scale"},
+    "zones": [{"level": "red", "polygon": [[[110, 210], [210, 210], [210, 270], [110, 270], [110, 210]]]}, {"level": "yellow", "polygon": [[[80, 190], [240, 190], [240, 290], [80, 290], [80, 190]]]}],
+    "risk": {"status": "intrusion_detected", "level": "red", "person_ids": [3], "assessment": "homography_2d"},
+    "signals": ["strong_sway"],
+    "unassessed_person_ids": [-1]
+  }
+}
