@@ -39,6 +39,9 @@ class RiskStatus(StrEnum):
 class Assessment(StrEnum):
     HOMOGRAPHY = "homography_2d"
     UNAVAILABLE = "unavailable"
+    GEO3D_ALTURA_MEDIDA = "geo3d_altura_medida"
+    GEO3D_PENDULUM = "geo3d_pendulum"
+    GEO3D_PENDULUM_ESCALA = "geo3d_pendulum+scale"
 
 
 class Signal(StrEnum):
@@ -56,6 +59,28 @@ class ScaleSource(StrEnum):
 class Scale(Contract):
     person_height_px: PositiveFloat
     source: ScaleSource
+
+
+class Depth(Contract):
+    """Estimativas de profundidade/altura da carga por quadro (motor geo3d)."""
+    prumo_m: float | None = None
+    escala_m: float | None = None
+    final_m: float | None = None
+    peso_escala: float
+    erro_h_m: float
+    prumo_ok: bool
+    largura_px: float
+    metodo: Assessment
+
+
+class DepthSummary(Contract):
+    """Metricas de profundidade do resumo.json."""
+    metodo: str
+    pct_fusao_escala: float
+    pct_prumo_congelado: float
+    pct_escala_descartada: float
+    erro_altura_admitido_m: float
+    erro_altura_medio_m: float | None = None
 
 
 def validate_box(box: PixelBox) -> PixelBox:

@@ -40,8 +40,6 @@ OPCOES = (
     ("aruco", "--calib-auto", "Calibração automática (marcadores ArUco)",
      "Acha o chão em metros pelos 4 marcadores impressos (gerar_marcadores.py), sem clicar nos 4 cantos. "
      "Use as medidas do retângulo acima: distância total entre as bordas externas dos marcadores."),
-    ("reusar", "--reusar-calib", "Reusar calibração salva",
-     "Pula a calibração se já existir um arquivo _calib.json para este vídeo."),
     ("grade", "--grade", "Mostrar grade de 2 m",
      "Desenha uma grade de 2 metros sobre o convés."),
     ("mov", "--alerta-so-em-movimento", "Alertar só com carga em movimento",
@@ -99,8 +97,8 @@ class App(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("Hack IA++ | Desafio 06 - Zonas de risco em convés")
-        self.geometry("820x760")
-        self.minsize(720, 640)
+        self.geometry("980x820")
+        self.minsize(860, 720)
         self.proc = None
         self.fila = queue.Queue()
 
@@ -109,15 +107,33 @@ class App(tk.Tk):
 
         cfg = self.carregar_config()
         self.video = tk.StringVar(value=cfg.get("video", ""))
-        self.modelo = tk.StringVar(value=cfg.get("modelo", "yolo26s.pt"))
+        self.modelo = tk.StringVar(value=cfg.get("modelo", "yolo26n.pt"))
         self.imgsz = tk.StringVar(value=cfg.get("imgsz", "640"))
         self.device = tk.StringVar(value=cfg.get("device", "auto"))
         self.ref_w = tk.StringVar(value=cfg.get("ref_w", "4.0"))
         self.ref_h = tk.StringVar(value=cfg.get("ref_h", "6.0"))
-        self.larg = tk.StringVar(value=cfg.get("larg", "1.5"))
-        self.aruco_lado = tk.StringVar(value=cfg.get("aruco_lado", "0.15"))
-        self.lente = tk.StringVar(value=cfg.get("lente", "nenhuma"))
-        self.opt = {k: tk.BooleanVar(value=cfg.get("opt", {}).get(k, False)) for k, *_ in OPCOES}
+        self.larg = tk.StringVar(value=cfg.get("larg", "0.6"))
+        self.aruco_lado = tk.StringVar(value=cfg.get("aruco_lado", "0.30"))
+        self.altura_ponte = tk.StringVar(value=cfg.get("altura_ponte", ""))
+        lente_salva = AQUI / "lente_camera.json"
+        lente_cfg = str(cfg.get("lente", "nenhuma")).strip()
+        if lente_cfg.lower() in ("geocalib", "auto"):
+            lente_cfg = str(lente_salva) if lente_salva.exists() else "nenhuma"
+        if lente_cfg != "nenhuma" and lente_cfg:
+            # if it's the saved file or any path, treat as arquivo
+            if Path(lente_cfg).is_file() or lente_cfg == str(lente_salva):
+                self.lente_modo = tk.StringVar(value="arquivo" if lente_cfg != "nenhuma" else "nenhuma")
+                self.lente_arquivo = tk.StringVar(value=lente_cfg if lente_cfg != "nenhuma" else str(lente_salva))
+            else:
+                self.lente_modo = tk.StringVar(value="nenhuma")
+                self.lente_arquivo = tk.StringVar(value=str(lente_salva))
+        else:
+            self.lente_modo = tk.StringVar(value="nenhuma")
+            self.lente_arquivo = tk.StringVar(value=str(lente_salva))
+        opt_cfg = cfg.get("opt", {})
+        self.reusar_calib_cena = tk.BooleanVar(value=bool(cfg.get("reusar_calib_cena", opt_cfg.get("reusar", False))))
+        self.calibrando = False
+        self.opt = {k: tk.BooleanVar(value=opt_cfg.get(k, False)) for k, *_ in OPCOES if k != "reusar"}
 
         self.montar_interface()
         self.protocol("WM_DELETE_WINDOW", self.fechar)
@@ -139,23 +155,36 @@ class App(tk.Tk):
         self.estilo.configure("Sub.TLabel", foreground=COR_NEUTRO)
         self.estilo.configure("Parar.TButton", foreground=COR_ERRO)
         self.estilo.configure("Atalhos.TLabel", foreground=COR_NEUTRO, font=("Segoe UI", 9))
+        self.estilo.configure("TFrame", padding=2)
+        self.estilo.configure("TLabelframe", padding=8)
+        self.estilo.configure("TButton", padding=(8, 5))
+        self.estilo.configure("TEntry", padding=(6, 5))
+        self.estilo.configure("TCombobox", padding=(6, 5))
+        self.estilo.configure("TCheckbutton", padding=(2, 4))
 
     # ------------------------------------------------------------- interface
     def montar_interface(self):
-        raiz = ttk.Frame(self, padding=16)
+        raiz = ttk.Frame(self, padding=10)
         raiz.pack(fill="both", expand=True)
         raiz.columnconfigure(0, weight=1)
-        raiz.rowconfigure(5, weight=1)
+        raiz.rowconfigure(0, weight=1)
 
-        # Cabeçalho
-        cab = ttk.Frame(raiz)
-        cab.grid(row=0, column=0, sticky="ew", pady=(0, 12))
+        abas = ttk.Notebook(raiz)
+        abas.grid(row=0, column=0, sticky="nsew")
+
+        # Aba 1: operação, vídeo, ações, resultados e log
+        principal = ttk.Frame(abas, padding=12)
+        principal.columnconfigure(0, weight=1)
+        principal.rowconfigure(5, weight=1)
+        abas.add(principal, text="  Operação  ")
+
+        cab = ttk.Frame(principal)
+        cab.grid(row=0, column=0, sticky="ew", pady=(0, 10))
         ttk.Label(cab, text="Zonas de risco em convés", style="Titulo.TLabel").pack(anchor="w")
         ttk.Label(cab, text="Hack IA++ · Desafio 06 · Detecção de pessoas sob carga suspensa",
                   style="Sub.TLabel").pack(anchor="w")
 
-        # Vídeo e modelo
-        f = ttk.LabelFrame(raiz, text="Vídeo e modelo", padding=10)
+        f = ttk.LabelFrame(principal, text="Vídeo e execução", padding=10)
         f.grid(row=1, column=0, sticky="ew", pady=4)
         f.columnconfigure(1, weight=1)
         ttk.Label(f, text="Vídeo").grid(row=0, column=0, sticky="e", padx=(0, 8), pady=4)
@@ -175,39 +204,8 @@ class App(tk.Tk):
         ttk.Label(f, text="auto = GPU NVIDIA se houver, senão CPU",
                   style="Sub.TLabel").grid(row=2, column=2, columnspan=3, sticky="w", padx=(16, 0), pady=4)
 
-        # Calibração
-        c = ttk.LabelFrame(raiz, text="Calibração (medidas reais)", padding=10)
-        c.grid(row=2, column=0, sticky="ew", pady=4)
-        campos = (("Retângulo no chão: largura (m)", self.ref_w),
-                  ("comprimento (m)", self.ref_h),
-                  ("Largura da carga (m)", self.larg))
-        for i, (rot, var) in enumerate(campos):
-            ttk.Label(c, text=rot).grid(row=0, column=2 * i, sticky="e", padx=(0 if i == 0 else 14, 6))
-            ttk.Entry(c, textvariable=var, width=7, justify="center").grid(row=0, column=2 * i + 1)
-        ttk.Label(c, text="Lado do marcador (m)").grid(row=1, column=0, sticky="e", padx=(0, 6), pady=(8, 0))
-        e_lado = ttk.Entry(c, textvariable=self.aruco_lado, width=7, justify="center")
-        e_lado.grid(row=1, column=1, pady=(8, 0))
-        Tooltip(e_lado, "Lado do quadrado PRETO impresso, medido com régua (ex.: 0.15). Só vale com ArUco.")
-        ttk.Label(c, text="Lente").grid(row=1, column=2, sticky="e", padx=(14, 6), pady=(8, 0))
-        cb_lente = ttk.Combobox(c, textvariable=self.lente, width=22,
-                                values=["nenhuma", "geocalib"])
-        cb_lente.grid(row=1, column=3, columnspan=3, sticky="w", pady=(8, 0))
-        Tooltip(cb_lente, "Corrige a distorção da câmera. 'geocalib' estima de 1 quadro (precisa do GeoCalib "
-                          "instalado e de internet na 1ª vez). Ou digite o caminho de um lente.json.")
-
-        # Opções
-        o = ttk.LabelFrame(raiz, text="Opções", padding=10)
-        o.grid(row=3, column=0, sticky="ew", pady=4)
-        o.columnconfigure(0, weight=1)
-        o.columnconfigure(1, weight=1)
-        for i, (chave, _flag, rot, dica) in enumerate(OPCOES):
-            cb = ttk.Checkbutton(o, text=rot, variable=self.opt[chave])
-            cb.grid(row=i // 2, column=i % 2, sticky="w", padx=4, pady=3)
-            Tooltip(cb, dica)
-
-        # Botões
-        b = ttk.Frame(raiz)
-        b.grid(row=4, column=0, sticky="ew", pady=(10, 6))
+        b = ttk.Frame(principal)
+        b.grid(row=2, column=0, sticky="ew", pady=(10, 6))
         self.btn_iniciar = ttk.Button(b, text="▶  INICIAR", style="Accent.TButton", command=self.iniciar)
         self.btn_iniciar.pack(side="left", ipadx=14, ipady=4)
         self.btn_parar = ttk.Button(b, text="■  Parar", style="Parar.TButton",
@@ -217,8 +215,7 @@ class App(tk.Tk):
                    command=lambda: (SAIDA.mkdir(exist_ok=True), abrir(SAIDA))).pack(side="right", ipady=4)
         ttk.Button(b, text="Resultados / clipes", command=self.resultados).pack(side="right", padx=8, ipady=4)
 
-        # Log
-        lf = ttk.LabelFrame(raiz, text="Log", padding=6)
+        lf = ttk.LabelFrame(principal, text="Log da execução", padding=6)
         lf.grid(row=5, column=0, sticky="nsew", pady=4)
         lf.columnconfigure(0, weight=1)
         lf.rowconfigure(0, weight=1)
@@ -230,44 +227,164 @@ class App(tk.Tk):
         self.log.configure(yscrollcommand=sb.set)
         for tag, cor in (("erro", COR_ERRO), ("ok", COR_OK), ("alerta", COR_ALERTA), ("info", COR_INFO)):
             self.log.tag_config(tag, foreground=cor)
-        ttk.Button(lf, text="Limpar", command=lambda: self.log.delete("1.0", "end")
-                   ).grid(row=1, column=0, sticky="e", pady=(6, 0))
+        ttk.Button(lf, text="Limpar", command=self.limpar_log).grid(row=1, column=0, sticky="e", pady=(6, 0))
 
-        # Atalhos + status
-        ttk.Label(raiz, style="Atalhos.TLabel",
-                  text="Na janela do vídeo:  Q sai · ESPAÇO pausa · R remarca · 1/2/3 altura · "
-                       "G grade · H info técnica · F tela cheia"
+        ttk.Label(principal, style="Atalhos.TLabel",
+                  text="No vídeo:  Q sai · ESPAÇO pausa · R remarca · 1/2/3 altura · G grade · H info · F tela cheia"
                   ).grid(row=6, column=0, sticky="w", pady=(6, 0))
 
-        barra = ttk.Frame(raiz)
+        barra = ttk.Frame(principal)
         barra.grid(row=7, column=0, sticky="ew", pady=(8, 0))
         self.lbl_ponto = ttk.Label(barra, text="●", font=("Segoe UI", 12))
         self.lbl_ponto.pack(side="left")
         self.lbl_status = ttk.Label(barra, text="")
         self.lbl_status.pack(side="left", padx=6)
 
+        # Aba 2: somente configurações
+        configuracoes = ttk.Frame(abas, padding=12)
+        configuracoes.columnconfigure(0, weight=1)
+        abas.add(configuracoes, text="  Configurações  ")
+
+        presets = ttk.LabelFrame(configuracoes, text="Presets rápidos", padding=10)
+        presets.grid(row=0, column=0, sticky="ew", pady=(0, 8))
+        ttk.Button(presets, text="Sintético (lente nenhuma)", command=self.preset_sintetico).pack(side="left", padx=(0, 8))
+        ttk.Button(presets, text="Câmera real (lente arquivo, reusar calib)", command=self.preset_camera_real).pack(side="left")
+        Tooltip(presets.winfo_children()[0] if presets.winfo_children() else presets, "Define lente=nenhuma e reusar calibração desligado como ponto de partida.")
+        c = ttk.LabelFrame(configuracoes, text="Calibração (medidas reais)", padding=10)
+        c.grid(row=1, column=0, sticky="ew", pady=4)
+        c.columnconfigure(1, weight=1)
+        campos = (("Retângulo no chão: largura (m)", self.ref_w),
+                  ("comprimento (m)", self.ref_h),
+                  ("Largura da carga (m)", self.larg))
+        for i, (rot, var) in enumerate(campos):
+            ttk.Label(c, text=rot).grid(row=i, column=0, sticky="e", padx=(0, 8), pady=4)
+            ttk.Entry(c, textvariable=var, width=10, justify="center").grid(row=i, column=1, sticky="w", pady=4)
+
+        ttk.Label(c, text="Lado do marcador (m)").grid(row=3, column=0, sticky="e", padx=(0, 8), pady=4)
+        e_lado = ttk.Entry(c, textvariable=self.aruco_lado, width=10, justify="center")
+        e_lado.grid(row=3, column=1, sticky="w", pady=4)
+        Tooltip(e_lado, "Lado do quadrado PRETO impresso, medido com régua (ex.: 0.15).")
+
+        ttk.Label(c, text="Lente (GeoCalib/lente_camera.json)").grid(row=4, column=0, sticky="e", padx=(0, 8), pady=4)
+        self.cb_lente_modo = ttk.Combobox(c, textvariable=self.lente_modo, width=28, state="readonly",
+                                          values=["nenhuma", "arquivo"])
+        self.cb_lente_modo.grid(row=4, column=1, sticky="w", pady=4)
+        Tooltip(self.cb_lente_modo, "Em vídeo sintético sem distorção, 'nenhuma' costuma ser melhor. Em câmera real com distorção, usar arquivo calibrado pode ajudar.")
+
+        btn_lente = ttk.Frame(c)
+        btn_lente.grid(row=5, column=1, sticky="w", pady=(2, 4))
+        ttk.Button(btn_lente, text="Escolher lente_camera.json…", command=self.escolher_lente).pack(side="left")
+        self.btn_calibrar = ttk.Button(btn_lente, text="Calibrar lente agora (GeoCalib)", command=self.calibrar_camera)
+        self.btn_calibrar.pack(side="left", padx=(8, 0))
+        ttk.Label(c, text=f"Arquivo: {Path(self.lente_arquivo.get()).name if self.lente_arquivo.get() else '(nenhum)'}",
+                  style="Sub.TLabel").grid(row=6, column=1, sticky="w")
+
+        ttk.Checkbutton(c, text="Reusar calibração de cena salva (*_calib.json) — se desligado, recalibra no primeiro frame",
+                        variable=self.reusar_calib_cena).grid(row=7, column=0, columnspan=2, sticky="w", pady=(8, 0))
+        ttk.Label(c, text="Altura da ponte/carrinho (m) — vazio = cabo 4 m", style="Sub.TLabel").grid(row=8, column=0, columnspan=2, sticky="w", pady=(8, 2))
+        e_ponte = ttk.Entry(c, textvariable=self.altura_ponte, width=10, justify="center")
+        e_ponte.grid(row=9, column=1, sticky="w", pady=4)
+        Tooltip(e_ponte, "Altura do ponto de fixacao do cabo (carrinho), medida com trena. Vazio = cabo de 4 m.")
+
+        o = ttk.LabelFrame(configuracoes, text="Opções", padding=10)
+        o.grid(row=2, column=0, sticky="ew", pady=(12, 4))
+        o.columnconfigure(0, weight=1)
+        o.columnconfigure(1, weight=1)
+        for i, (chave, _flag, rot, dica) in enumerate(OPCOES):
+            cb = ttk.Checkbutton(o, text=rot, variable=self.opt[chave])
+            cb.grid(row=i // 2, column=i % 2, sticky="w", padx=4, pady=3)
+            Tooltip(cb, dica)
+
+        ttk.Label(configuracoes,
+                  text="Alterações são gravadas automaticamente ao iniciar ou fechar o programa.",
+                  style="Sub.TLabel").grid(row=3, column=0, sticky="w", pady=(12, 0))
+
     # ---------------------------------------------------------------- estado
     def definir_status(self, texto, cor):
         self.lbl_status.config(text=texto)
         self.lbl_ponto.config(foreground=cor)
 
+    def limpar_log(self):
+        self.log.configure(state="normal")
+        self.log.delete("1.0", "end")
+        self.log.configure(state="disabled")
+
     def escreve(self, s):
         baixo = s.lower()
-        if any(p in baixo for p in ("traceback", "error", "erro", "exception")):
+        if any(p in baixo for p in ("traceback", "error", "erro", "exception", "falha")):
             tag = "erro"
         elif any(p in baixo for p in ("alerta", "alert", "perigo", "risco")):
             tag = "alerta"
-        elif any(p in baixo for p in ("salvo", "ok", "conclu", "finaliz")):
+        elif any(p in baixo for p in ("salvo", "ok", "conclu", "finaliz", "sucesso")):
             tag = "ok"
         elif s.startswith("["):
             tag = "info"
         else:
             tag = None
+
+        self.log.configure(state="normal")
         self.log.insert("end", s, tag)
+        linhas = int(self.log.index("end-1c").split(".")[0])
+        if linhas > 1200:
+            self.log.delete("1.0", f"{linhas - 1200}.0")
         self.log.see("end")
+        self.log.configure(state="disabled")
 
     def em_execucao(self):
         return self.proc is not None and self.proc.poll() is None
+
+    def calibrar_camera(self):
+        """Executa GeoCalib uma vez no primeiro quadro e salva a lente para uso posterior."""
+        if getattr(self, "calibrando", False):
+            return
+        if not Path(self.video.get()).is_file():
+            messagebox.showwarning("Vídeo", "Escolha o vídeo antes de calibrar a câmera.")
+            return
+
+        self.calibrando = True
+        self.btn_calibrar.config(state="disabled")
+        self.definir_status("Calibrando câmera…", COR_ALERTA)
+        self.escreve("[calibração] Executando GeoCalib no primeiro quadro; aguarde…\n")
+
+        def executar():
+            try:
+                import cv2
+                import calib_auto
+
+                cap = cv2.VideoCapture(self.video.get())
+                ok, frame = cap.read()
+                cap.release()
+                if not ok:
+                    raise RuntimeError("Não foi possível ler o primeiro quadro do vídeo.")
+
+                lente, info = calib_auto.preparar_lente("geocalib", frame)
+                destino = AQUI / "lente_camera.json"
+                destino.write_text(json.dumps(lente.para_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
+
+                def concluir():
+                    self.calibrando = False
+                    self.btn_calibrar.config(state="normal")
+                    self.lente_arquivo.set(str(destino))
+                    self.lente_modo.set("arquivo")
+                    self.salvar_config()
+                    hfov = info.get("hfov_graus")
+                    extra = f" | FOV {hfov:.1f} graus" if hfov is not None else ""
+                    self.escreve(f"[ok] Lente calibrada salva em {destino.name}{extra}.\n")
+                    self.definir_status("Lente calibrada e pronta", COR_OK)
+                    messagebox.showinfo("Lente calibrada", "Calibração concluída e salva em lente_camera.json.")
+
+                self.after(0, concluir)
+            except Exception as exc:
+                def falhar():
+                    self.calibrando = False
+                    self.btn_calibrar.config(state="normal")
+                    self.escreve(f"[erro] Falha na calibração: {exc}\n")
+                    self.definir_status("Falha ao calibrar câmera", COR_ERRO)
+                    messagebox.showerror("Calibração da câmera", str(exc))
+
+                self.after(0, falhar)
+
+        threading.Thread(target=executar, daemon=True).start()
 
     def alternar_botoes(self, rodando):
         self.btn_iniciar.config(state="disabled" if rodando else "normal")
@@ -281,15 +398,34 @@ class App(tk.Tk):
             return {}
 
     def salvar_config(self):
+        lente_val = "nenhuma"
+        if self.lente_modo.get() == "arquivo":
+            lente_val = self.lente_arquivo.get().strip() or "nenhuma"
         cfg = {"video": self.video.get(), "modelo": self.modelo.get(), "imgsz": self.imgsz.get(),
                "device": self.device.get(),
                "ref_w": self.ref_w.get(), "ref_h": self.ref_h.get(), "larg": self.larg.get(),
-               "aruco_lado": self.aruco_lado.get(), "lente": self.lente.get(),
+               "aruco_lado": self.aruco_lado.get(), "lente": lente_val, "altura_ponte": self.altura_ponte.get(),
+               "reusar_calib_cena": self.reusar_calib_cena.get(),
                "opt": {k: v.get() for k, v in self.opt.items()}}
         try:
             CONFIG.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
         except Exception:
             pass
+
+    def preset_sintetico(self):
+        self.lente_modo.set("nenhuma")
+        self.reusar_calib_cena.set(False)
+        self.escreve("[preset] Sintético: lente=nenhuma, reusar calib cena=OFF (ajuste --fov no CLI se precisar, padrão 70°).\n")
+
+    def preset_camera_real(self):
+        lente_salva = AQUI / "lente_camera.json"
+        if lente_salva.exists():
+            self.lente_arquivo.set(str(lente_salva))
+            self.lente_modo.set("arquivo")
+        else:
+            self.lente_modo.set("nenhuma")
+        self.reusar_calib_cena.set(True)
+        self.escreve("[preset] Câmera real: lente=arquivo se existir, reusar calib cena=ON.\n")
 
     # ------------------------------------------------------------------ ações
     def escolher(self):
@@ -297,6 +433,14 @@ class App(tk.Tk):
             filetypes=[("Vídeos", "*.mp4 *.avi *.mov *.mkv"), ("Todos", "*.*")])
         if p:
             self.video.set(p)
+
+    def escolher_lente(self):
+        p = filedialog.askopenfilename(
+            title="Escolher lente_camera.json",
+            filetypes=[("JSON", "*.json"), ("Todos", "*.*")], initialdir=str(AQUI))
+        if p:
+            self.lente_arquivo.set(p)
+            self.lente_modo.set("arquivo")
 
     def validar(self):
         if not SCRIPT.exists():
@@ -329,6 +473,14 @@ class App(tk.Tk):
                "--modelo", self.modelo.get(), "--imgsz", self.imgsz.get(),
                "--device", self.device.get(),
                "--saida", str(SAIDA), "--largura-carga", str(larg)]
+        try:
+            hp = para_float(self.altura_ponte.get()) if self.altura_ponte.get().strip() else 0.0
+        except ValueError:
+            hp = 0.0
+        if hp > 0:
+            cmd += ["--altura-ponte", str(hp)]
+        if self.reusar_calib_cena.get():
+            cmd.append("--reusar-calib")
         for chave, flag, *_ in OPCOES:
             if self.opt[chave].get():
                 cmd.append(flag)
@@ -336,24 +488,39 @@ class App(tk.Tk):
         if usa_aruco:
             cmd += ["--aruco-larg", str(ref_w), "--aruco-comp", str(ref_h),
                     "--aruco-lado", str(para_float(self.aruco_lado.get()))]
-        lente = self.lente.get().strip()
-        if lente and lente.lower() != "nenhuma":
-            cmd += ["--lente", lente]
+        if self.lente_modo.get() == "arquivo":
+            lente = self.lente_arquivo.get().strip()
+            if lente and Path(lente).is_file():
+                cmd += ["--lente", lente]
+        # aviso sintético + lente (passo 5)
+        nome_vid = Path(self.video.get()).name.lower()
+        if self.lente_modo.get() == "arquivo" and ("sintetico" in nome_vid or "synthetic" in nome_vid):
+            if not messagebox.askyesno("Aviso (vídeo sintético)", "Vídeo parece sintético e lente está ativa. Em sintéticos sem distorção, isso costuma piorar 3D. Continuar assim?"):
+                return
 
         self.log.delete("1.0", "end")
         self.escreve("[início] Siga as janelas de calibração: carga > gancho > prumo > "
                      + ("convés (o chão vem dos marcadores ArUco).\n" if usa_aruco else "4 cantos > convés.\n"))
+        if self.lente_modo.get() == "arquivo":
+            self.escreve(f"[config] lente = {self.lente_arquivo.get()}\n")
+        else:
+            self.escreve("[config] lente = nenhuma\n")
+        self.escreve(f"[config] reusar calibração de cena = {self.reusar_calib_cena.get()}\n")
         try:
+            env = os.environ.copy()
+            env["PYTHONUTF8"] = "1"
+            env["PYTHONIOENCODING"] = "utf-8"
             self.proc = subprocess.Popen(cmd, cwd=AQUI, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                         stderr=subprocess.STDOUT, text=True, bufsize=1)
+                                         stderr=subprocess.STDOUT, text=True, encoding="utf-8",
+                                         errors="replace", env=env, bufsize=1)
         except Exception as e:
             self.escreve(f"Erro ao iniciar: {e}\n")
             self.definir_status("Falha ao iniciar", COR_ERRO)
             return
 
         calib = SAIDA / f"{Path(self.video.get()).stem}_calib.json"
-        calibrando = not (self.opt["reusar"].get() and calib.exists())
-        if calibrando and not usa_aruco:  # o script pede as medidas via input()
+        calibrando = not (self.reusar_calib_cena.get() and calib.exists())
+        if calibrando and not usa_aruco:
             try:
                 self.proc.stdin.write(f"{ref_w}\n{ref_h}\n")
                 self.proc.stdin.flush()
@@ -485,10 +652,30 @@ class App(tk.Tk):
 
 
 if __name__ == "__main__":
-    if sys.platform.startswith("win"):  # evita interface borrada em telas de alta resolução
+    mutex = None
+    if sys.platform.startswith("win"):
         try:
             import ctypes
             ctypes.windll.shcore.SetProcessDpiAwareness(1)
         except Exception:
             pass
-    App().mainloop()
+
+        # Mutex impede que iniciar.bat ou dois atalhos criem duas instâncias do launcher.
+        try:
+            import ctypes
+            mutex = ctypes.windll.kernel32.CreateMutexW(None, True, "Local\\VIGIA_Projector_Launcher")
+            if ctypes.windll.kernel32.GetLastError() == 183:
+                mutex = None
+                raise SystemExit(0)
+        except SystemExit:
+            raise
+        except Exception:
+            mutex = None
+
+    app = App()
+    if sys.platform.startswith("win"):
+        try:
+            app.tk.call("tk", "scaling", 1.18)
+        except tk.TclError:
+            pass
+    app.mainloop()

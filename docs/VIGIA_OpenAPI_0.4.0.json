@@ -592,9 +592,7 @@
             "title": "Level"
           },
           "assessment": {
-            "type": "string",
-            "const": "homography_2d",
-            "title": "Assessment"
+            "$ref": "#/components/schemas/Assessment"
           },
           "approximate": {
             "type": "boolean",
@@ -707,9 +705,125 @@
         "type": "string",
         "enum": [
           "homography_2d",
-          "unavailable"
+          "unavailable",
+          "geo3d_altura_medida",
+          "geo3d_pendulum",
+          "geo3d_pendulum+scale"
         ],
         "title": "Assessment"
+      },
+      "Depth": {
+        "properties": {
+          "prumo_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prumo M"
+          },
+          "escala_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Escala M"
+          },
+          "final_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final M"
+          },
+          "peso_escala": {
+            "type": "number",
+            "title": "Peso Escala"
+          },
+          "erro_h_m": {
+            "type": "number",
+            "title": "Erro H M"
+          },
+          "prumo_ok": {
+            "type": "boolean",
+            "title": "Prumo Ok"
+          },
+          "largura_px": {
+            "type": "number",
+            "title": "Largura Px"
+          },
+          "metodo": {
+            "$ref": "#/components/schemas/Assessment"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "peso_escala",
+          "erro_h_m",
+          "prumo_ok",
+          "largura_px",
+          "metodo"
+        ],
+        "title": "Depth",
+        "description": "Estimativas de profundidade/altura da carga por quadro (motor geo3d)."
+      },
+      "DepthSummary": {
+        "properties": {
+          "metodo": {
+            "type": "string",
+            "title": "Metodo"
+          },
+          "pct_fusao_escala": {
+            "type": "number",
+            "title": "Pct Fusao Escala"
+          },
+          "pct_prumo_congelado": {
+            "type": "number",
+            "title": "Pct Prumo Congelado"
+          },
+          "pct_escala_descartada": {
+            "type": "number",
+            "title": "Pct Escala Descartada"
+          },
+          "erro_altura_admitido_m": {
+            "type": "number",
+            "title": "Erro Altura Admitido M"
+          },
+          "erro_altura_medio_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Erro Altura Medio M"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "metodo",
+          "pct_fusao_escala",
+          "pct_prumo_congelado",
+          "pct_escala_descartada",
+          "erro_altura_admitido_m"
+        ],
+        "title": "DepthSummary",
+        "description": "Metricas de profundidade do resumo.json."
       },
       "FrameTelemetry": {
         "properties": {
@@ -728,6 +842,16 @@
           },
           "risk": {
             "$ref": "#/components/schemas/Risk"
+          },
+          "depth": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Depth"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -957,6 +1081,16 @@
               }
             ],
             "title": "Video Processado"
+          },
+          "profundidade": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DepthSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,

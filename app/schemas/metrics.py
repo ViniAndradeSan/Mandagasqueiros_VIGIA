@@ -4,7 +4,7 @@ from pathlib import PureWindowsPath
 from uuid import UUID
 from pydantic import Field, field_validator
 from app.schemas.common import (
-    Contract, NonNegative, NonNegativeFloat, PositiveFloat, Percent, ScaleSource,
+    Contract, NonNegative, NonNegativeFloat, PositiveFloat, Percent, ScaleSource, DepthSummary,
 )
 
 
@@ -23,6 +23,7 @@ class Metrics(Contract):
     imgsz: int = Field(gt=0, strict=True)
     largura_carga_m: PositiveFloat
     video_processado: str | None = None
+    profundidade: DepthSummary | None = None
 
     @field_validator("video", "video_processado", "modelo")
     @classmethod

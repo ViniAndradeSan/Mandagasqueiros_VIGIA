@@ -3,13 +3,14 @@ from collections import deque
 import cv2
 from .config import CLIP_ANTES_S, CLIP_DEPOIS_S, T_GRACA_S, T_ALERTA_S, T_COOLDOWN_S
 
+
 class GestorEvidencias:
     def __init__(self, fps, tam, pasta):
         self.fps, self.tam, self.pasta = fps, tam, Path(pasta)
         self.buf = deque(maxlen=max(1, int(CLIP_ANTES_S * fps)))
         self.writer, self.restante, self.atual, self.alertas, self.exp = None, 0, None, [], {}
         self.n_clipes = 0
-        self.on_clip_closed = None
+        self.on_clip_closed = None       # hook da integracao com a API (publisher.clip)
 
     @property
     def gravando(self):
@@ -20,7 +21,8 @@ class GestorEvidencias:
         (saiu da zona: reinicia a contagem). Pessoa nao detectada no quadro so segue pela graca."""
         ativos, novos, dur = set(), [], {}
         for pid in ids_fora:
-            self.exp.pop(pid, None)
+            if pid in self.exp:
+                self.exp[pid]["ult"] = -999.0   # reinicia a permanencia, mas lembra o ultimo alerta
         if not liberada:
             self.exp.clear()
             return ativos, novos, dur
@@ -48,7 +50,8 @@ class GestorEvidencias:
         nome = f"alerta_{self.n_clipes:02d}_t{alerta['timestamp_ms'] / 1000:.1f}s.mp4"
         self.writer = cv2.VideoWriter(str(self.pasta / nome), cv2.VideoWriter_fourcc(*"mp4v"), self.fps, self.tam)
         for f in self.buf:
-            self.writer.write(f)
+            frame_preview = cv2.resize(f, self.tam, interpolation=cv2.INTER_LINEAR)
+            self.writer.write(frame_preview)
         self.buf.clear()
         self.restante = int(CLIP_DEPOIS_S * self.fps)
         alerta["clip"] = str(self.pasta / nome)
@@ -57,7 +60,11 @@ class GestorEvidencias:
 
     def push(self, frame):
         if self.writer is None:
-            self.buf.append(frame.copy())
+            h, w = frame.shape[:2]
+            prev_w = min(640, w)
+            prev_h = max(1, int(h * prev_w / w))
+            preview = cv2.resize(frame, (prev_w, prev_h), interpolation=cv2.INTER_AREA)
+            self.buf.append(preview)
             return
         self.writer.write(frame)
         self.restante -= 1
@@ -71,5 +78,3 @@ class GestorEvidencias:
             if self.on_clip_closed:
                 self.on_clip_closed(path)
         self.writer, self.atual = None, None
-
-

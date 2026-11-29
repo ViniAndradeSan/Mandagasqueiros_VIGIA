@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 from uuid import UUID
 from pathlib import PureWindowsPath
 from pydantic import Field, field_validator
-from app.schemas.common import Contract, NonNegative, NonNegativeFloat, Scale, Signal
+from app.schemas.common import Assessment, Contract, NonNegative, NonNegativeFloat, Scale, Signal
 
 
 class AlertEvent(Contract):
@@ -12,7 +12,7 @@ class AlertEvent(Contract):
     timestamp_ms: NonNegative
     person_ids: Annotated[list[NonNegative], Field(min_length=1)]
     level: Literal["red"]
-    assessment: Literal["homography_2d"]
+    assessment: Assessment
     approximate: bool
     scale: Scale
     swing_radius_m: NonNegativeFloat

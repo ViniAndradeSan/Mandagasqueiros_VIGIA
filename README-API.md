@@ -1,6 +1,6 @@
 # V.I.G.I.A. — MVP de comunicação e monitoramento local
 
-Python 3.11 recomendado para API. Motor e API em processos/ambientes independentes. O motor original foi dividido em módulos; o launcher `app_demo.py` e seu instalador continuam compatíveis. Esta versão é um protótipo auxiliar, não sistema de segurança certificado.
+Python 3.11 recomendado para API. Motor e API em processos/ambientes independentes. O motor foi atualizado com a evolução mais recente do desenvolvimento original (`Projector`): homografia 3D com `Geo3D`, calibração de tamanho, fusão prumo/escala, pêndulo 3D e profundidade publicada na telemetria — tudo dentro de `engine/`, sem substituir a API. O launcher `app_demo.py` e seu instalador continuam compatíveis. Esta versão é um protótipo auxiliar, não sistema de segurança certificado.
 
 ## Executar no Windows
 
@@ -21,7 +21,7 @@ python -m pip install -r requirements-engine.txt
 .\iniciar-demo-api.bat
 ```
 
-O script copia a calibração original de `ine.mp4` para `saida/demo-api` e roda com o modelo `yolo26n.pt` incluído, sem sobrescrever os resultados antigos. Use `Q` para finalizar; `--headless` é opcional e exige calibração salva. A API recebe o último frame, eventos críticos e resumo. O clipe é publicado após o escritor fechar. Para o launcher original, use:
+O script copia uma calibração **atual** (sintético com ArUco de 0,30 m e carga de 0,6 m) para `saida/demo-api` e roda com o modelo `yolo26n.pt` incluído, sem sobrescrever os resultados antigos. A antiga `saida/ine_calib.json` pertence ao motor arcaico (carga 1,5 m) e **não deve ser usada com 3D**; para `ine.mp4`, refaça a calibração com o motor novo. Use `Q` para finalizar; `--headless` é opcional e exige calibração salva. A API recebe o último frame, eventos críticos e resumo. O clipe é publicado após o escritor fechar. Para o launcher original, use:
 
 ```powershell
 $env:VIGIA_API_URL = 'http://127.0.0.1:8000'
@@ -29,6 +29,10 @@ python app_demo.py
 ```
 
 Selecione o vídeo local e o modelo correto no launcher (config original pode conter caminhos de outro PC). Para rodar o motor sem API, remova `VIGIA_API_URL` ou não passe `--api-url`.
+
+### Profundidade 3D (motor)
+
+Sem `--sem-3d`, o motor ancora a carga no chao calibrado e usa a pose da camera para projetar o ponto da carga no piso; a altura vem do prumo fundido com a escala suavizada da caixa so quando as duas estimativas concordam. Opcoes uteis: `--fov 70` (FOV horizontal aproximado quando nao ha lente calibrada), `--altura-carga 1.0` (altura da BASE da carga, medida), `--altura-ponte 4.0` (altura do carrinho/pivo do cabo) e `--erro-altura 0.1` (incerteza que alonga a zona vermelha no raio da camera). Se nao ha carga apoiada no quadro de calibracao, use `--altura-carga` ou `--reusar-calib` gerado com carga apoiada; `--ja-icada` sem altura medida desliga o 3D e cai para a homografia 2d. O `frames.jsonl` e a telemetria da API incluem o bloco `depth` (prumo, escala, valor final, peso, erro, metodo); `resumo.json` inclui `profundidade`. Diagnostico e ferramentas de avaliacao em `PROFUNDIDADE.md`, `avalia_geometria_gt.py` e `avalia_pendulo_gt.py`.
 
 ## Celular em rede local (somente rede confiável)
 
@@ -69,9 +73,9 @@ Teste controlado adicional, em terminal do motor com API ligada: `python scripts
 - Um processo Uvicorn e um motor por diretório de saída; para execuções simultâneas, configure pastas `--saida` distintas para evitar sobrescrita. Não se certificou multi-câmera.
 - Publicador em thread: telemetria coalescida (último frame), fila de 128 eventos/clipes, tentativas limitadas e espera de fechamento limitada. Falhas e saturação são registradas no terminal; os arquivos locais são a referência para conferência, não há garantia de entrega, replay automático ou reconexão após falha de criação da sessão. Inicie a API antes do motor. O evento é copiado no momento do disparo, enquanto a evidência local pode agregar pessoas de eventos subsequentes no mesmo clipe.
 - Estado `stale` após 5 s sem novo frame; é um parâmetro demonstrativo. O dashboard diferencia dados encerrados, desatualizados e indeterminados de uma avaliação atual. O vídeo pode ser gravado, não transmissão ao vivo.
-- A API não altera o cálculo do risco, o tempo de exposição ou o cooldown do motor. Corrigida a representação visual de pessoas quando a carga é perdida (cinza, não verde). Corrigida formatação do horizonte ausente; modelo CLI padrão é o arquivo incluído.
+- A API não altera o cálculo do risco, o tempo de exposição ou o cooldown do motor. Corrigida a representação visual de pessoas quando a carga é perdida (cinza, não verde). Corrigida formatação do horizonte ausente; modelo CLI padrão é o arquivo incluído. O contrato foi estendido (campo `depth` opcional e avaliações `geo3d_*`); exemplos antigos sem `depth` continuam válidos.
 - O alerta individual não está implementado: ByteTrack IDs são de rastreamento, não de pessoas identificadas. A vibração é geral para a execução selecionada. Não substitui isolamento, sinalização, supervisão e demais controles de segurança.
 
 ## Módulos
 
-`engine/`: pipeline, config, device, geometry, calibration, vision, risk, evidence, rendering, drawing_utils. `integration/publisher.py`: comunicação HTTP sem dependência do backend. `app/`: REST, schemas, estado, clipes e monitor web. `demo_integrada_v3.py`: entrada compatível. `app_demo.py`: interface original preservada. `calib_auto.py`, `calibrar_lente.py`, `gerar_marcadores.py`: preservados.
+`engine/`: pipeline, config, device, geometry, calibration, vision, risk, evidence, rendering, drawing_utils e `geo3d` (profundidade/pêndulo vindos do development original). `integration/publisher.py`: comunicação HTTP sem dependência do backend. `app/`: REST, schemas, estado, clipes e monitor web. `demo_integrada_v3.py`: entrada compatível. `app_demo.py`: launcher atualizado. `calib_auto.py`, `calibrar_lente.py`, `gerar_marcadores.py`: preservados. Ferramentas/dados de avaliação 3D na raiz: `PROFUNDIDADE.md`, `lente_camera.json`, `avalia_geometria_gt.py`, `avalia_pendulo_gt.py`, `gerar_video_sintetico(1).py`, `sintetico(1).mp4`, `sintetico_gt(1).json`, `preview_pessoa_sob_carga.png`.

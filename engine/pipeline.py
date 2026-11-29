@@ -1,3 +1,11 @@
+"""Motor V.I.G.I.A. (versao modular, com publicacao opcional para a API).
+
+Homografia planar + profundidade 3D (Geo3D): a carga no ar e projetada no chao pela pose da camera,
+nao pela linha do prumo travada. A altura vem do prumo fundida com a escala suavizada da caixa, com peso
+conforme a confianca; o pendulo 3D tem pivo no carrinho e raio por energia do balanco.
+
+Quando a geometria 3D nao pode ser ancorada (ou com --sem-3d), o motor cai para o calculo 2d antigo.
+"""
 import argparse
 import json
 import math
@@ -11,7 +19,11 @@ import numpy as np
 from shapely.geometry import Polygon
 from ultralytics import YOLO
 import calib_auto
-from .config import (HOOK_BOX_PX, TOL_PERDA_CARGA, TOL_PERDA_GANCHO, JANELA, ALTURA_PESSOA_M, C_VERDE, C_AMARELO, C_VERMELHO, C_AZUL, C_LARANJA, JANELA_BALANCO_S, ICADA_LIGA_FRAC, ICADA_DESLIGA_FRAC, VEL_MIN_MOVIMENTO_MS, SIN_MAX, FATOR_CARGA_ALTURA, ANGULO_MAX_GRAUS)
+from .config import (HOOK_BOX_PX, TOL_PERDA_CARGA, TOL_PERDA_GANCHO, JANELA, ALTURA_PESSOA_M,
+                     C_VERDE, C_AMARELO, C_VERMELHO, C_AZUL, C_LARANJA, JANELA_BALANCO_S,
+                     ICADA_LIGA_FRAC, ICADA_DESLIGA_FRAC, VEL_MIN_MOVIMENTO_MS, SIN_MAX,
+                     FATOR_CARGA_ALTURA, ANGULO_MAX_GRAUS, THETA_PISO_GRAUS, TAU_DECAI_R_S,
+                     PESO_ESCALA_OK, PESO_ESCALA_CONGELADO, LIM_CONSENSO_M, FATOR_ERRO_CONGELADO)
 from .device import resolver_dispositivo
 from .geometry import PlanoHomografia, coords_int
 from .calibration import calibrar, marcar_carga_gancho
@@ -19,6 +31,7 @@ from .vision import Alvo, detectar_pessoas
 from .risk import calcular_zonas, projetar, nivel_pessoa, calcular_sinais
 from .evidence import GestorEvidencias
 from .rendering import desenhar_zonas, desenhar_grade, desenhar_pessoa, desenhar_carga_cabo, desenhar_hud
+from . import geo3d
 from integration.publisher import Publisher
 
 
@@ -34,9 +47,9 @@ def parse():
     ap.add_argument("--conf", type=float, default=0.20)
     ap.add_argument("--device", default="auto",
                     help="auto (usa GPU NVIDIA se houver) | cuda | cpu | indice da GPU")
-    ap.add_argument("--pular", type=int, default=2, help="detectar pessoas a cada N quadros")
+    ap.add_argument("--pular", type=int, default=3, help="detectar pessoas a cada N quadros")
     ap.add_argument("--saida", default="saida")
-    ap.add_argument("--reusar-calib", action="store_true")
+    ap.add_argument("--reusar-calib", "--reusar-calib-cena", dest="reusar_calib", action="store_true")
     ap.add_argument("--ja-icada", action="store_true", help="assume carga ja icada")
     ap.add_argument("--dump", action="store_true", help="grava frames.jsonl (contrato de dados)")
     ap.add_argument("--largura-carga", type=float, default=None, help="largura real da carga em metros")
@@ -44,6 +57,15 @@ def parse():
                     help="so alerta com a carga em movimento (padrao: carga suspensa parada tambem alerta)")
     ap.add_argument("--cliente", action="store_true", help="inicia no modo cliente (sem informacoes tecnicas)")
     ap.add_argument("--grade", action="store_true", help="mostra grade de 2 m no chao (validacao)")
+    ap.add_argument("--fov", type=float, default=70.0,
+                    help="FOV horizontal aprox. do celular em graus (3D); ignorado se a lente foi calibrada")
+    ap.add_argument("--altura-carga", type=float, default=None,
+                    help="altura (m) da BASE da carga icada, medida; sem isso usa o prumo/escala (3D)")
+    ap.add_argument("--sem-3d", action="store_true", help="usa o calculo antigo (profundidade travada no prumo)")
+    ap.add_argument("--altura-ponte", type=float, default=None,
+                    help="altura (m) do carrinho / ponto de fixacao do cabo, medida; sem isso o cabo vale 4 m")
+    ap.add_argument("--erro-altura", type=float, default=0.1,
+                    help="erro de altura admitido (m): alonga a zona vermelha ao longo do raio da camera")
     ap.add_argument("--calib-auto", action="store_true",
                     help="chao em metros pelos 4 marcadores ArUco (ids 0-3, ver gerar_marcadores.py), sem clicar nos 4 cantos")
     ap.add_argument("--aruco-larg", type=float, default=4.0,
@@ -89,6 +111,8 @@ def main():
             first = lente.aplicar(first)
             extra = f" | FOV horizontal {info_lente['hfov_graus']:.0f} graus" if "hfov_graus" in info_lente else ""
             print(f"[lente] {info_lente.get('fonte')}: distorcao k1={lente.dist[0]:+.3f}{extra}")
+            if "sintet" in Path(args.video).name.lower():
+                print("[lente] AVISO: video parece sintetico; lente/distorsao calibrada em camera real costuma piorar a geometria. Considere rodar sem --lente.")
         if args.calib_auto:
             auto = calib_auto.calibrar_aruco(
                 first, args.aruco_larg, args.aruco_comp, args.aruco_lado,
@@ -125,7 +149,8 @@ def main():
     if deck_w.is_empty:
         raise SystemExit("Conves fica todo alem do horizonte da homografia. Refaca os 4 cantos do chao.")
     yh = plano.y_horizonte(W / 2.0)
-    print(f"[calibracao] horizonte da homografia em y={str(round(yh)) if yh is not None else 'n/d'}px (imagem {H}px); prumo y={prumo_chk[1]:.0f}px; "
+    yh_txt = f"{yh:.0f}" if yh is not None else "n/d"
+    print(f"[calibracao] horizonte da homografia em y={yh_txt}px (imagem {H}px); prumo y={prumo_chk[1]:.0f}px; "
           f"conves y de {min(p[1] for p in c['deck_polygon']):.0f} a {max(p[1] for p in c['deck_polygon']):.0f}")
     if yh is not None and yh > min(prumo_chk[1], min(p[1] for p in c["deck_polygon"])) - 0.1 * H:
         print("[calibracao] ATENCAO: horizonte muito perto da carga/conves -> zonas distorcidas. Marque os 4 cantos "
@@ -155,6 +180,46 @@ def main():
     args.device, desc_dev = resolver_dispositivo(args.device)
     args.half = args.device != "cpu"                 # FP16 so na GPU: ~2x mais rapido
     print(f"[processamento] {desc_dev}" + (" | FP16" if args.half else ""))
+
+    # ---- geometria 3D: posicao da carga NO AR -> ponto do chao embaixo dela ----
+    g3, pend, alt3 = None, None, None
+    if not args.sem_3d:
+        try:
+            _len = calib.get("lente")
+            g3 = geo3d.Geo3D(c["ref_quad"], c["ref_size_m"], W, H,
+                             K=_len["camera_matrix"] if isinstance(_len, dict) else None, fov_graus=args.fov)
+            if args.ja_icada and args.altura_carga is None:
+                print("[3D] --ja-icada sem --altura-carga: sem carga apoiada para ancorar o prumo. 3D desligado.")
+                g3 = None
+            elif not g3.definir_prumo(bb0, 0.5 * largura_m):
+                print("[3D] nao consegui ancorar a carga no chao calibrado (base fora do chao). 3D desligado.")
+                g3 = None
+            tam_ok = False
+            if g3 is not None:
+                try:                                          # carga apoiada no quadro de calibracao = profundidade conhecida
+                    tam_ok = bool(g3.calibrar_tamanho(bb0))
+                except Exception:                             # noqa: BLE001
+                    tam_ok = False
+                pend = geo3d.Pendulo3D(g3, bb0, c.get("hook_point"), 0.5 * largura_m, altura_ponte=args.altura_ponte,
+                                       erro_altura=args.erro_altura, theta_max_deg=ANGULO_MAX_GRAUS,
+                                       theta_piso_deg=THETA_PISO_GRAUS)
+                alt3 = geo3d.AlturaCarga(g3, 0.5 * largura_m)
+                print("[3D] " + g3.resumo() + " | altura da carga por "
+                      + ("valor medido" if args.altura_carga is not None else "prumo (escala so por consenso)")
+                      + (f" | escala calibrada k={g3.k_tam:.2f} m" if tam_ok else " | escala por tamanho indisponivel")
+                      + (f" | gancho a {pend.S:.2f} m do centro da carga" if pend.S else " | SEM gancho: raio so por deslocamento")
+                      + (f" | ponte {args.altura_ponte:g} m" if args.altura_ponte else " | ponte NAO informada: cabo = 4 m"))
+        except Exception as e:                                       # noqa: BLE001  (nunca derruba o ao vivo)
+            print(f"[3D] desligado por erro: {e}")
+            g3, pend, alt3 = None, None, None
+
+    def no_chao3(px, py, zc):
+        """Ponto do chao (m) embaixo do pixel (px, py) de um objeto a profundidade zc; sem 3D, o calculo antigo."""
+        if g3 is not None and zc is not None:
+            X, Y, _ = g3.ponto(px, py, zc)
+            return (X, Y)
+        return no_chao(px)
+
     model = YOLO(args.modelo)
     if args.half:                                    # aquecimento: a 1a inferencia na GPU e lenta
         model.predict(np.zeros((args.imgsz, args.imgsz, 3), np.uint8), imgsz=args.imgsz,
@@ -166,13 +231,14 @@ def main():
     hist = deque()
     off_cabo = None                                 # (dx, dy) px da carga em relacao ao gancho (quadros bons)
     trilha = deque(maxlen=int(fps_video * 2))
-    L_ema, R_atual = None, 0.0                      # metros
+    L_ema, R_atual, t_R = None, 0.0, 0.0             # metros, metros, instante da ultima atualizacao de R
     vel_g = (0.0, 0.0)                              # velocidade da carga no chao (m/s), suavizada
     fator_carga = 2
     mostrar_grade = args.grade
     pessoas, frame_id = [], 0
     fps_ema, t_prev = fps_video, time.time()
-    m = {"frames": 0, "indeterminado": 0, "aproximado": 0, "com_gancho": 0, "angulos": [], "fps": []}
+    m = {"frames": 0, "indeterminado": 0, "aproximado": 0, "com_gancho": 0, "angulos": [], "fps": [],
+         "fusao": 0, "congelado": 0, "divergencia": 0, "erro_h": []}
 
     if not args.headless:
         cv2.namedWindow(JANELA, cv2.WINDOW_NORMAL | cv2.WINDOW_KEEPRATIO)
@@ -208,7 +274,7 @@ def main():
                         off_cabo = (dxc, dyc) if off_cabo is None else (0.8 * off_cabo[0] + 0.2 * dxc,
                                                                         0.8 * off_cabo[1] + 0.2 * dyc)
                 elif off_cabo is not None:                           # rastreador derivou: reancora no cabo
-                    rw, rh = carga.ref_wh
+                    rw, rh = carga.wh
                     ncx, ncy = (hb[0] + hb[2]) / 2 + off_cabo[0], (hb[1] + hb[3]) / 2 + off_cabo[1]
                     carga.iniciar(frame, [ncx - rw / 2, ncy - rh / 2, ncx + rw / 2, ncy + rh / 2])
                     hist.clear()
@@ -227,11 +293,49 @@ def main():
             nao_avaliados = []
             angulo, aprox, vel = None, False, (0.0, 0.0)
             risk_assessment, esc_px = "homography_2d", ALTURA_PESSOA_M * px_m
+            z_prumo, z_esc, z_cg, conf_esc, erro_h = None, None, None, 0.0, args.erro_altura
+            prumo_ok, lw = True, 0.0
 
             if carga_ok:
                 bx1, by1, bx2, by2 = carga.box
                 lw, lh = bx2 - bx1, by2 - by1
                 cx, cy = (bx1 + bx2) / 2.0, (by1 + by2) / 2.0
+                zc3, z_cg = None, 0.5 * largura_m                   # profundidade 3D (m no eixo da camera) e altura do centro
+                if g3 is not None:
+                    if args.altura_carga is not None:
+                        z_cg = (args.altura_carga if icada else 0.0) + 0.5 * largura_m
+                        risk_assessment = "geo3d_altura_medida"
+                    elif alt3 is not None:
+                        z_cg = alt3.atualizar(cx, cy, lw, icada)    # altura pelo prumo; congela se a carga anda de lado
+                        prumo_ok = alt3.ok
+                        if not prumo_ok:
+                            erro_h *= FATOR_ERRO_CONGELADO          # prumo congelou: incerteza maior
+                    z_prumo = z_cg
+                    # ---- 2a estimativa: tamanho aparente da caixa (escala ja suavizada em Alvo) ----
+                    if (icada and g3.k_tam is not None and carga.escala_ok
+                            and args.altura_carga is None):
+                        zc_e = g3.zc_por_tamanho(lw, alpha=1.0)
+                        if zc_e is not None and zc_e > 0.3:
+                            z_esc = float(g3.ponto(cx, cy, zc_e)[2])
+                    if z_esc is not None:
+                        diverg = abs(z_esc - z_prumo)
+                        if diverg <= LIM_CONSENSO_M:
+                            # consenso: a escala da um voto pequeno; nunca assume (o CSRT nao mede aproximacao)
+                            conf_esc = PESO_ESCALA_CONGELADO if not prumo_ok else PESO_ESCALA_OK
+                            z_cg = (1 - conf_esc) * z_prumo + conf_esc * z_esc
+                            risk_assessment = "geo3d_pendulum+scale"
+                        else:
+                            # discordancia: escala e ruidosa (perspectiva/rotacao da caixa) -> ignora e sinaliza
+                            m["divergencia"] += 1
+                            risk_assessment = "geo3d_pendulum"
+                    elif args.altura_carga is None:
+                        risk_assessment = "geo3d_pendulum"
+                    zc3 = g3.zc_por_altura(cx, cy, z_cg)
+                    if zc3 is not None and zc3 > 0.3:
+                        px_m = g3.px_por_metro(zc3)                 # escala NA PROFUNDIDADE da carga (nao na linha do prumo)
+                        m_px = 1.0 / px_m
+                    else:
+                        zc3 = None
                 hist.append((t, cx, cy))
                 trilha.append((int(cx), int(cy)))
                 while hist and t - hist[0][0] > JANELA_BALANCO_S:
@@ -257,11 +361,11 @@ def main():
                 elif not icada and desloc > ICADA_LIGA_FRAC * lh:
                     icada = True
 
-                # ---- pivo e carga no chao (metros, via homografia) ----
-                load_g = no_chao(cx)
+                # ---- pivo e carga no chao (metros, via homografia ou 3D) ----
+                load_g = no_chao3(cx, cy, zc3)
                 ref_dt = t - ref[0]
                 if ref_dt > 1e-3:
-                    g_ref = no_chao(ref[1])
+                    g_ref = no_chao3(ref[1], ref[2], zc3)
                     vg = ((load_g[0] - g_ref[0]) / ref_dt, (load_g[1] - g_ref[1]) / ref_dt)
                     vel_g = (0.7 * vel_g[0] + 0.3 * vg[0], 0.7 * vel_g[1] + 0.3 * vg[1])
                 carga_movendo = (math.hypot(*vel_g) > VEL_MIN_MOVIMENTO_MS                # lateral, no chao
@@ -272,27 +376,44 @@ def main():
                     hook_pt = ((gb[0] + gb[2]) / 2.0, (gb[1] + gb[3]) / 2.0)
                     L_px = by1 - hook_pt[1]
                     com_gancho = L_px > 5
-                if com_gancho:
+                st3, ext_zona = None, None
+                if com_gancho and pend is not None and zc3 is not None:
+                    st3 = pend.estado(t, cx, cy, hook_pt, z_cg, erro_h=erro_h)
+                if st3 is not None and st3.get("theta_deg") is not None:
+                    # pendulo 3D: pivo = ponto do chao sob o CARRINHO (nao o gancho); R = L sen(amplitude), so cresce se balanca
+                    L_ema, angulo, pivo, ext_zona = st3["L"], st3["theta_deg"], st3["pivo"], st3["ext"]
+                    m["com_gancho"] += 1
+                    m["angulos"].append(angulo)
+                    R_alvo = st3["R"]
+                elif com_gancho and g3 is None:                      # --sem-3d: calculo antigo
                     L = max(0.5, L_px * m_px)                        # cabo em metros (escala humana)
                     L_ema = L if L_ema is None else 0.8 * L_ema + 0.2 * L
                     angulo = math.degrees(math.atan2(abs(cx - hook_pt[0]), L_px))
-                    pivo = no_chao(hook_pt[0])                       # pendulo gira em torno do gancho
+                    pivo = no_chao3(hook_pt[0], hook_pt[1], zc3)     # pendulo gira em torno do gancho
                     m["com_gancho"] += 1
                     m["angulos"].append(angulo)
                     R_alvo = L_ema * SIN_MAX
-                else:
+                else:                                                # sem gancho valido: so o deslocamento observado
                     aprox = True
                     L_fb = L_ema if L_ema is not None else FATOR_CARGA_ALTURA[fator_carga] * max(lh * m_px, 0.5)
                     xs = [h[1] for h in hist]
                     R_obs = (max(xs) - min(xs)) / 2 * m_px if len(xs) > 3 else 0.0
-                    R_alvo = max(L_fb * SIN_MAX, R_obs)
-                R_atual = R_alvo if R_alvo > R_atual else 0.9 * R_atual + 0.1 * R_alvo
+                    R_alvo = max(L_fb * SIN_MAX, R_obs) if g3 is None else max(
+                        R_obs, L_fb * math.sin(math.radians(THETA_PISO_GRAUS)))
+                dt_R, t_R = max(0.0, t - t_R), t
+                R_atual = R_alvo if R_alvo > R_atual else R_alvo + (R_atual - R_alvo) * math.exp(-dt_R / TAU_DECAI_R_S)
 
                 meia_carga = 0.5 * math.hypot(largura_m, largura_m)
                 chao_px = plano.pixel(*load_g)
 
                 if icada:
-                    vermelha, amarela = calcular_zonas(deck_w, pivo, load_g, R_atual, meia_carga, vel_g)
+                    if conf_esc > 0:
+                        m["fusao"] += 1
+                    if not prumo_ok:
+                        m["congelado"] += 1
+                    if z_cg is not None:
+                        m["erro_h"].append(erro_h)
+                    vermelha, amarela = calcular_zonas(deck_w, pivo, load_g, R_atual, meia_carga, vel_g, ext_zona)
                     verm_px, amar_px = projetar(plano, vermelha), projetar(plano, amarela)
                     for p in pessoas:
                         niveis[id(p)] = nivel_pessoa(plano, p, vermelha, amarela, deck_ok)
@@ -322,8 +443,11 @@ def main():
                             publisher.alert(gestor.alertas[-1])
                         (out / "alertas.json").write_text(json.dumps(gestor.alertas, indent=2))
                 else:
-                    estado, cor_estado = ("AGUARDANDO ICAMENTO (carga apoiada)" if tem_prumo
-                                      else "AGUARDANDO MOVIMENTO (sem prumo: mexa a carga ou use --ja-icada)"), C_AZUL
+                    estado, cor_estado = (
+                        "AGUARDANDO ICAMENTO (carga apoiada)" if tem_prumo
+                        else "AGUARDANDO MOVIMENTO (sem prumo: mexa a carga ou use --ja-icada)",
+                        C_AZUL,
+                    )
 
                 # ---- desenho ----
                 cv2.polylines(frame, [np.array(c["deck_polygon"], np.int32)], True, C_AZUL, 2, cv2.LINE_AA)
@@ -336,6 +460,11 @@ def main():
                 for p in pessoas:
                     desenhar_pessoa(frame, p, niveis.get(id(p), "green"), dur.get(p["id"], 0.0), tecnico)
 
+                d_prumo = f"{z_prumo:.2f} m" if z_prumo is not None else "n/d"
+                d_esc = f"{z_esc:.2f} m" if z_esc is not None else "n/d"
+                d_linha = (f"Profundidade: {z_cg:.2f} m | prumo {d_prumo} / escala {d_esc} "
+                           f"(peso escala {conf_esc:.2f}, +-{erro_h:.2f} m)" if g3 is not None
+                           else "Profundidade: homografia 2d (3D desligado)")
                 info = [f"Carga: {'SUSPENSA' if icada else 'APOIADA'} | gancho: {'ok' if com_gancho else 'FORA/aprox.'}"
                         f" | elev {elev / max(lh, 1):+.2f}h desl {desloc / max(lh, 1):.2f}h"
                         f"{'' if tem_prumo else ' (sem prumo)'}",
@@ -343,7 +472,9 @@ def main():
                         else f"Cabo L: n/d | raio de balanco R: {R_atual:.1f} m (aprox.)",
                         f"Angulo observado: {angulo:.1f} deg (max {ANGULO_MAX_GRAUS:.0f})" if angulo is not None
                         else "Angulo observado: n/d (aproximado)",
-                        f"Escala local: {px_m:.1f} px/m [{plano.fonte}] | largura carga: {largura_m:.1f} m",
+                        f"Escala local: {px_m:.1f} px/m [{plano.fonte}] | largura carga: {largura_m:.1f} m "
+                        f"(caixa {lw:.0f} px)",
+                        d_linha,
                         f"Pessoas: {len(pessoas)} | fator carga: {'baixa media alta'.split()[fator_carga - 1]}"]
                 n_sem_id = sum(1 for p in pessoas if p["id"] < 0)
                 if nao_avaliados:
@@ -360,7 +491,7 @@ def main():
                 if mostrar_grade:
                     desenhar_grade(frame, plano, deck_w)
                 for p in pessoas:
-                    desenhar_pessoa(frame, p, "unknown", 0.0, tecnico)
+                    desenhar_pessoa(frame, p, "unknown", 0.0, tecnico)   # cinza: risco nao avaliado (correcao do VIGIA)
                 nao_avaliados = [p["id"] for p in pessoas]
                 info = ["Carga: PERDIDA", f"Pessoas: {len(pessoas)}"]
 
@@ -385,6 +516,11 @@ def main():
                     hp = [int((gancho.box[0] + gancho.box[2]) / 2), int((gancho.box[1] + gancho.box[3]) / 2)]
                 payload = {
                     "frame_id": frame_id, "timestamp_ms": int(t * 1000),
+                    "depth": {"prumo_m": None if z_prumo is None else round(z_prumo, 3),
+                              "escala_m": None if z_esc is None else round(z_esc, 3),
+                              "final_m": None if z_cg is None else round(z_cg, 3),
+                              "peso_escala": round(conf_esc, 3), "erro_h_m": round(erro_h, 3),
+                              "prumo_ok": prumo_ok, "largura_px": round(lw, 1), "metodo": risk_assessment},
                     "vision": {
                         "load": {"bbox": [int(v) for v in carga.box], "status": "tracking" if carga_ok else "lost",
                                  "velocity_px_s": [round(v, 1) for v in vel]},
@@ -433,6 +569,17 @@ def main():
                 c0 = ((bb[0] + bb[2]) / 2.0, (bb[1] + bb[3]) / 2.0)
                 tem_prumo = bool(pp)
                 prumo_px = pp or [c0[0], float(bb[3])]
+                if g3 is not None:
+                    try:                                         # reancora o prumo/gancho (assume carga apoiada e cabo vertical)
+                        g3.definir_prumo(bb, 0.5 * largura_m)
+                        g3.calibrar_tamanho(bb)                  # recalibra a escala com a carga reapoiada
+                        pend = geo3d.Pendulo3D(g3, bb, hk or None, 0.5 * largura_m, altura_ponte=args.altura_ponte,
+                                               erro_altura=args.erro_altura, theta_max_deg=ANGULO_MAX_GRAUS,
+                                               theta_piso_deg=THETA_PISO_GRAUS)
+                        alt3 = geo3d.AlturaCarga(g3, 0.5 * largura_m)
+                    except Exception as e:                       # noqa: BLE001
+                        print(f"[3D] reancoragem falhou: {e}")
+                        pend, alt3 = None, None
                 hist.clear()
                 trilha.clear()
                 L_ema = None
@@ -442,6 +589,7 @@ def main():
                     gancho.tracker, gancho.box = None, None
                 icada = args.ja_icada
                 R_atual = 0.0
+                t_R = 0.0
                 gestor.exp.clear()
             frame_id += 1
     finally:
@@ -462,10 +610,16 @@ def main():
             "angulo_max_observado_deg": round(max(ang), 1) if ang else None,
             "cobertura_balanco_pct": round(100 * sum(a <= ANGULO_MAX_GRAUS for a in ang) / len(ang), 1) if ang else None,
             "escala_px_por_m": round(plano.px_por_metro_em(prumo_px[1]), 1), "escala_fonte": plano.fonte,
-            "modelo": args.modelo, "imgsz": args.imgsz, "largura_carga_m": largura_m}
+            "modelo": args.modelo, "imgsz": args.imgsz, "largura_carga_m": largura_m,
+            "profundidade": {"metodo": ("sem_3d" if g3 is None else
+                                        ("altura_medida" if args.altura_carga is not None else "prumo+escala")),
+                             "pct_fusao_escala": round(100 * m["fusao"] / n, 1),
+                             "pct_prumo_congelado": round(100 * m["congelado"] / n, 1),
+                             "pct_escala_descartada": round(100 * m["divergencia"] / n, 1),
+                             "erro_altura_admitido_m": float(args.erro_altura),
+                             "erro_altura_medio_m": round(statistics.mean(m["erro_h"]), 3) if m["erro_h"] else None}}
         (out / "resumo.json").write_text(json.dumps(resumo, indent=2))
         print("\n=== RESUMO ===")
         print(json.dumps(resumo, indent=2, ensure_ascii=False))
         if publisher and not publisher.close(resumo):
             print("[api] AVISO: entrega incompleta; confira alertas.json e logs locais.", flush=True)
-
