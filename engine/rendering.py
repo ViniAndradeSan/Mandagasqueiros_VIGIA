@@ -82,21 +82,25 @@ def desenhar_carga_cabo(frame, box, hook, angulo, aprox, trilha, chao_px, tecnic
         texto(frame, "GANCHO FORA - APROXIMADO", (x1, y2 + 18), C_AMARELO, 0.5, 1)
 
 
-def desenhar_hud(frame, estado, cor_estado, info, sinais, fps, gravando, n_alertas, tecnico=True):
+def desenhar_hud(frame, estado, cor_estado, info, sinais, fps, gravando, n_alertas, tecnico=True, aviso=None):
     H, W = frame.shape[:2]
     caixa_translucida(frame, (0, 0), (W, 50), alpha=0.65)
     cv2.rectangle(frame, (0, 0), (8, 50), cor_estado, -1)
     texto(frame, estado, (20, 33), cor_estado, 0.8, 2)
     texto(frame, f"FPS {fps:4.1f}", (W - 130, 33), C_VERDE if fps >= 12 else C_VERMELHO, 0.65, 2)
+    if aviso:                                              # aviso PERMANENTE (tambem no modo cliente): a zona e aproximada
+        caixa_translucida(frame, (0, 50), (W, 78), alpha=0.65)
+        texto(frame, aviso, (14, 70), C_LARANJA, 0.5, 1)
     if tecnico:
         if gravando:
             cv2.circle(frame, (W - 160, 25), 8, C_VERMELHO, -1, cv2.LINE_AA)
             texto(frame, "REC", (W - 215, 33), C_VERMELHO, 0.6, 2)
+        dy = 28 if aviso else 0                            # desloca o painel para nao cobrir o aviso
         linhas_ = info + [f"Alertas: {n_alertas}"]
-        caixa_translucida(frame, (10, 60), (430, 70 + 22 * len(linhas_)))
+        caixa_translucida(frame, (10, 60 + dy), (430, 70 + dy + 22 * len(linhas_)))
         for i, l in enumerate(linhas_):
-            texto(frame, l, (18, 82 + 22 * i), C_BRANCO, 0.5, 1)
-        y0 = 80 + 22 * len(linhas_)
+            texto(frame, l, (18, 82 + dy + 22 * i), C_BRANCO, 0.5, 1)
+        y0 = 80 + dy + 22 * len(linhas_)
         caixa_translucida(frame, (10, y0), (430, y0 + 28 + 22 * max(1, len(sinais))))
         texto(frame, "SINAIS DE OPERACAO INSEGURA", (18, y0 + 20), C_BRANCO, 0.45, 1)
         if sinais:
@@ -104,7 +108,7 @@ def desenhar_hud(frame, estado, cor_estado, info, sinais, fps, gravando, n_alert
                 texto(frame, "! " + SINAIS_TXT[s], (18, y0 + 42 + 22 * i), C_LARANJA, 0.5, 2)
         else:
             texto(frame, "nenhum", (18, y0 + 42), C_VERDE, 0.5, 1)
-    for i, (c, n) in enumerate(((C_VERMELHO, "Zona vermelha (alerta)"), (C_AMARELO, "Zona amarela (aviso)"),
+    for i, (c, n) in enumerate(((C_VERMELHO, "Zona vermelha (alerta)"), (C_AMARELO, "Zona amarela (aviso / conservadora)"),
                                 (C_AZUL, "Conves"))):
         cv2.rectangle(frame, (12, H - 70 + 22 * i), (28, H - 56 + 22 * i), c, -1)
         texto(frame, n, (36, H - 58 + 22 * i), C_BRANCO, 0.45, 1)

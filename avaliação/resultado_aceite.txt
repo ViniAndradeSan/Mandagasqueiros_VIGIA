@@ -1,0 +1,51 @@
+ RuntimeWarning: Mean of empty slice
+  return {k: float(np.nanmean([x[k] for x in lst])) for k in lst[0]}
+
+Erro do prumo no chao (m): medio nos quadros suspensos | durante o transporte (12-20 s) | vies em Y (<0 = mais LONGE da camera)
+cenario             dFOV |                 legado |                  atual |                   novo |                oraculo
+afasta_e_devolve      -7 |   1.32  2.09  +2.09    |   0.41  0.40  +0.39    |   0.82  0.91  +0.90    |   0.43  0.43  +0.42   
+afasta_e_devolve      -3 |   1.32  2.09  +2.09    |   0.29  0.30  +0.30    |   0.36  0.38  +0.38    |   0.18  0.18  +0.17   
+afasta_e_devolve       0 |   1.32  2.09  +2.09    |   0.24  0.27  +0.26    |   0.16  0.12  -0.01    |   0.04  0.05  +0.00   
+afasta_e_devolve      +3 |   1.32  2.09  +2.09    |   0.20  0.22  +0.22    |   0.33  0.39  -0.38    |   0.16  0.17  -0.15   
+afasta_e_devolve      +7 |   1.32  2.09  +2.09    |   0.19  0.19  +0.17    |   0.70  0.84  -0.83    |   0.36  0.36  -0.34   
+aproxima              -7 |   1.06  1.42  -1.41    |   0.25  0.10  -0.02    |   0.70  0.71  +0.71    |   0.53  0.57  +0.57   
+aproxima              -3 |   1.06  1.42  -1.41    |   0.26  0.20  -0.20    |   0.30  0.31  +0.29    |   0.22  0.24  +0.24   
+aproxima               0 |   1.06  1.42  -1.41    |   0.28  0.28  -0.27    |   0.11  0.13  -0.01    |   0.03  0.03  +0.01   
+aproxima              +3 |   1.06  1.42  -1.41    |   0.34  0.36  -0.36    |   0.24  0.30  -0.29    |   0.20  0.22  -0.21   
+aproxima              +7 |   1.06  1.42  -1.41    |   0.45  0.51  -0.50    |   0.56  0.63  -0.62    |   0.45  0.50  -0.49   
+
+SEGURANCA (zona vermelha U amarela/conservadora): carga real dentro % | pessoas sob carga perdidas | area vermelha / conservadora (m2)
+cenario             dFOV |                 atual (sem margem) |               novo (margem conservadora)
+afasta_e_devolve      -7 | 100.0% perdidos   0/ 56 A  5.1/11.8 | 100.0% perdidos   0/ 56 A  4.7/14.7 (so vermelha: 0)
+afasta_e_devolve      -3 | 100.0% perdidos   0/ 56 A  5.0/11.5 | 100.0% perdidos   0/ 56 A  4.6/11.8 (so vermelha: 0)
+afasta_e_devolve       0 | 100.0% perdidos   0/ 56 A  5.0/11.4 | 100.0% perdidos   0/ 56 A  4.5/11.7 (so vermelha: 0)
+afasta_e_devolve      +3 | 100.0% perdidos   0/ 56 A  5.0/11.5 | 100.0% perdidos   0/ 56 A  4.6/13.0 (so vermelha: 0)
+afasta_e_devolve      +7 | 100.0% perdidos   0/ 56 A  5.2/11.9 | 100.0% perdidos   0/ 56 A  4.6/16.1 (so vermelha: 0)
+aproxima              -7 | 100.0% perdidos   0/  0 A  5.4/12.3 | 100.0% perdidos   0/  0 A  4.3/15.6 (so vermelha: 0)
+aproxima              -3 | 100.0% perdidos   0/  0 A  5.1/11.6 | 100.0% perdidos   0/  0 A  4.2/12.2 (so vermelha: 0)
+aproxima               0 | 100.0% perdidos   0/  0 A  4.8/11.0 | 100.0% perdidos   0/  0 A  4.1/11.0 (so vermelha: 0)
+aproxima              +3 | 100.0% perdidos   0/  0 A  4.5/10.4 | 100.0% perdidos   0/  0 A  4.0/10.7 (so vermelha: 0)
+aproxima              +7 | 100.0% perdidos   0/  0 A  4.3/10.0 | 100.0% perdidos   0/  0 A  4.0/10.7 (so vermelha: 0)
+
+Coeficiente medido (altura EXATA, so efeito do FOV): 0.073 m por grau de FOV errado | config FOV_M_POR_GRAU = 0.08
+
+=== CRITERIOS DE ACEITE ===
+PASS  A. aproxima, FOV certo: erro transporte <= 0,15 m: 0.13 m (atual 0.28, legado 1.42)
+PASS  A. aproxima, FOV certo: |vies Y| <= 0,07 m: -0.01 m
+PASS  B. afasta_e_devolve, FOV certo: erro medio nao pior que o atual (+0,03): 0.16 m (atual 0.24)
+PASS  B. aproxima, FOV certo: erro medio nao pior que o atual (+0,03): 0.11 m (atual 0.28)
+PASS  C. aproxima, FOV +3 graus: erro transporte nao pior que o atual (+0,03): 0.30 m (atual 0.36)
+PASS  D. afasta_e_devolve, FOV -7: carga real na zona conservadora >= 98% e 0 pessoas perdidas: 100.0% | perdidas 0/56
+PASS  D. afasta_e_devolve, FOV -3: carga real na zona conservadora >= 98% e 0 pessoas perdidas: 100.0% | perdidas 0/56
+PASS  D. afasta_e_devolve, FOV 0: carga real na zona conservadora >= 98% e 0 pessoas perdidas: 100.0% | perdidas 0/56
+PASS  D. afasta_e_devolve, FOV +3: carga real na zona conservadora >= 98% e 0 pessoas perdidas: 100.0% | perdidas 0/56
+PASS  D. afasta_e_devolve, FOV +7: carga real na zona conservadora >= 98% e 0 pessoas perdidas: 100.0% | perdidas 0/56
+PASS  D. aproxima, FOV -7: carga real na zona conservadora >= 98% e 0 pessoas perdidas: 100.0% | perdidas 0/0
+PASS  D. aproxima, FOV -3: carga real na zona conservadora >= 98% e 0 pessoas perdidas: 100.0% | perdidas 0/0
+PASS  D. aproxima, FOV 0: carga real na zona conservadora >= 98% e 0 pessoas perdidas: 100.0% | perdidas 0/0
+PASS  D. aproxima, FOV +3: carga real na zona conservadora >= 98% e 0 pessoas perdidas: 100.0% | perdidas 0/0
+PASS  D. aproxima, FOV +7: carga real na zona conservadora >= 98% e 0 pessoas perdidas: 100.0% | perdidas 0/0
+PASS  E. custo da altura por gancho < 3 ms/quadro: 0.10 ms (media)
+FAIL  C. aproxima, FOV -3 graus: erro transporte nao pior que o atual (+0,03): 0.31 m (atual 0.20)
+
+16 passaram, 1 falharam

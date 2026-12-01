@@ -1,16 +1,36 @@
 {
-  "video": "ine.mp4",
-  "frames": 364,
-  "alertas_criticos": 0,
-  "fps_medio": 4.9,
+  "video": "sintetico_2.mp4",
+  "frames": 1080,
+  "alertas_criticos": 2,
+  "fps_medio": 6.4,
   "pct_indeterminado": 0.0,
   "pct_aproximado": 0.0,
-  "angulo_max_observado_deg": 5.9,
+  "angulo_max_observado_deg": 16.4,
   "cobertura_balanco_pct": 100.0,
-  "escala_px_por_m": 27.3,
+  "escala_px_por_m": 104.5,
   "escala_fonte": "homography_local_scale",
-  "modelo": "yolo26x.pt",
-  "imgsz": 928,
-  "largura_carga_m": 1.5,
-  "video_processado": "C:\\Users\\vinic\\OneDrive\\\u00c1rea de Trabalho\\Projector\\saida\\ine_processado.mp4"
+  "modelo": "yolo26n.pt",
+  "imgsz": 480,
+  "largura_carga_m": 0.6,
+  "profundidade": {
+    "metodo": "prumo+escala",
+    "pct_fusao_escala": 0.0,
+    "pct_prumo_congelado": 74.0,
+    "pct_escala_descartada": 87.1,
+    "erro_altura_admitido_m": 0.1,
+    "erro_altura_medio_m": 0.1,
+    "pct_altura_por_gancho": 87.7
+  },
+  "fov": {
+    "graus": 70.0,
+    "fonte": "manual",
+    "calibrado": false,
+    "incerteza_graus": 7.5,
+    "aviso": "FOV NAO CALIBRADO (70 graus, valor informado/padrao; sem lente.json nem GeoCalib); foco da lente (1371 px) difere 24% do estimado pela homografia (1042 px). Delimitacao aproximada e conservadora: pode gerar alarmes adicionais e NAO garante cobertura integral da area de risco.",
+    "foco_diverge_pct": 24.0
+  },
+  "zona_conservadora": {
+    "margem_media_m": 1.21,
+    "margem_max_m": 1.5
+  }
 }

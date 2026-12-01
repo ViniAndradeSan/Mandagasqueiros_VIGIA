@@ -5,7 +5,7 @@ from uuid import UUID
 from pydantic import field_validator, model_validator
 from app.schemas.common import (
     Contract, NonNegative, TrackId, PixelPoint, PixelBox, Polygon,
-    TrackingStatus, RiskLevel, RiskStatus, Assessment, Scale, Signal, Depth,
+    TrackingStatus, RiskLevel, RiskStatus, Assessment, Scale, Signal, Depth, FovInfo,
     validate_box,
 )
 
@@ -89,6 +89,8 @@ class FrameTelemetry(Contract):
     vision: Vision
     risk: Risk
     depth: Depth | None = None       # opcional: motores sem 3D continuam no contrato antigo
+    fov: FovInfo | None = None
+    margem_conservadora_m: float | None = None   # largura da faixa amarela imposta pela incerteza (nao corrige o erro)
 
     @model_validator(mode="after")
     def lost_load_is_indeterminate(self):

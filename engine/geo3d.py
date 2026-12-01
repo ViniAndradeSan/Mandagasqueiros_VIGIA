@@ -198,6 +198,27 @@ Geo3D.ponto_na_esfera = _ponto_na_esfera
 Geo3D.elevacao_tan = _elevacao_tan
 
 
+def _pontos_em_alturas(self, px, py, hs):
+    """Vetorizado: (X, Y, zc) do ponto do chao sob o pixel supondo o objeto a CADA altura de hs (a 'quadrilizacao': uma
+    homografia por altura). A altura certa vem de fora (prumo, gancho ou cabo); o pixel sozinho nao a determina."""
+    d = self.raio_mundo(px, py)
+    zc = (self.s * hs - self.C[2]) / d[2]
+    Pc = zc[:, None] * (self.Ki @ np.array([px, py, 1.0]))[None, :]
+    Pw = (Pc - self.t) @ self.R
+    return Pw[:, 0], Pw[:, 1], zc
+
+
+def _proj_hs(self, X, Y, hs):
+    """Vetorizado: pixels (u, v) de pontos (X, Y, altura hs)."""
+    Pc = np.stack([X, Y, self.s * hs], 1) @ self.R.T + self.t
+    z = np.where(Pc[:, 2] > 1e-6, Pc[:, 2], np.nan)
+    return self.K[0, 0] * Pc[:, 0] / z + self.cx, self.K[1, 1] * Pc[:, 1] / z + self.cy
+
+
+Geo3D.pontos_em_alturas = _pontos_em_alturas
+Geo3D.proj_hs = _proj_hs
+
+
 class AlturaCarga:
     """Altura do centro da carga sem usar o tamanho da caixa.
     Subindo na vertical, o pixel anda sobre a linha do prumo -> a altura sai da posicao nela.
@@ -218,6 +239,73 @@ class AlturaCarga:
         else:
             self.ok = False                                    # congela (balanco nao e mudanca de altura)
         return self.z
+
+
+class AlturaGancho:
+    """Altura do centro da carga pelo GANCHO. O gancho pende S acima do centro da carga (S medido na calibracao). Para cada altura
+    candidata z, o pixel da carga da o ponto do chao; o gancho previsto fica S acima dele; vence o z em que o gancho previsto cai
+    no pixel do gancho observado. Diferente do prumo fixo, aproximar da camera NAO e confundido com descer.
+    Limites: o balanco em profundidade desloca o gancho (~ruido de 0,1 m em z) e um FOV errado enviesa (ver FOV_M_POR_GRAU)."""
+
+    def __init__(self, g3, S, z0, hmax=8.0, passo=0.02, tau=0.4, vmax=1.0, resid_max=25.0, sigma_px=3.0):
+        self.g3, self.S, self.z0, self.vmax, self.tau, self.resid_max, self.sigma_px = g3, float(S), float(z0), vmax, tau, resid_max, sigma_px
+        self.hs = np.arange(z0, hmax, passo)
+        self.passo = passo
+        self.reset()
+
+    def reset(self):
+        self.z, self.vz, self.ok, self.sig, self.t_prev = self.z0, 0.0, True, 0.0, None
+
+    def atualizar(self, t, cx, cy, hook_px, icada):
+        """Retorna (z, ok, incerteza_m). ok=False: sem medida valida neste quadro (mantem a ultima altura)."""
+        if not icada:
+            self.reset()
+            return self.z, True, 0.0
+        g3, hs = self.g3, self.hs
+        X, Y, zc = g3.pontos_em_alturas(cx, cy, hs)
+        u, v = g3.proj_hs(X, Y, hs + self.S)
+        d = np.hypot(u - hook_px[0], v - hook_px[1])
+        d = np.where((zc > 0.3) & np.isfinite(d), d, np.inf)
+        i = int(np.argmin(d))
+        if not np.isfinite(d[i]) or d[i] > self.resid_max:
+            self.ok = False
+            return self.z, False, self.sig
+        z_med = float(hs[i])
+        if 0 < i < len(hs) - 1 and np.isfinite(d[i - 1]) and np.isfinite(d[i + 1]):     # refina entre pontos da grade
+            a, b, c = d[i - 1] ** 2, d[i] ** 2, d[i + 1] ** 2
+            den = a - 2 * b + c
+            if den > 1e-9:
+                z_med += 0.5 * (a - c) / den * self.passo
+        k = max(1, int(0.1 / self.passo))
+        lo, hi = max(0, i - k), min(len(hs) - 1, i + k)
+        incl = (abs(d[hi] - d[i]) + abs(d[lo] - d[i])) / max((hi - lo) * self.passo, 1e-6) / 2 if np.isfinite(d[lo]) and np.isfinite(d[hi]) else 0.0
+        self.sig = float(min(1.0, max(0.05, self.sigma_px / max(incl, 1.0))))              # px de ruido / (px por metro de z)
+        dt = 0.0 if self.t_prev is None else max(t - self.t_prev, 0.0)
+        self.t_prev = t
+        if dt <= 0:                                            # primeira medida apos ligar: assume
+            self.z, self.vz = z_med, 0.0
+        else:
+            # filtro alfa-beta criticamente amortecido: acompanha a rampa do icamento SEM atraso (uma media movel atrasava ~0,4 s x v)
+            lam = math.exp(-dt / self.tau)
+            alfa, beta = 1.0 - lam * lam, (1.0 - lam) ** 2
+            z_pred = self.z + self.vz * dt
+            r = z_med - z_pred
+            self.vz = float(min(max(self.vz + beta * r / dt, -self.vmax), self.vmax))     # icamento real tem velocidade maxima
+            self.z = float(z_pred + alfa * r)
+        self.ok = True
+        return self.z, True, self.sig
+
+
+def fundir_altura(z_prumo, prumo_ok, z_gancho, gancho_ok, lim_div=0.30, peso_gancho=0.5):
+    """Funde as duas alturas. Retorna (z, divergencia_m, fonte).
+    Sem gancho: so o prumo. Concordam (<= lim_div) e o prumo nao congelou: media ponderada (peso_gancho). Discordam, ou o prumo congelou: confia no GANCHO
+    (e ele que nao se confunde com a aproximacao da camera) e devolve a divergencia, que alarga a zona CONSERVADORA (nao a vermelha)."""
+    if not gancho_ok or z_gancho is None:
+        return z_prumo, 0.0, "prumo"
+    div = abs(z_gancho - z_prumo)
+    if prumo_ok and div <= lim_div:
+        return (1.0 - peso_gancho) * z_prumo + peso_gancho * z_gancho, div, "prumo+gancho"
+    return z_gancho, div, "gancho"
 
 
 class Pendulo3D:
@@ -306,7 +394,7 @@ class Pendulo3D:
 
 
 def zonas(deck_w, pivo, load_g, R, meia_carga, vel_g=(0.0, 0.0), ext=None, t_antecipa=1.0, d_max=2.0, vel_min=0.12,
-          amarela_frac=0.5, amarela_min=0.5):
+          amarela_frac=0.5, amarela_min=0.5, amarela_extra=0.0):
     """Zona vermelha = disco do balanco (R + meia carga) em torno do pivo + pegada da carga, alongada pelo erro de altura
     (ao longo do raio da camera) e pela velocidade. Amarela = faixa de largura 50% do raio da vermelha (minimo 0,5 m)."""
     import math as _m
@@ -324,6 +412,6 @@ def zonas(deck_w, pivo, load_g, R, meia_carga, vel_g=(0.0, 0.0), ext=None, t_ant
         area = unary_union([area, _tr(area, ext[0], ext[1]), _tr(area, -ext[0], -ext[1])]).convex_hull
     vermelha = area.intersection(deck_w)
     r_eq = _m.sqrt(max(area.area, 1e-9) / _m.pi)
-    marg = max(amarela_frac * r_eq, amarela_min)
+    marg = max(amarela_frac * r_eq, amarela_min, amarela_extra)   # extra = margem de incerteza (zona conservadora)
     amarela = area.buffer(marg, resolution=24).intersection(deck_w).difference(vermelha)
     return vermelha, amarela

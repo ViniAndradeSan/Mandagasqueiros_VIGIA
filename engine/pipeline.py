@@ -23,12 +23,13 @@ from .config import (HOOK_BOX_PX, TOL_PERDA_CARGA, TOL_PERDA_GANCHO, JANELA, ALT
                      C_VERDE, C_AMARELO, C_VERMELHO, C_AZUL, C_LARANJA, JANELA_BALANCO_S,
                      ICADA_LIGA_FRAC, ICADA_DESLIGA_FRAC, VEL_MIN_MOVIMENTO_MS, SIN_MAX,
                      FATOR_CARGA_ALTURA, ANGULO_MAX_GRAUS, THETA_PISO_GRAUS, TAU_DECAI_R_S,
-                     PESO_ESCALA_OK, PESO_ESCALA_CONGELADO, LIM_CONSENSO_M, FATOR_ERRO_CONGELADO)
+                     PESO_ESCALA_OK, PESO_ESCALA_CONGELADO, LIM_CONSENSO_M, FATOR_ERRO_CONGELADO, PESO_GANCHO_CONSENSO, V_ICAMENTO_MAX_MS, TAU_ALTURA_GANCHO_S, LIM_DIVERGENCIA_ALTURA_M, GANCHO_RESIDUO_MAX_PX, ALTURA_MAX_GANCHO_M)
 from .device import resolver_dispositivo
 from .geometry import PlanoHomografia, coords_int
 from .calibration import calibrar, marcar_carga_gancho
 from .vision import Alvo, detectar_pessoas
-from .risk import calcular_zonas, projetar, nivel_pessoa, calcular_sinais
+from .risk import calcular_zonas, projetar, nivel_pessoa, calcular_sinais, margem_conservadora_m
+from .fov import avaliar_fov
 from .evidence import GestorEvidencias
 from .rendering import desenhar_zonas, desenhar_grade, desenhar_pessoa, desenhar_carga_cabo, desenhar_hud
 from . import geo3d
@@ -126,6 +127,7 @@ def main():
         calib["video"] = Path(args.video).name
         if lente:
             calib["lente"] = lente.para_dict()
+            calib["lente_fonte"] = info_lente.get("fonte")           # origem do FOV (arquivo/geocalib): vira aviso quando nao calibrado
         if auto:
             calib["aruco"] = {k: auto[k] for k in ("n_marcadores", "erro_rms_cm", "erro_max_cm")}
         calib_path.write_text(json.dumps(calib, indent=2))
@@ -182,7 +184,7 @@ def main():
     print(f"[processamento] {desc_dev}" + (" | FP16" if args.half else ""))
 
     # ---- geometria 3D: posicao da carga NO AR -> ponto do chao embaixo dela ----
-    g3, pend, alt3 = None, None, None
+    g3, pend, alt3, alt_g, fov_info = None, None, None, None, None
     if not args.sem_3d:
         try:
             _len = calib.get("lente")
@@ -204,6 +206,15 @@ def main():
                                        erro_altura=args.erro_altura, theta_max_deg=ANGULO_MAX_GRAUS,
                                        theta_piso_deg=THETA_PISO_GRAUS)
                 alt3 = geo3d.AlturaCarga(g3, 0.5 * largura_m)
+                if pend.S and args.altura_carga is None:             # altura pelo gancho (cabo de comprimento conhecido)
+                    alt_g = geo3d.AlturaGancho(g3, pend.S, 0.5 * largura_m, hmax=ALTURA_MAX_GANCHO_M, tau=TAU_ALTURA_GANCHO_S,
+                                               vmax=V_ICAMENTO_MAX_MS, resid_max=GANCHO_RESIDUO_MAX_PX)
+                fov_info = avaliar_fov(g3, c["ref_quad"], c["ref_size_m"], W, calib.get("lente_fonte"), bool(calib.get("lente")))
+                print(f"[fov] {fov_info['graus']:.0f} graus ({fov_info['fonte']}), incerteza +-{fov_info['incerteza_graus']:.1f}"
+                      + (f" | foco da lente x homografia: {fov_info['foco_diverge_pct']:.1f}% de diferenca" if fov_info["foco_diverge_pct"] is not None else ""))
+                if fov_info["aviso"]:
+                    print(f"[fov] AVISO: {fov_info['aviso']}")
+                print(f"[3D] altura da carga: {'prumo + gancho' if alt_g else 'so prumo (sem gancho valido)'}")
                 print("[3D] " + g3.resumo() + " | altura da carga por "
                       + ("valor medido" if args.altura_carga is not None else "prumo (escala so por consenso)")
                       + (f" | escala calibrada k={g3.k_tam:.2f} m" if tam_ok else " | escala por tamanho indisponivel")
@@ -211,7 +222,7 @@ def main():
                       + (f" | ponte {args.altura_ponte:g} m" if args.altura_ponte else " | ponte NAO informada: cabo = 4 m"))
         except Exception as e:                                       # noqa: BLE001  (nunca derruba o ao vivo)
             print(f"[3D] desligado por erro: {e}")
-            g3, pend, alt3 = None, None, None
+            g3, pend, alt3, alt_g, fov_info = None, None, None, None, None
 
     def no_chao3(px, py, zc):
         """Ponto do chao (m) embaixo do pixel (px, py) de um objeto a profundidade zc; sem 3D, o calculo antigo."""
@@ -237,7 +248,7 @@ def main():
     mostrar_grade = args.grade
     pessoas, frame_id = [], 0
     fps_ema, t_prev = fps_video, time.time()
-    m = {"frames": 0, "indeterminado": 0, "aproximado": 0, "com_gancho": 0, "angulos": [], "fps": [],
+    m = {"marg": [], "gancho_usado": 0, "frames": 0, "indeterminado": 0, "aproximado": 0, "com_gancho": 0, "angulos": [], "fps": [],
          "fusao": 0, "congelado": 0, "divergencia": 0, "erro_h": []}
 
     if not args.headless:
@@ -295,6 +306,7 @@ def main():
             risk_assessment, esc_px = "homography_2d", ALTURA_PESSOA_M * px_m
             z_prumo, z_esc, z_cg, conf_esc, erro_h = None, None, None, 0.0, args.erro_altura
             prumo_ok, lw = True, 0.0
+            z_gancho, div_h, fonte_z, marg_cons = None, 0.0, "prumo", 0.0
 
             if carga_ok:
                 bx1, by1, bx2, by2 = carga.box
@@ -311,6 +323,21 @@ def main():
                         if not prumo_ok:
                             erro_h *= FATOR_ERRO_CONGELADO          # prumo congelou: incerteza maior
                     z_prumo = z_cg
+                    if alt_g is not None and args.altura_carga is None:
+                        hk_e = None
+                        if gancho_ok:
+                            gb_ = gancho.box
+                            hk_e = ((gb_[0] + gb_[2]) / 2.0, (gb_[1] + gb_[3]) / 2.0)
+                        if not icada:
+                            alt_g.reset()
+                        elif hk_e is not None and (by1 - hk_e[1]) > 5:       # gancho visivel e acima da carga
+                            z_g, g_ok, _sig = alt_g.atualizar(t, cx, cy, hk_e, icada)
+                            z_gancho = z_g if g_ok else None
+                            z_cg, div_h, fonte_z = geo3d.fundir_altura(z_prumo, prumo_ok, z_gancho, g_ok, LIM_DIVERGENCIA_ALTURA_M,
+                                                                          PESO_GANCHO_CONSENSO)
+                            if g_ok:
+                                m["gancho_usado"] += 1
+                    z_base = z_cg
                     # ---- 2a estimativa: tamanho aparente da caixa (escala ja suavizada em Alvo) ----
                     if (icada and g3.k_tam is not None and carga.escala_ok
                             and args.altura_carga is None):
@@ -318,11 +345,11 @@ def main():
                         if zc_e is not None and zc_e > 0.3:
                             z_esc = float(g3.ponto(cx, cy, zc_e)[2])
                     if z_esc is not None:
-                        diverg = abs(z_esc - z_prumo)
+                        diverg = abs(z_esc - z_base)
                         if diverg <= LIM_CONSENSO_M:
                             # consenso: a escala da um voto pequeno; nunca assume (o CSRT nao mede aproximacao)
                             conf_esc = PESO_ESCALA_CONGELADO if not prumo_ok else PESO_ESCALA_OK
-                            z_cg = (1 - conf_esc) * z_prumo + conf_esc * z_esc
+                            z_cg = (1 - conf_esc) * z_base + conf_esc * z_esc
                             risk_assessment = "geo3d_pendulum+scale"
                         else:
                             # discordancia: escala e ruidosa (perspectiva/rotacao da caixa) -> ignora e sinaliza
@@ -413,7 +440,11 @@ def main():
                         m["congelado"] += 1
                     if z_cg is not None:
                         m["erro_h"].append(erro_h)
-                    vermelha, amarela = calcular_zonas(deck_w, pivo, load_g, R_atual, meia_carga, vel_g, ext_zona)
+                    if g3 is not None and z_cg is not None and fov_info is not None:
+                        marg_cons = margem_conservadora_m(fov_info["incerteza_graus"], div_h,
+                                                          g3.elevacao_tan(load_g[0], load_g[1], z_cg))
+                        m["marg"].append(marg_cons)
+                    vermelha, amarela = calcular_zonas(deck_w, pivo, load_g, R_atual, meia_carga, vel_g, ext_zona, marg_cons)
                     verm_px, amar_px = projetar(plano, vermelha), projetar(plano, amarela)
                     for p in pessoas:
                         niveis[id(p)] = nivel_pessoa(plano, p, vermelha, amarela, deck_ok)
@@ -435,7 +466,8 @@ def main():
                     if novos:
                         gestor.disparar({
                             "frame_id": frame_id, "timestamp_ms": int(t * 1000), "person_ids": sorted(novos),
-                            "level": "red", "assessment": risk_assessment, "approximate": aprox,
+                            "level": "red", "assessment": risk_assessment,
+                            "approximate": bool(aprox or (fov_info is not None and fov_info["aviso"])),
                             "scale": {"person_height_px": round(esc_px, 1), "source": plano.fonte},
                             "swing_radius_m": round(R_atual, 2), "load_moving": bool(carga_movendo),
                             "unassessed_people": len(nao_avaliados), "signals": sinais})
@@ -507,7 +539,8 @@ def main():
                     est_h, cor_h = "MONITORANDO", C_VERDE
                 elif estado.startswith("INDETERMINADO"):
                     est_h = "NAO CONSIGO AVALIAR"
-            desenhar_hud(frame, est_h, cor_h, info, sinais, fps_ema, gestor.gravando, len(gestor.alertas), tecnico)
+            desenhar_hud(frame, est_h, cor_h, info, sinais, fps_ema, gestor.gravando, len(gestor.alertas), tecnico,
+                         aviso=(fov_info or {}).get("aviso_curto"))
 
             gestor.push(frame)
             if dump or publisher:
@@ -520,7 +553,13 @@ def main():
                               "escala_m": None if z_esc is None else round(z_esc, 3),
                               "final_m": None if z_cg is None else round(z_cg, 3),
                               "peso_escala": round(conf_esc, 3), "erro_h_m": round(erro_h, 3),
+                              "gancho_m": None if z_gancho is None else round(z_gancho, 3),
+                              "divergencia_gancho_m": round(div_h, 3), "fonte_altura": fonte_z,
                               "prumo_ok": prumo_ok, "largura_px": round(lw, 1), "metodo": risk_assessment},
+                    "fov": None if fov_info is None else {
+                        "graus": fov_info["graus"], "fonte": fov_info["fonte"], "calibrado": fov_info["calibrado"],
+                        "incerteza_graus": fov_info["incerteza_graus"], "aviso": fov_info["aviso"]},
+                    "margem_conservadora_m": round(marg_cons, 3),
                     "vision": {
                         "load": {"bbox": [int(v) for v in carga.box], "status": "tracking" if carga_ok else "lost",
                                  "velocity_px_s": [round(v, 1) for v in vel]},
@@ -617,7 +656,12 @@ def main():
                              "pct_prumo_congelado": round(100 * m["congelado"] / n, 1),
                              "pct_escala_descartada": round(100 * m["divergencia"] / n, 1),
                              "erro_altura_admitido_m": float(args.erro_altura),
-                             "erro_altura_medio_m": round(statistics.mean(m["erro_h"]), 3) if m["erro_h"] else None}}
+                             "erro_altura_medio_m": round(statistics.mean(m["erro_h"]), 3) if m["erro_h"] else None,
+                             "pct_altura_por_gancho": round(100 * m["gancho_usado"] / n, 1)},
+            "fov": None if fov_info is None else {k: fov_info[k] for k in
+                                                  ("graus", "fonte", "calibrado", "incerteza_graus", "aviso", "foco_diverge_pct")},
+            "zona_conservadora": {"margem_media_m": round(statistics.mean(m["marg"]), 2) if m["marg"] else None,
+                                  "margem_max_m": round(max(m["marg"]), 2) if m["marg"] else None}}
         (out / "resumo.json").write_text(json.dumps(resumo, indent=2))
         print("\n=== RESUMO ===")
         print(json.dumps(resumo, indent=2, ensure_ascii=False))

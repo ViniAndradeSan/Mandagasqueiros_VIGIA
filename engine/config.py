@@ -8,6 +8,21 @@ ESCALA_BETA = 0.12                     # EMA da escala da caixa (~8 quadros): fi
 PESO_ESCALA_OK = 0.15                  # voto da escala so quando CONCORDA com o prumo (CSRT nao mede aproximacao)
 PESO_ESCALA_CONGELADO = 0.0            # nunca deixa a escala ASSUMIR: no sintetico ela errou 0,85 m vs 0,21 m do prumo
 LIM_CONSENSO_M = 0.35                  # acima disto as estimativas discordam -> descarta a escala, aumenta a incerteza
+# Altura pelo GANCHO: o cabo tem comprimento conhecido (S), entao a separacao gancho<->carga na imagem diz a profundidade.
+# Nao se confunde quando a carga se aproxima da camera (o prumo fixo se confunde: la descer e aproximar sao o mesmo movimento no pixel).
+V_ICAMENTO_MAX_MS = 1.0                 # a altura nao muda mais rapido que um icamento real (m/s)
+TAU_ALTURA_GANCHO_S = 0.4               # suavizacao da altura medida pelo gancho
+PESO_GANCHO_CONSENSO = 0.5              # peso do gancho na media com o prumo quando concordam
+LIM_DIVERGENCIA_ALTURA_M = 0.30         # gancho x prumo discordam acima disto: confia no gancho e alarga a zona conservadora
+GANCHO_RESIDUO_MAX_PX = 80.0            # gancho previsto x observado: o balanco (S*tan 20 graus ~ 100 px) desloca na horizontal sem enviesar a altura; acima disto = rastreador perdido
+ALTURA_MAX_GANCHO_M = 8.0               # busca de altura ate aqui
+# Zona CONSERVADORA (= faixa amarela): largura pela incerteza geometrica. NAO corrige o erro, so reduz a chance de deixar alguem de fora.
+FOV_FAIXA_TIPICA = (70.0, 85.0)         # FOV horizontal tipico de celular (graus)
+FOV_INCERTEZA_GRAUS = {"arquivo": 1.5, "geocalib": 3.0, "desconhecida": 4.0, "manual": 7.5}
+FOV_M_POR_GRAU = 0.08                   # erro de posicao no chao por grau de FOV errado (medido: scripts/avalia_aproximacao.py)
+FOCO_DIVERGE_MAX = 0.10                 # foco da lente x foco pela homografia dos ArUco: acima disto avisa e sobe a incerteza
+FOV_INCERTEZA_FOCO_GRAUS = 5.0          # incerteza assumida quando o foco diverge
+MARGEM_CONSERVADORA_MAX_M = 1.5         # teto (a zona nao pode ficar absurda: ver FATOR_ERRO_CONGELADO)
 FATOR_ERRO_CONGELADO = 1.0             # ZONA: nao ampliar por congelamento (rodada anterior ficou absurda)
 RAIO_PESSOA_M = 0.35                    # "pegada" da pessoa no chao
 T_ANTECIPA_S = 1.0                      # zona avanca na direcao do movimento: velocidade x este tempo

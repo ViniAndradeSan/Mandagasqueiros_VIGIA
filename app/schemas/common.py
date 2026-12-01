@@ -71,6 +71,9 @@ class Depth(Contract):
     prumo_ok: bool
     largura_px: float
     metodo: Assessment
+    gancho_m: float | None = None             # altura pelo gancho (cabo de comprimento conhecido)
+    divergencia_gancho_m: NonNegativeFloat | None = None
+    fonte_altura: str | None = None           # prumo | gancho | prumo+gancho
 
 
 class DepthSummary(Contract):
@@ -81,6 +84,22 @@ class DepthSummary(Contract):
     pct_escala_descartada: float
     erro_altura_admitido_m: float
     erro_altura_medio_m: float | None = None
+    pct_altura_por_gancho: Percent | None = None
+
+
+class FovInfo(Contract):
+    """Confianca no FOV da camera: o maior limitador de precisao do prumo depois da altura."""
+    graus: PositiveFloat
+    fonte: str                                # arquivo | geocalib | desconhecida | manual
+    calibrado: bool
+    incerteza_graus: NonNegativeFloat
+    aviso: str | None = None
+    foco_diverge_pct: NonNegativeFloat | None = None
+
+
+class ZonaConservadora(Contract):
+    margem_media_m: NonNegativeFloat | None = None
+    margem_max_m: NonNegativeFloat | None = None
 
 
 def validate_box(box: PixelBox) -> PixelBox:

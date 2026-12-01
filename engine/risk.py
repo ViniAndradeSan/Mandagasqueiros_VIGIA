@@ -5,14 +5,15 @@ from . import geo3d
 from .geometry import poligonos
 from .config import (VEL_MIN_MOVIMENTO_MS, T_ANTECIPA_S, D_ANTECIPA_MAX_M, AMARELA_FRAC, AMARELA_MIN_M,
                      LIM_CHAO_M, RAIO_PESSOA_M, ANGULO_SWAY_FORTE, VEL_SWAY_MS, DIST_AGLOMERADO_M,
-                     VEL_DESCIDA_RAPIDA_MS)
+                     VEL_DESCIDA_RAPIDA_MS, FOV_M_POR_GRAU, MARGEM_CONSERVADORA_MAX_M)
 
 
-def calcular_zonas(deck_w, pivo, load_g, R, meia_carga, vel_g=(0.0, 0.0), ext=None):
+def calcular_zonas(deck_w, pivo, load_g, R, meia_carga, vel_g=(0.0, 0.0), ext=None, margem_conservadora_m=0.0):
     """Zona vermelha = disco do balanco (R + meia carga) no pivo + pegada da carga, alongada pelo erro de altura
-    (ext, ao longo do raio da camera) e pela velocidade. Amarela = faixa de 50% do raio da vermelha (min 0,5 m)."""
+    (ext, ao longo do raio da camera) e pela velocidade. Amarela = faixa de 50% do raio da vermelha (min 0,5 m), que vira a zona
+    CONSERVADORA quando a incerteza geometrica pede mais (margem_conservadora_m). A vermelha NAO muda: e a estimativa do modelo."""
     return geo3d.zonas(deck_w, pivo, load_g, R, meia_carga, vel_g, ext, T_ANTECIPA_S, D_ANTECIPA_MAX_M,
-                       VEL_MIN_MOVIMENTO_MS, AMARELA_FRAC, AMARELA_MIN_M)
+                       VEL_MIN_MOVIMENTO_MS, AMARELA_FRAC, AMARELA_MIN_M, margem_conservadora_m)
 
 
 def projetar(plano, g):
@@ -56,3 +57,11 @@ def calcular_sinais(angulo, vel_ms, em_zona):
 
 SINAIS_TXT = {"strong_sway": "BALANCO FORTE", "people_grouped": "PESSOAS AGLOMERADAS",
               "load_descending_fast": "CARGA DESCENDO RAPIDO C/ PESSOAS"}
+
+
+def margem_conservadora_m(fov_incerteza_graus, divergencia_altura_m, tan_el):
+    """Largura (m) que a zona conservadora precisa ter para cobrir a incerteza: FOV (erro de posicao por grau) e divergencia entre as
+    estimativas de altura (erro de altura / tan da elevacao = erro no chao ao longo do raio da camera). Soma em quadratura; com teto."""
+    m_fov = FOV_M_POR_GRAU * max(fov_incerteza_graus, 0.0)
+    m_div = max(divergencia_altura_m, 0.0) / max(tan_el, 0.15)
+    return float(min(MARGEM_CONSERVADORA_MAX_M, math.hypot(m_fov, m_div)))
