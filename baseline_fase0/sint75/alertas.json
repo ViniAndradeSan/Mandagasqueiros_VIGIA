@@ -1,0 +1,21 @@
+[
+  {
+    "frame_id": 423,
+    "timestamp_ms": 14100,
+    "person_ids": [
+      4
+    ],
+    "level": "red",
+    "assessment": "geo3d_pendulum+scale",
+    "approximate": false,
+    "scale": {
+      "person_height_px": 195.6,
+      "source": "homography_local_scale"
+    },
+    "swing_radius_m": 0.62,
+    "load_moving": true,
+    "unassessed_people": 0,
+    "signals": [],
+    "clip": "baseline_fase0\\sint75\\clipes\\alerta_01_t14.1s.mp4"
+  }
+]

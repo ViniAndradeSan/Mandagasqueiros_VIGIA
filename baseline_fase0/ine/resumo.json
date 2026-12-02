@@ -1,0 +1,37 @@
+{
+  "video": "ine.mp4",
+  "frames": 903,
+  "alertas_criticos": 0,
+  "fps_medio": 6.0,
+  "pct_indeterminado": 0.0,
+  "pct_aproximado": 0.0,
+  "angulo_max_observado_deg": 11.4,
+  "cobertura_balanco_pct": 100.0,
+  "escala_px_por_m": 25.8,
+  "escala_fonte": "homography_local_scale",
+  "modelo": "yolo26n.pt",
+  "imgsz": 928,
+  "largura_carga_m": 1.5,
+  "profundidade": {
+    "metodo": "prumo+escala",
+    "pct_fusao_escala": 0.0,
+    "pct_prumo_congelado": 69.3,
+    "pct_escala_descartada": 99.8,
+    "erro_altura_admitido_m": 0.1,
+    "erro_altura_medio_m": 0.1,
+    "pct_altura_por_gancho": 0.0
+  },
+  "fov": {
+    "graus": 70.0,
+    "fonte": "manual",
+    "calibrado": false,
+    "incerteza_graus": 10.0,
+    "aviso": "FOV NAO CALIBRADO (70 graus, valor informado/padrao; sem tabuleiro nem confirmacao). Delimitacao aproximada e conservadora: pode gerar alarmes adicionais e NAO garante cobertura integral da area de risco.",
+    "nota": null,
+    "foco_diverge_pct": 32.9
+  },
+  "zona_conservadora": {
+    "margem_media_m": 1.0,
+    "margem_max_m": 1.0
+  }
+}

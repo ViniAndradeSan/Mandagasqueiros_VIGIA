@@ -1,0 +1,46 @@
+﻿[calibracao] horizonte da homografia em y=106px (imagem 480px); prumo y=372px; conves y de 196 a 470
+[processamento] CPU (forcado)
+[fov] 70 graus (manual), incerteza +-10.0 | diagnostico: foco da lente x homografia 32.9% (nao entra na incerteza)
+[fov] AVISO: FOV NAO CALIBRADO (70 graus, valor informado/padrao; sem tabuleiro nem confirmacao). Delimitacao aproximada e conservadora: pode gerar alarmes adicionais e NAO garante cobertura integral da area de risco.
+[3D] altura da carga: PRUMO. O gancho roda em sombra (so decide se a carga apoiou): o FOV nao esta calibrado e, com FOV errado, o gancho piorou o erro. Use tabuleiro ou --fov-confirmado (ou --gancho-sempre) para liga-lo.
+[3D] foco 457px (FOV 70 graus informado/padrao) | camera a 12.4 m do piso | FOV horizontal 70 graus | altura da carga por prumo (escala so por consenso) | escala calibrada k=2.59 m | gancho a 6.01 m do centro da carga | ponte NAO informada: cabo = 4 m
+Rodando. Q sai | ESPACO pausa | R remarca | 1/2/3 altura da carga | G grade 2 m | H oculta/mostra info tecnica | F tela cheia
+
+=== RESUMO ===
+{
+  "video": "ine.mp4",
+  "frames": 903,
+  "alertas_criticos": 0,
+  "fps_medio": 6.0,
+  "pct_indeterminado": 0.0,
+  "pct_aproximado": 0.0,
+  "angulo_max_observado_deg": 11.4,
+  "cobertura_balanco_pct": 100.0,
+  "escala_px_por_m": 25.8,
+  "escala_fonte": "homography_local_scale",
+  "modelo": "yolo26n.pt",
+  "imgsz": 928,
+  "largura_carga_m": 1.5,
+  "profundidade": {
+    "metodo": "prumo+escala",
+    "pct_fusao_escala": 0.0,
+    "pct_prumo_congelado": 69.3,
+    "pct_escala_descartada": 99.8,
+    "erro_altura_admitido_m": 0.1,
+    "erro_altura_medio_m": 0.1,
+    "pct_altura_por_gancho": 0.0
+  },
+  "fov": {
+    "graus": 70.0,
+    "fonte": "manual",
+    "calibrado": false,
+    "incerteza_graus": 10.0,
+    "aviso": "FOV NAO CALIBRADO (70 graus, valor informado/padrao; sem tabuleiro nem confirmacao). Delimitacao aproximada e conservadora: pode gerar alarmes adicionais e NAO garante cobertura integral da area de risco.",
+    "nota": null,
+    "foco_diverge_pct": 32.9
+  },
+  "zona_conservadora": {
+    "margem_media_m": 1.0,
+    "margem_max_m": 1.0
+  }
+}
