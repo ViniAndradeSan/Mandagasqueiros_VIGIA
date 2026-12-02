@@ -1,0 +1,22 @@
+// Diagnostic only: intentionally not included in the production tsconfig.
+import type { components } from './backend';
+import { runSchema, statusSchema, latestSchema, alertSchema, metricsSchema } from '../../../frontend/lib/contracts';
+type Run=ReturnType<typeof runSchema.parse>;
+type Status=ReturnType<typeof statusSchema.parse>;
+type Latest=ReturnType<typeof latestSchema.parse>;
+type Alert=ReturnType<typeof alertSchema.parse>;
+type Metrics=ReturnType<typeof metricsSchema.parse>;
+declare const nativeRun:components['schemas']['RunInfo'];
+declare const nativeStatus:components['schemas']['RunStatus'];
+declare const nativeLatest:components['schemas']['LatestTelemetry'];
+declare const nativeAlert:components['schemas']['AlertRecord'];
+declare const nativeMetrics:components['schemas']['MetricsRecord'];
+declare const frontendRun:Run;
+declare const frontendMetrics:Metrics;
+export const nativeToFrontendRun:Run=nativeRun;
+export const nativeToFrontendStatus:Status=nativeStatus;
+export const nativeToFrontendLatest:Latest=nativeLatest;
+export const nativeToFrontendAlert:Alert=nativeAlert;
+export const nativeToFrontendMetrics:Metrics=nativeMetrics;
+export const frontendToNativeRun:components['schemas']['RunInfo']=frontendRun;
+export const frontendToNativeMetrics:components['schemas']['MetricsRecord']=frontendMetrics;

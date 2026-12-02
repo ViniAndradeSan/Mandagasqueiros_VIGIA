@@ -1,0 +1,59 @@
+{
+  "original_preserved": true,
+  "comparison": [
+    {
+      "repeat": 1,
+      "run_id": "167507b4-d1e2-434d-95ad-b0c22882088d",
+      "same_alert_payloads_except_clip_path": true,
+      "same_frame_dump_bytes": true,
+      "same_metrics_except_fps": true,
+      "final_status": {
+        "run": {
+          "camera_id": "etapa1-repeat-1",
+          "source_mode": "video",
+          "run_id": "167507b4-d1e2-434d-95ad-b0c22882088d",
+          "created_at": "2026-11-29T21:26:34.715765Z",
+          "finished_at": "2026-11-29T21:28:24.647498Z"
+        },
+        "state": "finished",
+        "latest_frame_id": 959,
+        "last_telemetry_at": "2026-11-29T21:28:24.630495Z",
+        "telemetry_age_s": 234.01600000000326,
+        "stale_after_s": 5.0,
+        "alerts_count": 3,
+        "metrics_available": true
+      },
+      "wall_seconds": 127.465
+    },
+    {
+      "repeat": 2,
+      "run_id": "e8e60c39-175a-4f2d-9c8f-b9cb69f93ebe",
+      "same_alert_payloads_except_clip_path": true,
+      "same_frame_dump_bytes": true,
+      "same_metrics_except_fps": true,
+      "final_status": {
+        "run": {
+          "camera_id": "etapa1-repeat-2",
+          "source_mode": "video",
+          "run_id": "e8e60c39-175a-4f2d-9c8f-b9cb69f93ebe",
+          "created_at": "2026-11-29T21:28:35.124075Z",
+          "finished_at": "2026-11-29T21:30:17.692243Z"
+        },
+        "state": "finished",
+        "latest_frame_id": 959,
+        "last_telemetry_at": "2026-11-29T21:30:17.675239Z",
+        "telemetry_age_s": 120.98399999999674,
+        "stale_after_s": 5.0,
+        "alerts_count": 3,
+        "metrics_available": true
+      },
+      "wall_seconds": 112.728
+    }
+  ],
+  "fps": [
+    11.0,
+    9.6,
+    10.2
+  ]
+}
+MANIFEST 68 files; excludes itself and active stdout log

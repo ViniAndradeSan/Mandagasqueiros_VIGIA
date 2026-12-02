@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "private_files_ignored": true,
+  "operational_credentials_or_grants": false,
+  "redis_configured": true,
+  "redis_authenticated_read": true,
+  "api_healthy": true,
+  "built_frontend": true,
+  "frontend_port_free": true,
+  "production_changes": false
+}

@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "baseline_files": 201,
+  "modified_existing_files": [
+    "frontend\\.env.example",
+    "frontend\\package.json",
+    "frontend\\README.md",
+    "frontend\\app\\session-check.tsx",
+    "frontend\\lib\\handlers.ts",
+    "frontend\\lib\\auth.ts"
+  ],
+  "new_frontend_files": [
+    "frontend/.gitignore",
+    "frontend/ETAPA4.md",
+    "frontend/app/api/auth/login/route.ts",
+    "frontend/app/api/auth/logout/route.ts",
+    "frontend/app/api/auth/session/route.ts",
+    "frontend/lib/association.ts",
+    "frontend/lib/auth-store.ts",
+    "frontend/lib/login.ts",
+    "frontend/lib/passwords.ts",
+    "frontend/scripts/create-demo-accounts.ts",
+    "frontend/tests/auth-http-integration.ts",
+    "frontend/tests/auth.test.ts",
+    "frontend/tests/demo-fixture.ts",
+    "frontend/tests/provisioning.test.ts"
+  ],
+  "protected_changes": [],
+  "backend_engine_and_previous_evidence_preserved": true,
+  "git_diff_check_exit": 0,
+  "git_diff_check_output": [],
+  "untracked_source_whitespace_errors": [],
+  "source_files_checked": 38,
+  "preexisting_whitespace_findings": [
+    {
+      "path": "frontend/tsconfig.json",
+      "messages": [
+        "frontend/tsconfig.json:41: trailing whitespace.",
+        "+}"
+      ]
+    }
+  ]
+}

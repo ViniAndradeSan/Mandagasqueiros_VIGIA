@@ -1,0 +1,12 @@
+{
+  "receiving_samples": 977,
+  "interpretation": "Sticky invalidation first observed at finished; no observed track loss in receiving samples. Sampling cannot prove continuity between requests.",
+  "invalid_receiving_samples": 0,
+  "samples": 978,
+  "terminal_samples": 1,
+  "terminal_tracks": [
+    1,
+    2
+  ],
+  "terminal_frame": 1799
+}

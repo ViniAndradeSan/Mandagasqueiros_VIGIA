@@ -1,0 +1,373 @@
+{"observed_at_utc": "2026-11-30T19:49:47Z", "frame_id": 2, "timestamp_ms": 66, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:47Z", "frame_id": 4, "timestamp_ms": 133, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:47Z", "frame_id": 7, "timestamp_ms": 233, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:47Z", "frame_id": 10, "timestamp_ms": 333, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:48Z", "frame_id": 13, "timestamp_ms": 433, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:48Z", "frame_id": 16, "timestamp_ms": 533, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:48Z", "frame_id": 19, "timestamp_ms": 633, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:48Z", "frame_id": 22, "timestamp_ms": 733, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:49Z", "frame_id": 25, "timestamp_ms": 833, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:49Z", "frame_id": 28, "timestamp_ms": 933, "track_ids": [-1], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:49Z", "frame_id": 30, "timestamp_ms": 1000, "track_ids": [], "lost_since_sample": [-1]}
+{"observed_at_utc": "2026-11-30T19:49:49Z", "frame_id": 34, "timestamp_ms": 1133, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:50Z", "frame_id": 37, "timestamp_ms": 1233, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:50Z", "frame_id": 40, "timestamp_ms": 1333, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:50Z", "frame_id": 43, "timestamp_ms": 1433, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:50Z", "frame_id": 46, "timestamp_ms": 1533, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:51Z", "frame_id": 49, "timestamp_ms": 1633, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:51Z", "frame_id": 51, "timestamp_ms": 1700, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:51Z", "frame_id": 54, "timestamp_ms": 1800, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:51Z", "frame_id": 57, "timestamp_ms": 1900, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:52Z", "frame_id": 60, "timestamp_ms": 2000, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:52Z", "frame_id": 62, "timestamp_ms": 2066, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:52Z", "frame_id": 65, "timestamp_ms": 2166, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:53Z", "frame_id": 68, "timestamp_ms": 2266, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:53Z", "frame_id": 71, "timestamp_ms": 2366, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:53Z", "frame_id": 73, "timestamp_ms": 2433, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:53Z", "frame_id": 76, "timestamp_ms": 2533, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:54Z", "frame_id": 79, "timestamp_ms": 2633, "track_ids": [], "lost_since_sample": [3]}
+{"observed_at_utc": "2026-11-30T19:49:54Z", "frame_id": 82, "timestamp_ms": 2733, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:54Z", "frame_id": 85, "timestamp_ms": 2833, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:54Z", "frame_id": 88, "timestamp_ms": 2933, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:55Z", "frame_id": 91, "timestamp_ms": 3033, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:55Z", "frame_id": 94, "timestamp_ms": 3133, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:55Z", "frame_id": 97, "timestamp_ms": 3233, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:55Z", "frame_id": 100, "timestamp_ms": 3333, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:56Z", "frame_id": 103, "timestamp_ms": 3433, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:56Z", "frame_id": 105, "timestamp_ms": 3500, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:56Z", "frame_id": 108, "timestamp_ms": 3600, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:56Z", "frame_id": 111, "timestamp_ms": 3700, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:57Z", "frame_id": 114, "timestamp_ms": 3800, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:57Z", "frame_id": 116, "timestamp_ms": 3866, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:57Z", "frame_id": 119, "timestamp_ms": 3966, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:57Z", "frame_id": 122, "timestamp_ms": 4066, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:58Z", "frame_id": 125, "timestamp_ms": 4166, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:58Z", "frame_id": 128, "timestamp_ms": 4266, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:58Z", "frame_id": 131, "timestamp_ms": 4366, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:58Z", "frame_id": 134, "timestamp_ms": 4466, "track_ids": [], "lost_since_sample": [3]}
+{"observed_at_utc": "2026-11-30T19:49:59Z", "frame_id": 136, "timestamp_ms": 4533, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:59Z", "frame_id": 139, "timestamp_ms": 4633, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:59Z", "frame_id": 142, "timestamp_ms": 4733, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:49:59Z", "frame_id": 145, "timestamp_ms": 4833, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:00Z", "frame_id": 148, "timestamp_ms": 4933, "track_ids": [-1], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:00Z", "frame_id": 150, "timestamp_ms": 5000, "track_ids": [], "lost_since_sample": [-1]}
+{"observed_at_utc": "2026-11-30T19:50:00Z", "frame_id": 153, "timestamp_ms": 5100, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:00Z", "frame_id": 156, "timestamp_ms": 5200, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:01Z", "frame_id": 159, "timestamp_ms": 5300, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:01Z", "frame_id": 162, "timestamp_ms": 5400, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:01Z", "frame_id": 165, "timestamp_ms": 5500, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:01Z", "frame_id": 167, "timestamp_ms": 5566, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:02Z", "frame_id": 170, "timestamp_ms": 5666, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:02Z", "frame_id": 173, "timestamp_ms": 5766, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:02Z", "frame_id": 176, "timestamp_ms": 5866, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:02Z", "frame_id": 179, "timestamp_ms": 5966, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:03Z", "frame_id": 182, "timestamp_ms": 6066, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:03Z", "frame_id": 185, "timestamp_ms": 6166, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:03Z", "frame_id": 188, "timestamp_ms": 6266, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:03Z", "frame_id": 191, "timestamp_ms": 6366, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:04Z", "frame_id": 193, "timestamp_ms": 6433, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:04Z", "frame_id": 196, "timestamp_ms": 6533, "track_ids": [], "lost_since_sample": [3]}
+{"observed_at_utc": "2026-11-30T19:50:04Z", "frame_id": 199, "timestamp_ms": 6633, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:04Z", "frame_id": 202, "timestamp_ms": 6733, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:05Z", "frame_id": 205, "timestamp_ms": 6833, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:05Z", "frame_id": 208, "timestamp_ms": 6933, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:05Z", "frame_id": 210, "timestamp_ms": 7000, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:06Z", "frame_id": 213, "timestamp_ms": 7100, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:06Z", "frame_id": 216, "timestamp_ms": 7200, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:06Z", "frame_id": 219, "timestamp_ms": 7300, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:06Z", "frame_id": 222, "timestamp_ms": 7400, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:07Z", "frame_id": 224, "timestamp_ms": 7466, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:07Z", "frame_id": 227, "timestamp_ms": 7566, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:07Z", "frame_id": 230, "timestamp_ms": 7666, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:07Z", "frame_id": 233, "timestamp_ms": 7766, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:08Z", "frame_id": 236, "timestamp_ms": 7866, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:08Z", "frame_id": 239, "timestamp_ms": 7966, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:08Z", "frame_id": 242, "timestamp_ms": 8066, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:08Z", "frame_id": 244, "timestamp_ms": 8133, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:09Z", "frame_id": 247, "timestamp_ms": 8233, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:09Z", "frame_id": 250, "timestamp_ms": 8333, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:09Z", "frame_id": 253, "timestamp_ms": 8433, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:09Z", "frame_id": 256, "timestamp_ms": 8533, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:10Z", "frame_id": 259, "timestamp_ms": 8633, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:10Z", "frame_id": 261, "timestamp_ms": 8700, "track_ids": [], "lost_since_sample": [3]}
+{"observed_at_utc": "2026-11-30T19:50:10Z", "frame_id": 264, "timestamp_ms": 8800, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:10Z", "frame_id": 267, "timestamp_ms": 8900, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:11Z", "frame_id": 270, "timestamp_ms": 9000, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:11Z", "frame_id": 272, "timestamp_ms": 9066, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:11Z", "frame_id": 275, "timestamp_ms": 9166, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:11Z", "frame_id": 278, "timestamp_ms": 9266, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:12Z", "frame_id": 281, "timestamp_ms": 9366, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:12Z", "frame_id": 284, "timestamp_ms": 9466, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:12Z", "frame_id": 286, "timestamp_ms": 9533, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:12Z", "frame_id": 289, "timestamp_ms": 9633, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:13Z", "frame_id": 292, "timestamp_ms": 9733, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:13Z", "frame_id": 294, "timestamp_ms": 9800, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:13Z", "frame_id": 297, "timestamp_ms": 9900, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:13Z", "frame_id": 300, "timestamp_ms": 10000, "track_ids": [], "lost_since_sample": [3]}
+{"observed_at_utc": "2026-11-30T19:50:14Z", "frame_id": 303, "timestamp_ms": 10100, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:14Z", "frame_id": 305, "timestamp_ms": 10166, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:14Z", "frame_id": 308, "timestamp_ms": 10266, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:14Z", "frame_id": 311, "timestamp_ms": 10366, "track_ids": [3], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:15Z", "frame_id": 314, "timestamp_ms": 10466, "track_ids": [3, 5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:15Z", "frame_id": 317, "timestamp_ms": 10566, "track_ids": [5], "lost_since_sample": [3]}
+{"observed_at_utc": "2026-11-30T19:50:15Z", "frame_id": 320, "timestamp_ms": 10666, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:15Z", "frame_id": 323, "timestamp_ms": 10766, "track_ids": [], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:50:16Z", "frame_id": 325, "timestamp_ms": 10833, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:16Z", "frame_id": 328, "timestamp_ms": 10933, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:16Z", "frame_id": 330, "timestamp_ms": 11000, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:16Z", "frame_id": 333, "timestamp_ms": 11100, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:17Z", "frame_id": 335, "timestamp_ms": 11166, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:17Z", "frame_id": 338, "timestamp_ms": 11266, "track_ids": [], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:50:17Z", "frame_id": 341, "timestamp_ms": 11366, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:17Z", "frame_id": 343, "timestamp_ms": 11433, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:18Z", "frame_id": 346, "timestamp_ms": 11533, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:18Z", "frame_id": 348, "timestamp_ms": 11600, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:18Z", "frame_id": 351, "timestamp_ms": 11700, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:18Z", "frame_id": 354, "timestamp_ms": 11800, "track_ids": [], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:50:19Z", "frame_id": 357, "timestamp_ms": 11900, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:19Z", "frame_id": 359, "timestamp_ms": 11966, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:19Z", "frame_id": 362, "timestamp_ms": 12066, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:19Z", "frame_id": 365, "timestamp_ms": 12166, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:20Z", "frame_id": 368, "timestamp_ms": 12266, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:20Z", "frame_id": 371, "timestamp_ms": 12366, "track_ids": [], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:50:20Z", "frame_id": 373, "timestamp_ms": 12433, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:21Z", "frame_id": 376, "timestamp_ms": 12533, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:21Z", "frame_id": 379, "timestamp_ms": 12633, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:21Z", "frame_id": 381, "timestamp_ms": 12700, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:21Z", "frame_id": 384, "timestamp_ms": 12800, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:22Z", "frame_id": 387, "timestamp_ms": 12900, "track_ids": [], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:50:22Z", "frame_id": 389, "timestamp_ms": 12966, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:22Z", "frame_id": 392, "timestamp_ms": 13066, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:22Z", "frame_id": 395, "timestamp_ms": 13166, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:23Z", "frame_id": 398, "timestamp_ms": 13266, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:23Z", "frame_id": 401, "timestamp_ms": 13366, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:23Z", "frame_id": 403, "timestamp_ms": 13433, "track_ids": [], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:50:23Z", "frame_id": 406, "timestamp_ms": 13533, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:24Z", "frame_id": 409, "timestamp_ms": 13633, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:24Z", "frame_id": 411, "timestamp_ms": 13700, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:24Z", "frame_id": 414, "timestamp_ms": 13800, "track_ids": [-1], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:50:24Z", "frame_id": 417, "timestamp_ms": 13900, "track_ids": [], "lost_since_sample": [-1]}
+{"observed_at_utc": "2026-11-30T19:50:25Z", "frame_id": 420, "timestamp_ms": 14000, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:25Z", "frame_id": 422, "timestamp_ms": 14066, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:26Z", "frame_id": 423, "timestamp_ms": 14100, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:26Z", "frame_id": 425, "timestamp_ms": 14166, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:26Z", "frame_id": 428, "timestamp_ms": 14266, "track_ids": [], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:50:27Z", "frame_id": 431, "timestamp_ms": 14366, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:27Z", "frame_id": 433, "timestamp_ms": 14433, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:27Z", "frame_id": 435, "timestamp_ms": 14500, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:27Z", "frame_id": 438, "timestamp_ms": 14600, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:28Z", "frame_id": 440, "timestamp_ms": 14666, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:28Z", "frame_id": 443, "timestamp_ms": 14766, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:28Z", "frame_id": 445, "timestamp_ms": 14833, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:28Z", "frame_id": 447, "timestamp_ms": 14900, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:29Z", "frame_id": 450, "timestamp_ms": 15000, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:29Z", "frame_id": 452, "timestamp_ms": 15066, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:29Z", "frame_id": 455, "timestamp_ms": 15166, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:29Z", "frame_id": 457, "timestamp_ms": 15233, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:30Z", "frame_id": 460, "timestamp_ms": 15333, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:30Z", "frame_id": 462, "timestamp_ms": 15400, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:30Z", "frame_id": 464, "timestamp_ms": 15466, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:30Z", "frame_id": 467, "timestamp_ms": 15566, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:31Z", "frame_id": 469, "timestamp_ms": 15633, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:31Z", "frame_id": 472, "timestamp_ms": 15733, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:31Z", "frame_id": 474, "timestamp_ms": 15800, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:31Z", "frame_id": 476, "timestamp_ms": 15866, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:32Z", "frame_id": 479, "timestamp_ms": 15966, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:32Z", "frame_id": 482, "timestamp_ms": 16066, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:32Z", "frame_id": 484, "timestamp_ms": 16133, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:32Z", "frame_id": 486, "timestamp_ms": 16200, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:33Z", "frame_id": 488, "timestamp_ms": 16266, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:33Z", "frame_id": 491, "timestamp_ms": 16366, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:33Z", "frame_id": 493, "timestamp_ms": 16433, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:33Z", "frame_id": 495, "timestamp_ms": 16500, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:34Z", "frame_id": 497, "timestamp_ms": 16566, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:34Z", "frame_id": 499, "timestamp_ms": 16633, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:34Z", "frame_id": 501, "timestamp_ms": 16700, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:34Z", "frame_id": 504, "timestamp_ms": 16800, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:35Z", "frame_id": 506, "timestamp_ms": 16866, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:35Z", "frame_id": 509, "timestamp_ms": 16966, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:35Z", "frame_id": 511, "timestamp_ms": 17033, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:36Z", "frame_id": 514, "timestamp_ms": 17133, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:36Z", "frame_id": 516, "timestamp_ms": 17200, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:36Z", "frame_id": 518, "timestamp_ms": 17266, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:36Z", "frame_id": 520, "timestamp_ms": 17333, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:37Z", "frame_id": 522, "timestamp_ms": 17400, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:37Z", "frame_id": 525, "timestamp_ms": 17500, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:37Z", "frame_id": 527, "timestamp_ms": 17566, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:37Z", "frame_id": 530, "timestamp_ms": 17666, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:38Z", "frame_id": 532, "timestamp_ms": 17733, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:38Z", "frame_id": 535, "timestamp_ms": 17833, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:38Z", "frame_id": 537, "timestamp_ms": 17900, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:39Z", "frame_id": 541, "timestamp_ms": 18033, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:39Z", "frame_id": 543, "timestamp_ms": 18100, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:39Z", "frame_id": 546, "timestamp_ms": 18200, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:39Z", "frame_id": 548, "timestamp_ms": 18266, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:40Z", "frame_id": 550, "timestamp_ms": 18333, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:40Z", "frame_id": 552, "timestamp_ms": 18400, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:40Z", "frame_id": 554, "timestamp_ms": 18466, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:40Z", "frame_id": 557, "timestamp_ms": 18566, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:41Z", "frame_id": 559, "timestamp_ms": 18633, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:41Z", "frame_id": 561, "timestamp_ms": 18700, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:41Z", "frame_id": 563, "timestamp_ms": 18766, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:41Z", "frame_id": 566, "timestamp_ms": 18866, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:42Z", "frame_id": 568, "timestamp_ms": 18933, "track_ids": [12], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:50:42Z", "frame_id": 571, "timestamp_ms": 19033, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:42Z", "frame_id": 573, "timestamp_ms": 19100, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:42Z", "frame_id": 575, "timestamp_ms": 19166, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:43Z", "frame_id": 578, "timestamp_ms": 19266, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:43Z", "frame_id": 580, "timestamp_ms": 19333, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:43Z", "frame_id": 582, "timestamp_ms": 19400, "track_ids": [12], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:50:43Z", "frame_id": 585, "timestamp_ms": 19500, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:44Z", "frame_id": 587, "timestamp_ms": 19566, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:44Z", "frame_id": 590, "timestamp_ms": 19666, "track_ids": [12], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:50:44Z", "frame_id": 592, "timestamp_ms": 19733, "track_ids": [12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:44Z", "frame_id": 594, "timestamp_ms": 19800, "track_ids": [12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:45Z", "frame_id": 597, "timestamp_ms": 19900, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:45Z", "frame_id": 599, "timestamp_ms": 19966, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:45Z", "frame_id": 601, "timestamp_ms": 20033, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:45Z", "frame_id": 603, "timestamp_ms": 20100, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:46Z", "frame_id": 606, "timestamp_ms": 20200, "track_ids": [5], "lost_since_sample": [12]}
+{"observed_at_utc": "2026-11-30T19:50:46Z", "frame_id": 608, "timestamp_ms": 20266, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:46Z", "frame_id": 611, "timestamp_ms": 20366, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:46Z", "frame_id": 614, "timestamp_ms": 20466, "track_ids": [], "lost_since_sample": [5, 12]}
+{"observed_at_utc": "2026-11-30T19:50:47Z", "frame_id": 617, "timestamp_ms": 20566, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:47Z", "frame_id": 619, "timestamp_ms": 20633, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:47Z", "frame_id": 622, "timestamp_ms": 20733, "track_ids": [12], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:50:47Z", "frame_id": 623, "timestamp_ms": 20766, "track_ids": [12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:48Z", "frame_id": 626, "timestamp_ms": 20866, "track_ids": [12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:48Z", "frame_id": 628, "timestamp_ms": 20933, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:48Z", "frame_id": 631, "timestamp_ms": 21033, "track_ids": [12], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:50:48Z", "frame_id": 633, "timestamp_ms": 21100, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:49Z", "frame_id": 636, "timestamp_ms": 21200, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:49Z", "frame_id": 638, "timestamp_ms": 21266, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:49Z", "frame_id": 641, "timestamp_ms": 21366, "track_ids": [12], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:50:49Z", "frame_id": 643, "timestamp_ms": 21433, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:50Z", "frame_id": 646, "timestamp_ms": 21533, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:50Z", "frame_id": 648, "timestamp_ms": 21600, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:50Z", "frame_id": 651, "timestamp_ms": 21700, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:50Z", "frame_id": 653, "timestamp_ms": 21766, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:51Z", "frame_id": 656, "timestamp_ms": 21866, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:51Z", "frame_id": 658, "timestamp_ms": 21933, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:51Z", "frame_id": 661, "timestamp_ms": 22033, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:52Z", "frame_id": 663, "timestamp_ms": 22100, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:52Z", "frame_id": 665, "timestamp_ms": 22166, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:52Z", "frame_id": 668, "timestamp_ms": 22266, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:52Z", "frame_id": 671, "timestamp_ms": 22366, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:53Z", "frame_id": 674, "timestamp_ms": 22466, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:53Z", "frame_id": 676, "timestamp_ms": 22533, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:53Z", "frame_id": 678, "timestamp_ms": 22600, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:53Z", "frame_id": 681, "timestamp_ms": 22700, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:54Z", "frame_id": 683, "timestamp_ms": 22766, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:54Z", "frame_id": 685, "timestamp_ms": 22833, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:54Z", "frame_id": 688, "timestamp_ms": 22933, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:54Z", "frame_id": 690, "timestamp_ms": 23000, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:55Z", "frame_id": 693, "timestamp_ms": 23100, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:55Z", "frame_id": 696, "timestamp_ms": 23200, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:55Z", "frame_id": 698, "timestamp_ms": 23266, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:55Z", "frame_id": 701, "timestamp_ms": 23366, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:56Z", "frame_id": 703, "timestamp_ms": 23433, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:56Z", "frame_id": 706, "timestamp_ms": 23533, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:56Z", "frame_id": 708, "timestamp_ms": 23600, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:56Z", "frame_id": 711, "timestamp_ms": 23700, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:57Z", "frame_id": 714, "timestamp_ms": 23800, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:57Z", "frame_id": 716, "timestamp_ms": 23866, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:57Z", "frame_id": 719, "timestamp_ms": 23966, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:57Z", "frame_id": 721, "timestamp_ms": 24033, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:58Z", "frame_id": 724, "timestamp_ms": 24133, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:58Z", "frame_id": 726, "timestamp_ms": 24200, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:58Z", "frame_id": 729, "timestamp_ms": 24300, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:58Z", "frame_id": 731, "timestamp_ms": 24366, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:59Z", "frame_id": 734, "timestamp_ms": 24466, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:59Z", "frame_id": 736, "timestamp_ms": 24533, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:59Z", "frame_id": 739, "timestamp_ms": 24633, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:50:59Z", "frame_id": 742, "timestamp_ms": 24733, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:00Z", "frame_id": 744, "timestamp_ms": 24800, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:00Z", "frame_id": 746, "timestamp_ms": 24866, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:00Z", "frame_id": 749, "timestamp_ms": 24966, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:00Z", "frame_id": 752, "timestamp_ms": 25066, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:01Z", "frame_id": 755, "timestamp_ms": 25166, "track_ids": [5], "lost_since_sample": [12]}
+{"observed_at_utc": "2026-11-30T19:51:01Z", "frame_id": 757, "timestamp_ms": 25233, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:01Z", "frame_id": 760, "timestamp_ms": 25333, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:01Z", "frame_id": 762, "timestamp_ms": 25400, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:02Z", "frame_id": 764, "timestamp_ms": 25466, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:02Z", "frame_id": 767, "timestamp_ms": 25566, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:02Z", "frame_id": 769, "timestamp_ms": 25633, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:02Z", "frame_id": 772, "timestamp_ms": 25733, "track_ids": [5], "lost_since_sample": [12]}
+{"observed_at_utc": "2026-11-30T19:51:03Z", "frame_id": 774, "timestamp_ms": 25800, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:03Z", "frame_id": 777, "timestamp_ms": 25900, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:03Z", "frame_id": 779, "timestamp_ms": 25966, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:03Z", "frame_id": 782, "timestamp_ms": 26066, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:04Z", "frame_id": 784, "timestamp_ms": 26133, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:04Z", "frame_id": 787, "timestamp_ms": 26233, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:04Z", "frame_id": 790, "timestamp_ms": 26333, "track_ids": [5, 12], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:05Z", "frame_id": 792, "timestamp_ms": 26400, "track_ids": [5], "lost_since_sample": [12]}
+{"observed_at_utc": "2026-11-30T19:51:05Z", "frame_id": 795, "timestamp_ms": 26500, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:05Z", "frame_id": 798, "timestamp_ms": 26600, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:05Z", "frame_id": 800, "timestamp_ms": 26666, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:06Z", "frame_id": 803, "timestamp_ms": 26766, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:06Z", "frame_id": 805, "timestamp_ms": 26833, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:06Z", "frame_id": 807, "timestamp_ms": 26900, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:06Z", "frame_id": 810, "timestamp_ms": 27000, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:07Z", "frame_id": 813, "timestamp_ms": 27100, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:07Z", "frame_id": 815, "timestamp_ms": 27166, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:07Z", "frame_id": 818, "timestamp_ms": 27266, "track_ids": [], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:51:07Z", "frame_id": 821, "timestamp_ms": 27366, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:08Z", "frame_id": 823, "timestamp_ms": 27433, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:08Z", "frame_id": 826, "timestamp_ms": 27533, "track_ids": [], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:51:08Z", "frame_id": 828, "timestamp_ms": 27600, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:08Z", "frame_id": 830, "timestamp_ms": 27666, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:09Z", "frame_id": 833, "timestamp_ms": 27766, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:09Z", "frame_id": 836, "timestamp_ms": 27866, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:09Z", "frame_id": 839, "timestamp_ms": 27966, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:09Z", "frame_id": 841, "timestamp_ms": 28033, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:10Z", "frame_id": 844, "timestamp_ms": 28133, "track_ids": [], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:51:10Z", "frame_id": 847, "timestamp_ms": 28233, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:10Z", "frame_id": 849, "timestamp_ms": 28300, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:10Z", "frame_id": 851, "timestamp_ms": 28366, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:11Z", "frame_id": 854, "timestamp_ms": 28466, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:11Z", "frame_id": 856, "timestamp_ms": 28533, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:11Z", "frame_id": 859, "timestamp_ms": 28633, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:11Z", "frame_id": 861, "timestamp_ms": 28700, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:12Z", "frame_id": 864, "timestamp_ms": 28800, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:12Z", "frame_id": 866, "timestamp_ms": 28866, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:12Z", "frame_id": 869, "timestamp_ms": 28966, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:12Z", "frame_id": 872, "timestamp_ms": 29066, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:13Z", "frame_id": 874, "timestamp_ms": 29133, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:13Z", "frame_id": 876, "timestamp_ms": 29200, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:14Z", "frame_id": 877, "timestamp_ms": 29233, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:14Z", "frame_id": 879, "timestamp_ms": 29300, "track_ids": [], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:51:14Z", "frame_id": 882, "timestamp_ms": 29400, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:15Z", "frame_id": 884, "timestamp_ms": 29466, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:15Z", "frame_id": 886, "timestamp_ms": 29533, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:15Z", "frame_id": 888, "timestamp_ms": 29600, "track_ids": [], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:51:15Z", "frame_id": 891, "timestamp_ms": 29700, "track_ids": [-1], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:16Z", "frame_id": 893, "timestamp_ms": 29766, "track_ids": [-1], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:16Z", "frame_id": 896, "timestamp_ms": 29866, "track_ids": [], "lost_since_sample": [-1]}
+{"observed_at_utc": "2026-11-30T19:51:16Z", "frame_id": 898, "timestamp_ms": 29933, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:16Z", "frame_id": 899, "timestamp_ms": 29966, "track_ids": [], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:17Z", "frame_id": 902, "timestamp_ms": 30066, "track_ids": [-1], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:17Z", "frame_id": 904, "timestamp_ms": 30133, "track_ids": [-1], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:17Z", "frame_id": 907, "timestamp_ms": 30233, "track_ids": [], "lost_since_sample": [-1]}
+{"observed_at_utc": "2026-11-30T19:51:18Z", "frame_id": 909, "timestamp_ms": 30300, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:18Z", "frame_id": 911, "timestamp_ms": 30366, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:18Z", "frame_id": 913, "timestamp_ms": 30433, "track_ids": [], "lost_since_sample": [5]}
+{"observed_at_utc": "2026-11-30T19:51:18Z", "frame_id": 915, "timestamp_ms": 30500, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:19Z", "frame_id": 917, "timestamp_ms": 30566, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:19Z", "frame_id": 920, "timestamp_ms": 30666, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:19Z", "frame_id": 922, "timestamp_ms": 30733, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:19Z", "frame_id": 924, "timestamp_ms": 30800, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:20Z", "frame_id": 926, "timestamp_ms": 30866, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:20Z", "frame_id": 929, "timestamp_ms": 30966, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:20Z", "frame_id": 931, "timestamp_ms": 31033, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:20Z", "frame_id": 933, "timestamp_ms": 31100, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:21Z", "frame_id": 935, "timestamp_ms": 31166, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:21Z", "frame_id": 937, "timestamp_ms": 31233, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:21Z", "frame_id": 940, "timestamp_ms": 31333, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:21Z", "frame_id": 942, "timestamp_ms": 31400, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:22Z", "frame_id": 944, "timestamp_ms": 31466, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:22Z", "frame_id": 947, "timestamp_ms": 31566, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:22Z", "frame_id": 950, "timestamp_ms": 31666, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:22Z", "frame_id": 952, "timestamp_ms": 31733, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:23Z", "frame_id": 954, "timestamp_ms": 31800, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:23Z", "frame_id": 957, "timestamp_ms": 31900, "track_ids": [5], "lost_since_sample": []}
+{"observed_at_utc": "2026-11-30T19:51:23Z", "frame_id": 959, "timestamp_ms": 31966, "track_ids": [5], "lost_since_sample": []}

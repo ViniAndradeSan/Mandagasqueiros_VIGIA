@@ -1,0 +1,11 @@
+{
+  "phrase": "CONFIRMO_ASSOCIACAO_NOVA_RUN",
+  "worker-a": 5,
+  "worker-b": 12,
+  "run_id": "faf0be97-fdea-4287-aaa1-f43a027e358b",
+  "camera_id": "etapa4-assoc-e0328c7f2b",
+  "created_at": "2026-12-01T17:54:54.857597Z",
+  "confirmed_by": "operator in chat",
+  "recorded_at": "2026-12-01T14:58:26.7010912-03:00",
+  "confirmation_date_local": "2026-12-01"
+}

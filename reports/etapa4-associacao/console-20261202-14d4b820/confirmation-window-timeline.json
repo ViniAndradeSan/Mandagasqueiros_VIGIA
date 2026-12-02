@@ -1,0 +1,979 @@
+[
+  {
+    "observed_at_ms": 1796234601717,
+    "frame_id": 527,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          483,
+          1058,
+          657
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1139,
+          483,
+          1216,
+          624
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 16
+  },
+  {
+    "observed_at_ms": 1796234601942,
+    "frame_id": 528,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          483,
+          1058,
+          657
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1138,
+          483,
+          1218,
+          632
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 17
+  },
+  {
+    "observed_at_ms": 1796234602176,
+    "frame_id": 530,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          483,
+          1058,
+          657
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1138,
+          483,
+          1218,
+          632
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 18
+  },
+  {
+    "observed_at_ms": 1796234602399,
+    "frame_id": 532,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          484,
+          1058,
+          657
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1137,
+          483,
+          1219,
+          639
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 19
+  },
+  {
+    "observed_at_ms": 1796234602627,
+    "frame_id": 534,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          484,
+          1058,
+          657
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1136,
+          483,
+          1221,
+          647
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 20
+  },
+  {
+    "observed_at_ms": 1796234602852,
+    "frame_id": 536,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          484,
+          1058,
+          657
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1136,
+          483,
+          1221,
+          647
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 21
+  },
+  {
+    "observed_at_ms": 1796234603093,
+    "frame_id": 538,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          484,
+          1058,
+          658
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1135,
+          483,
+          1221,
+          652
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 22
+  },
+  {
+    "observed_at_ms": 1796234603331,
+    "frame_id": 539,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          484,
+          1058,
+          658
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1135,
+          483,
+          1221,
+          652
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 23
+  },
+  {
+    "observed_at_ms": 1796234603583,
+    "frame_id": 542,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          483,
+          1058,
+          657
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1136,
+          483,
+          1222,
+          653
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 24
+  },
+  {
+    "observed_at_ms": 1796234603815,
+    "frame_id": 543,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          483,
+          1058,
+          657
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1138,
+          483,
+          1222,
+          654
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 25
+  },
+  {
+    "observed_at_ms": 1796234604054,
+    "frame_id": 545,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          483,
+          1058,
+          657
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1138,
+          483,
+          1222,
+          654
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 26
+  },
+  {
+    "observed_at_ms": 1796234604297,
+    "frame_id": 547,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          483,
+          1058,
+          657
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1140,
+          483,
+          1222,
+          652
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 27
+  },
+  {
+    "observed_at_ms": 1796234604544,
+    "frame_id": 549,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          483,
+          1058,
+          657
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1142,
+          483,
+          1222,
+          649
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 28
+  },
+  {
+    "observed_at_ms": 1796234604822,
+    "frame_id": 551,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          483,
+          1058,
+          657
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1142,
+          483,
+          1222,
+          649
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 29
+  },
+  {
+    "observed_at_ms": 1796234605062,
+    "frame_id": 553,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          483,
+          1058,
+          657
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1144,
+          483,
+          1221,
+          646
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 30
+  },
+  {
+    "observed_at_ms": 1796234605306,
+    "frame_id": 555,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          483,
+          1058,
+          657
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1144,
+          483,
+          1220,
+          644
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 31
+  },
+  {
+    "observed_at_ms": 1796234605580,
+    "frame_id": 557,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          1005,
+          483,
+          1058,
+          657
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1144,
+          483,
+          1220,
+          644
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 32
+  },
+  {
+    "observed_at_ms": 1796234605869,
+    "frame_id": 558,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          997,
+          484,
+          1048,
+          651
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1144,
+          483,
+          1222,
+          649
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 33
+  },
+  {
+    "observed_at_ms": 1796234606121,
+    "frame_id": 560,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          997,
+          484,
+          1048,
+          651
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1144,
+          483,
+          1222,
+          649
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 34
+  },
+  {
+    "observed_at_ms": 1796234606392,
+    "frame_id": 563,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          986,
+          485,
+          1040,
+          649
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1143,
+          483,
+          1223,
+          656
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 35
+  },
+  {
+    "observed_at_ms": 1796234606640,
+    "frame_id": 565,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          976,
+          486,
+          1031,
+          645
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1142,
+          483,
+          1225,
+          665
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 36
+  },
+  {
+    "observed_at_ms": 1796234606921,
+    "frame_id": 566,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          976,
+          486,
+          1031,
+          645
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1142,
+          483,
+          1225,
+          665
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": false,
+    "stable_start_frame": 491,
+    "consecutive_samples": 37
+  },
+  {
+    "observed_at_ms": 1796234607190,
+    "frame_id": 569,
+    "state": "receiving",
+    "people": [],
+    "track_ids": [
+      12
+    ],
+    "lost_since_sample": [
+      5
+    ],
+    "loss_or_change_since_capture": true,
+    "stable_start_frame": 569,
+    "consecutive_samples": 1
+  },
+  {
+    "observed_at_ms": 1796234607455,
+    "frame_id": 570,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          960,
+          483,
+          1015,
+          645
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1141,
+          483,
+          1228,
+          680
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": true,
+    "stable_start_frame": 570,
+    "consecutive_samples": 1
+  },
+  {
+    "observed_at_ms": 1796234607708,
+    "frame_id": 572,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          960,
+          483,
+          1015,
+          645
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1141,
+          483,
+          1228,
+          680
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": true,
+    "stable_start_frame": 570,
+    "consecutive_samples": 2
+  },
+  {
+    "observed_at_ms": 1796234607962,
+    "frame_id": 574,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          949,
+          483,
+          1007,
+          647
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1142,
+          483,
+          1229,
+          683
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": true,
+    "stable_start_frame": 570,
+    "consecutive_samples": 3
+  },
+  {
+    "observed_at_ms": 1796234608232,
+    "frame_id": 576,
+    "state": "receiving",
+    "people": [
+      {
+        "username": "worker-a",
+        "color": "azul",
+        "track_id": 5,
+        "bbox": [
+          938,
+          483,
+          999,
+          645
+        ]
+      },
+      {
+        "username": "worker-b",
+        "color": "vermelha",
+        "track_id": 12,
+        "bbox": [
+          1143,
+          485,
+          1229,
+          683
+        ]
+      }
+    ],
+    "track_ids": [
+      5,
+      12
+    ],
+    "lost_since_sample": [],
+    "loss_or_change_since_capture": true,
+    "stable_start_frame": 570,
+    "consecutive_samples": 4
+  }
+]

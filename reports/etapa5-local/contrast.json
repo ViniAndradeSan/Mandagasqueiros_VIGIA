@@ -1,0 +1,45 @@
+{
+  "method": "computed DOM colors; WCAG AA 4.5:1 text samples, not full accessibility certification",
+  "checks": [
+    {
+      "selector": ".muted",
+      "ratio": 9.11,
+      "pass": true
+    },
+    {
+      "selector": ".eyebrow",
+      "ratio": 14.86,
+      "pass": true
+    },
+    {
+      "selector": ".mini-label",
+      "ratio": 8.24,
+      "pass": true
+    },
+    {
+      "selector": ".evaluation h3",
+      "ratio": 9.37,
+      "pass": true
+    },
+    {
+      "selector": ".source-tag",
+      "ratio": 13.43,
+      "pass": true
+    },
+    {
+      "selector": ".fine",
+      "ratio": 8.24,
+      "pass": true
+    },
+    {
+      "selector": ".count",
+      "ratio": 8.24,
+      "pass": true
+    },
+    {
+      "selector": ".event-heading strong",
+      "ratio": 9.37,
+      "pass": true
+    }
+  ]
+}

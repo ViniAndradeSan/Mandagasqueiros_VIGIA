@@ -1,0 +1,25 @@
+{
+  "command": [
+    "C:\\Users\\iath\\Downloads\\Hack.IA++\\Mandagasqueiros_VIGIA\\.venv-engine\\Scripts\\python.exe",
+    "demo_integrada_v3.py",
+    "--video",
+    "C:\\Users\\iath\\Downloads\\Hack.IA++\\Mandagasqueiros_VIGIA\\reports\\etapa4-associacao\\etapa5-f3e45c0f3b\\media\\sintetico.mp4",
+    "--modelo",
+    "yolo26n.pt",
+    "--device",
+    "cuda",
+    "--reusar-calib",
+    "--headless",
+    "--largura-carga",
+    "0.6",
+    "--saida",
+    "C:\\Users\\iath\\Downloads\\Hack.IA++\\Mandagasqueiros_VIGIA\\reports\\etapa4-associacao\\etapa5-f3e45c0f3b\\engine-output",
+    "--dump",
+    "--api-url",
+    "http://127.0.0.1:8014",
+    "--camera-id",
+    "etapa4-auto-3260f60129"
+  ],
+  "camera_id": "etapa4-auto-3260f60129",
+  "kind": "new recorded synthetic video, real YOLO CUDA, automatic test only"
+}

@@ -1,0 +1,1653 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "V.I.G.I.A. API",
+    "description": "Camada REST de comunicação do V.I.G.I.A. — MVP local",
+    "version": "0.4.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Verificar disponibilidade da API",
+        "description": "Confirma que a API responde; não verifica câmera ou motor de IA.",
+        "operationId": "health_check_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Check Api V1 Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs": {
+      "get": {
+        "tags": [
+          "Runs"
+        ],
+        "summary": "List Runs",
+        "operationId": "list_runs_api_v1_runs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RunInfo"
+                  },
+                  "type": "array",
+                  "title": "Response List Runs Api V1 Runs Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Runs"
+        ],
+        "summary": "Create Run",
+        "operationId": "create_run_api_v1_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunInfo"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{run_id}/finish": {
+      "post": {
+        "tags": [
+          "Runs"
+        ],
+        "summary": "Finish Run",
+        "operationId": "finish_run_api_v1_runs__run_id__finish_post",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunInfo"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/status": {
+      "get": {
+        "tags": [
+          "Runs"
+        ],
+        "summary": "Status",
+        "operationId": "status_api_v1_status_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/telemetry": {
+      "post": {
+        "tags": [
+          "Telemetry"
+        ],
+        "summary": "Ingest",
+        "operationId": "ingest_api_v1_telemetry_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelemetryIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelemetryRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/telemetry/latest": {
+      "get": {
+        "tags": [
+          "Telemetry"
+        ],
+        "summary": "Latest",
+        "operationId": "latest_api_v1_telemetry_latest_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LatestTelemetry"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts": {
+      "post": {
+        "tags": [
+          "Alerts"
+        ],
+        "summary": "Ingest",
+        "operationId": "ingest_api_v1_alerts_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlertIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertRecord"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Evento já registrado (retry)"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Alerts"
+        ],
+        "summary": "List Alerts",
+        "operationId": "list_alerts_api_v1_alerts_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AlertRecord"
+                  },
+                  "title": "Response List Alerts Api V1 Alerts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/{event_id}": {
+      "get": {
+        "tags": [
+          "Alerts"
+        ],
+        "summary": "Get Alert",
+        "operationId": "get_alert_api_v1_alerts__event_id__get",
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Event Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/metrics": {
+      "post": {
+        "tags": [
+          "Metrics"
+        ],
+        "summary": "Ingest",
+        "operationId": "ingest_api_v1_metrics_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MetricsIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricsRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Metrics"
+        ],
+        "summary": "Get Metrics",
+        "operationId": "get_metrics_api_v1_metrics_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricsRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/{event_id}/clip": {
+      "get": {
+        "tags": [
+          "Evidence"
+        ],
+        "summary": "Get Clip",
+        "operationId": "get_clip_api_v1_alerts__event_id__clip_get",
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Event Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Clipe indisponível ou ainda em gravação"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AlertEvent": {
+        "properties": {
+          "frame_id": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Frame Id"
+          },
+          "timestamp_ms": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Timestamp Ms"
+          },
+          "person_ids": {
+            "items": {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Person Ids"
+          },
+          "level": {
+            "type": "string",
+            "const": "red",
+            "title": "Level"
+          },
+          "assessment": {
+            "$ref": "#/components/schemas/Assessment"
+          },
+          "approximate": {
+            "type": "boolean",
+            "title": "Approximate"
+          },
+          "scale": {
+            "$ref": "#/components/schemas/Scale"
+          },
+          "swing_radius_m": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Swing Radius M"
+          },
+          "load_moving": {
+            "type": "boolean",
+            "title": "Load Moving"
+          },
+          "unassessed_people": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Unassessed People"
+          },
+          "signals": {
+            "items": {
+              "$ref": "#/components/schemas/Signal"
+            },
+            "type": "array",
+            "title": "Signals"
+          },
+          "clip": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clip"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "frame_id",
+          "timestamp_ms",
+          "person_ids",
+          "level",
+          "assessment",
+          "approximate",
+          "scale",
+          "swing_radius_m",
+          "load_moving",
+          "unassessed_people",
+          "signals"
+        ],
+        "title": "AlertEvent"
+      },
+      "AlertIn": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run Id"
+          },
+          "event": {
+            "$ref": "#/components/schemas/AlertEvent"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "event"
+        ],
+        "title": "AlertIn"
+      },
+      "AlertRecord": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run Id"
+          },
+          "event": {
+            "$ref": "#/components/schemas/AlertEvent"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Event Id"
+          },
+          "received_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Received At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "event",
+          "event_id",
+          "received_at"
+        ],
+        "title": "AlertRecord"
+      },
+      "Assessment": {
+        "type": "string",
+        "enum": [
+          "homography_2d",
+          "unavailable",
+          "geo3d_altura_medida",
+          "geo3d_pendulum",
+          "geo3d_pendulum+scale"
+        ],
+        "title": "Assessment"
+      },
+      "Depth": {
+        "properties": {
+          "prumo_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prumo M"
+          },
+          "escala_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Escala M"
+          },
+          "final_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final M"
+          },
+          "peso_escala": {
+            "type": "number",
+            "title": "Peso Escala"
+          },
+          "erro_h_m": {
+            "type": "number",
+            "title": "Erro H M"
+          },
+          "prumo_ok": {
+            "type": "boolean",
+            "title": "Prumo Ok"
+          },
+          "largura_px": {
+            "type": "number",
+            "title": "Largura Px"
+          },
+          "metodo": {
+            "$ref": "#/components/schemas/Assessment"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "peso_escala",
+          "erro_h_m",
+          "prumo_ok",
+          "largura_px",
+          "metodo"
+        ],
+        "title": "Depth",
+        "description": "Estimativas de profundidade/altura da carga por quadro (motor geo3d)."
+      },
+      "DepthSummary": {
+        "properties": {
+          "metodo": {
+            "type": "string",
+            "title": "Metodo"
+          },
+          "pct_fusao_escala": {
+            "type": "number",
+            "title": "Pct Fusao Escala"
+          },
+          "pct_prumo_congelado": {
+            "type": "number",
+            "title": "Pct Prumo Congelado"
+          },
+          "pct_escala_descartada": {
+            "type": "number",
+            "title": "Pct Escala Descartada"
+          },
+          "erro_altura_admitido_m": {
+            "type": "number",
+            "title": "Erro Altura Admitido M"
+          },
+          "erro_altura_medio_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Erro Altura Medio M"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "metodo",
+          "pct_fusao_escala",
+          "pct_prumo_congelado",
+          "pct_escala_descartada",
+          "erro_altura_admitido_m"
+        ],
+        "title": "DepthSummary",
+        "description": "Metricas de profundidade do resumo.json."
+      },
+      "FrameTelemetry": {
+        "properties": {
+          "frame_id": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Frame Id"
+          },
+          "timestamp_ms": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Timestamp Ms"
+          },
+          "vision": {
+            "$ref": "#/components/schemas/Vision"
+          },
+          "risk": {
+            "$ref": "#/components/schemas/Risk"
+          },
+          "depth": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Depth"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "frame_id",
+          "timestamp_ms",
+          "vision",
+          "risk"
+        ],
+        "title": "FrameTelemetry"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HookDetection": {
+        "properties": {
+          "point": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Point"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TrackingStatus"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "point",
+          "status"
+        ],
+        "title": "HookDetection"
+      },
+      "LatestTelemetry": {
+        "properties": {
+          "telemetry": {
+            "$ref": "#/components/schemas/TelemetryRecord"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          },
+          "run_finished": {
+            "type": "boolean",
+            "title": "Run Finished"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "telemetry",
+          "stale",
+          "run_finished"
+        ],
+        "title": "LatestTelemetry"
+      },
+      "LoadDetection": {
+        "properties": {
+          "bbox": {
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Bbox"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TrackingStatus"
+          },
+          "velocity_px_s": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Velocity Px S"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "bbox",
+          "status",
+          "velocity_px_s"
+        ],
+        "title": "LoadDetection"
+      },
+      "Metrics": {
+        "properties": {
+          "video": {
+            "type": "string",
+            "title": "Video"
+          },
+          "frames": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Frames"
+          },
+          "alertas_criticos": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Alertas Criticos"
+          },
+          "fps_medio": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fps Medio"
+          },
+          "pct_indeterminado": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Pct Indeterminado"
+          },
+          "pct_aproximado": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Pct Aproximado"
+          },
+          "angulo_max_observado_deg": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Angulo Max Observado Deg"
+          },
+          "cobertura_balanco_pct": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cobertura Balanco Pct"
+          },
+          "escala_px_por_m": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Escala Px Por M"
+          },
+          "escala_fonte": {
+            "$ref": "#/components/schemas/ScaleSource"
+          },
+          "modelo": {
+            "type": "string",
+            "title": "Modelo"
+          },
+          "imgsz": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Imgsz"
+          },
+          "largura_carga_m": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Largura Carga M"
+          },
+          "video_processado": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Video Processado"
+          },
+          "profundidade": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DepthSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "video",
+          "frames",
+          "alertas_criticos",
+          "fps_medio",
+          "pct_indeterminado",
+          "pct_aproximado",
+          "angulo_max_observado_deg",
+          "cobertura_balanco_pct",
+          "escala_px_por_m",
+          "escala_fonte",
+          "modelo",
+          "imgsz",
+          "largura_carga_m"
+        ],
+        "title": "Metrics"
+      },
+      "MetricsIn": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run Id"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/Metrics"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "metrics"
+        ],
+        "title": "MetricsIn"
+      },
+      "MetricsRecord": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run Id"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/Metrics"
+          },
+          "received_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Received At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "metrics",
+          "received_at"
+        ],
+        "title": "MetricsRecord"
+      },
+      "MonitorState": {
+        "type": "string",
+        "enum": [
+          "waiting",
+          "receiving",
+          "stale",
+          "finished"
+        ],
+        "title": "MonitorState"
+      },
+      "PersonDetection": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -1.0,
+            "title": "Id"
+          },
+          "bbox": {
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Bbox"
+          },
+          "foot_point": {
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Foot Point"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "bbox",
+          "foot_point"
+        ],
+        "title": "PersonDetection"
+      },
+      "Risk": {
+        "properties": {
+          "scale": {
+            "$ref": "#/components/schemas/Scale"
+          },
+          "zones": {
+            "items": {
+              "$ref": "#/components/schemas/Zone"
+            },
+            "type": "array",
+            "title": "Zones"
+          },
+          "risk": {
+            "$ref": "#/components/schemas/RiskAssessment"
+          },
+          "signals": {
+            "items": {
+              "$ref": "#/components/schemas/Signal"
+            },
+            "type": "array",
+            "title": "Signals"
+          },
+          "unassessed_person_ids": {
+            "items": {
+              "type": "integer",
+              "minimum": -1.0
+            },
+            "type": "array",
+            "title": "Unassessed Person Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scale",
+          "zones",
+          "risk",
+          "signals",
+          "unassessed_person_ids"
+        ],
+        "title": "Risk"
+      },
+      "RiskAssessment": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/RiskStatus"
+          },
+          "level": {
+            "$ref": "#/components/schemas/RiskLevel"
+          },
+          "person_ids": {
+            "items": {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            "type": "array",
+            "title": "Person Ids"
+          },
+          "assessment": {
+            "$ref": "#/components/schemas/Assessment"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "level",
+          "person_ids",
+          "assessment"
+        ],
+        "title": "RiskAssessment"
+      },
+      "RiskLevel": {
+        "type": "string",
+        "enum": [
+          "green",
+          "yellow",
+          "red",
+          "none"
+        ],
+        "title": "RiskLevel"
+      },
+      "RiskStatus": {
+        "type": "string",
+        "enum": [
+          "monitoring",
+          "intrusion_detected",
+          "indeterminate"
+        ],
+        "title": "RiskStatus"
+      },
+      "RunCreate": {
+        "properties": {
+          "camera_id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "title": "Camera Id"
+          },
+          "source_mode": {
+            "$ref": "#/components/schemas/SourceMode"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "camera_id",
+          "source_mode"
+        ],
+        "title": "RunCreate"
+      },
+      "RunInfo": {
+        "properties": {
+          "camera_id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "title": "Camera Id"
+          },
+          "source_mode": {
+            "$ref": "#/components/schemas/SourceMode"
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "camera_id",
+          "source_mode",
+          "run_id",
+          "created_at"
+        ],
+        "title": "RunInfo"
+      },
+      "RunStatus": {
+        "properties": {
+          "run": {
+            "$ref": "#/components/schemas/RunInfo"
+          },
+          "state": {
+            "$ref": "#/components/schemas/MonitorState"
+          },
+          "latest_frame_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Frame Id"
+          },
+          "last_telemetry_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Telemetry At"
+          },
+          "telemetry_age_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telemetry Age S"
+          },
+          "stale_after_s": {
+            "type": "number",
+            "title": "Stale After S"
+          },
+          "alerts_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Alerts Count"
+          },
+          "metrics_available": {
+            "type": "boolean",
+            "title": "Metrics Available"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run",
+          "state",
+          "latest_frame_id",
+          "last_telemetry_at",
+          "telemetry_age_s",
+          "stale_after_s",
+          "alerts_count",
+          "metrics_available"
+        ],
+        "title": "RunStatus"
+      },
+      "Scale": {
+        "properties": {
+          "person_height_px": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Person Height Px"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ScaleSource"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "person_height_px",
+          "source"
+        ],
+        "title": "Scale"
+      },
+      "ScaleSource": {
+        "type": "string",
+        "enum": [
+          "homography_local_scale",
+          "homography_human_scale",
+          "homography_default"
+        ],
+        "title": "ScaleSource"
+      },
+      "Signal": {
+        "type": "string",
+        "enum": [
+          "strong_sway",
+          "people_grouped",
+          "load_descending_fast"
+        ],
+        "title": "Signal"
+      },
+      "SourceMode": {
+        "type": "string",
+        "enum": [
+          "simulation",
+          "video",
+          "camera"
+        ],
+        "title": "SourceMode"
+      },
+      "TelemetryIn": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run Id"
+          },
+          "frame": {
+            "$ref": "#/components/schemas/FrameTelemetry"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "frame"
+        ],
+        "title": "TelemetryIn"
+      },
+      "TelemetryRecord": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run Id"
+          },
+          "frame": {
+            "$ref": "#/components/schemas/FrameTelemetry"
+          },
+          "received_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Received At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "frame",
+          "received_at"
+        ],
+        "title": "TelemetryRecord"
+      },
+      "TrackingStatus": {
+        "type": "string",
+        "enum": [
+          "tracking",
+          "lost"
+        ],
+        "title": "TrackingStatus"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Vision": {
+        "properties": {
+          "load": {
+            "$ref": "#/components/schemas/LoadDetection"
+          },
+          "hook": {
+            "$ref": "#/components/schemas/HookDetection"
+          },
+          "people": {
+            "items": {
+              "$ref": "#/components/schemas/PersonDetection"
+            },
+            "type": "array",
+            "title": "People"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "load",
+          "hook",
+          "people"
+        ],
+        "title": "Vision"
+      },
+      "Zone": {
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "red",
+              "yellow"
+            ],
+            "title": "Level"
+          },
+          "polygon": {
+            "items": {
+              "items": {
+                "prefixItems": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              "type": "array",
+              "minItems": 3
+            },
+            "type": "array",
+            "title": "Polygon"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "level",
+          "polygon"
+        ],
+        "title": "Zone"
+      }
+    }
+  }
+}

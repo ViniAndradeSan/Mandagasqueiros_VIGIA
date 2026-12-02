@@ -1,6 +1,7 @@
 # Python / API
 .venv/
 .venv-api/
+.venv-engine/
 __pycache__/
 *.py[cod]
 .pytest_cache/

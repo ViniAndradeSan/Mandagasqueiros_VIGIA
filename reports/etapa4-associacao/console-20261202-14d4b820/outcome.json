@@ -1,0 +1,26 @@
+{
+  "verdict": "FAIL",
+  "association": "ASSOCIACAO_REQUER_NOVA_RUN",
+  "run_id": "a8ecc609-b104-4374-a3eb-5bfaaf8748ea",
+  "camera_id": "etapa4-assoc-e2ae6ce35f",
+  "created_at": "2026-12-02T18:02:09.664214Z",
+  "requested_tracks": [
+    5,
+    12
+  ],
+  "confirmed_tracks": [],
+  "request_issued_at_utc": "2026-12-02T18:03:21.4740000+00:00",
+  "proposal_blocked_at_utc": "2026-12-02T18:03:27.2650000+00:00",
+  "window_before_loss_seconds": 5.791,
+  "reason": "track 5 absent at frame 569, same numeric ID present again at 570; sticky invalidation",
+  "console_response_exists": false,
+  "chat_phrase_received": true,
+  "chat_phrase_used_as_consent": false,
+  "provisioner_executed": false,
+  "grants_created": false,
+  "credentials_created": false,
+  "private_env_unchanged": true,
+  "automatic_repeat": false,
+  "https": "PENDING",
+  "stage5": "NOT_STARTED"
+}

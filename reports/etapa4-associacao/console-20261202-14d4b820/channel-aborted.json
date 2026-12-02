@@ -1,0 +1,9 @@
+{
+  "reason": "helper_not_operational",
+  "guard": "helper_state_not_eligible",
+  "snapshot": {
+    "helper_state": "CONCLUIDO",
+    "helper_age_ms": 13
+  },
+  "at_ms": 1796234607351
+}

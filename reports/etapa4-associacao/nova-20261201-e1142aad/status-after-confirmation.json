@@ -1,0 +1,16 @@
+{
+  "run": {
+    "camera_id": "etapa4-assoc-e0328c7f2b",
+    "source_mode": "video",
+    "run_id": "faf0be97-fdea-4287-aaa1-f43a027e358b",
+    "created_at": "2026-12-01T17:54:54.857597Z",
+    "finished_at": "2026-12-01T17:56:55.695051Z"
+  },
+  "state": "finished",
+  "latest_frame_id": 959,
+  "last_telemetry_at": "2026-12-01T17:56:55.674046Z",
+  "telemetry_age_s": 91.14100000000326,
+  "stale_after_s": 5.0,
+  "alerts_count": 3,
+  "metrics_available": true
+}

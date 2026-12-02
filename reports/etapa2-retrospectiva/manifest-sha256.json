@@ -1,0 +1,107 @@
+[
+  {
+    "path": "reports\\etapa2-retrospectiva\\audit_stage3.mts",
+    "bytes": 6226,
+    "sha256": "a090aeeb4a7d089a4fbc17e5596b9117412e84bc771040eb2c0dfe8932c2437a"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\backend-cases.json",
+    "bytes": 130088,
+    "sha256": "847b32fb628b30b5d0dad0e0ce7d5c79232f97075dec3884de22ea71e0120375"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\backend-contract.log",
+    "bytes": 1654,
+    "sha256": "be5a1c6d840f60da1febff74ff501351037a41059678d934bb99e73853702dd8"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\CONTRATO_CONGELADO.md",
+    "bytes": 11380,
+    "sha256": "995df2aae60a7a43879180f604f8771c364486fb752ea163666d916e8cf402e5"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\DIFERENCAS_TIPOS.md",
+    "bytes": 6245,
+    "sha256": "cbf6f57f13a59c70f835b637ac22ad830458f6ca357191ff0da7c8462ff05502"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\freeze_contract.py",
+    "bytes": 8135,
+    "sha256": "6def5070e707107775fa61d16b205c81039dd2d617834e53d1dde3279d5a5af8"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\MATRIZ_COMPATIBILIDADE_ETAPA3.md",
+    "bytes": 13475,
+    "sha256": "41b2d35b223389dba705ce68d2585d98e3444cc604370eca9da0b710d52e16ef"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\openapi-current.json",
+    "bytes": 42400,
+    "sha256": "7e7ba65c4262e2726811a4de19534896d3b784b30ab32d2b07509b8f1e91ee83"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\openapi-live.json",
+    "bytes": 42400,
+    "sha256": "7e7ba65c4262e2726811a4de19534896d3b784b30ab32d2b07509b8f1e91ee83"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\preservation-before.json",
+    "bytes": 21673,
+    "sha256": "74ebc72f04bcccdbb6f4d7ae860536d64610b9d8fbd3c13e25fed9bdb0db16ad"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\preservation-check.json",
+    "bytes": 150,
+    "sha256": "6107bf95794a4ab7385bbf35ea5b1c320205440a0bb83eb2e0bd7271393f575b"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\RESULTADO.md",
+    "bytes": 7484,
+    "sha256": "e5ee19c7607c8ca25c660706519b4ba30abb62109c059c4bb55f93e230803245"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\source-comparison.json",
+    "bytes": 602,
+    "sha256": "0230a67395100ce4fdcc2a278325f1dffd1ae4187e8308e9390e4889bde69157"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\stage3-contract-checks.json",
+    "bytes": 2687,
+    "sha256": "7ea57ca925c96e61fa068f1e02772905cef693f88668a238d791779b989d7853"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\stage3-contract.log",
+    "bytes": 449,
+    "sha256": "3dd5716352f9ed1a61f140dab3f21a17317aedc12a7f63ddb08c9bc8287affe1"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\stage3-tests.log",
+    "bytes": 2012,
+    "sha256": "4aa4dacdce6a408b9da9b5d54098795122c2aab536a838998310a265fc4e81af"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\generated\\backend.d.ts",
+    "bytes": 27938,
+    "sha256": "7562e0527c958333d79d113faebe8f6464313de74eeab13b709b1c4c74cfa548"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\generated\\type-comparison-resolved.log",
+    "bytes": 2356,
+    "sha256": "eae0b3a405a45334a97c11fc2ee45e039b8cd9131eb02036983683f5edf2a829"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\generated\\type-comparison.log",
+    "bytes": 4066,
+    "sha256": "cfc62cb113fac428f32a939770c1903f0acb95e52d372b8c9696eac99cccb0f6"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\generated\\type-comparison.ts",
+    "bytes": 1326,
+    "sha256": "1f4a8688a6a2eb977f826de33c08d96c9170b247daf9758e624def579f5d1db0"
+  },
+  {
+    "path": "reports\\etapa2-retrospectiva\\isolated-clips\\af0e512a-23da-41bc-a914-0c232f2fb622\\contract.mp4",
+    "bytes": 3615631,
+    "sha256": "a831b7651ab14809c6b646a531a2b4164d158157920c2082b1d42161f734b864"
+  }
+]

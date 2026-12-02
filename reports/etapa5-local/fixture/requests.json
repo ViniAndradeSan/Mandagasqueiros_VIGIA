@@ -1,0 +1,10 @@
+{
+  "kind": "deterministic simulated UI fixtures",
+  "counts": {
+    "/api/v1/runs": 3945,
+    "/api/v1/status": 1830,
+    "/api/v1/telemetry/latest": 1830,
+    "/api/v1/alerts": 1771
+  },
+  "private_credentials_removed": true
+}

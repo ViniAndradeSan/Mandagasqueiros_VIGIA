@@ -1,0 +1,36 @@
+
+> vigia-server-layer@0.1.0 test
+> node --conditions=react-server --import tsx --test tests/*.test.ts
+
+✔ all routes require session before upstream (6.8642ms)
+✔ forged/expired/duplicate cookies rejected (5.1902ms)
+✔ cookie adapter secure flags and no public issuer (0.3784ms)
+✔ deny unassigned run and worker metrics/clips before upstream (1.777ms)
+✔ strict queries UUID duplicate keys injection and numbers (2.8969ms)
+✔ fixed method path cache redirect auth and no incoming auth forwarded (2.7169ms)
+✔ scoped runs, camera reassignment and empty grants (2.412ms)
+✔ worker pagination advances by raw page not filtered count; no other IDs or paths (2.6365ms)
+✔ empty filtered full page keeps advancing (1.0518ms)
+✔ cross-run payload rejected rather than leaked (1.0105ms)
+✔ worker status omits global counters and metrics availability (1.7642ms)
+✔ worker telemetry projects self and stale/finished never imply safety (6.0896ms)
+✔ missing configuration and invalid assignments fail closed (0.7507ms)
+✔ reject unsafe base URL query/userinfo/path and HTTP without explicit local flag (1.6646ms)
+✔ timeout HTML invalid JSON bad schema and upstream errors controlled (3.2962ms)
+✔ oversized JSON body bounded (5.3828ms)
+✔ Range syntax rejects multi ranges overflow reversed zero suffix (0.961ms)
+✔ clip scope event validation happens before binary request (1.9607ms)
+✔ clip streams 200 and validates 206 Range headers (7.0149ms)
+✔ clip transient 404 and 416 controlled (1.6189ms)
+✔ clip HTML missing length malformed or mismatched Content-Range rejected (2.6379ms)
+✔ normalize observed legacy Starlette 416 Content-Range safely (0.9988ms)
+✔ truncated clip errors the stream instead of completing successfully (1.4081ms)
+✔ real socket timeout covers headers and stalled JSON body; redirects never followed (8035.2843ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8461.3403

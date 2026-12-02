@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "channel_id": "b6dc4871-f4a3-4b9c-bdbe-e45702a1d351",
+  "request_id": "f78fecbf-f3d0-4745-bbc3-d90ac6347239",
+  "issued_at_ms": 1796234601474,
+  "expires_at_ms": 1796234621474,
+  "run": {
+    "run_id": "a8ecc609-b104-4374-a3eb-5bfaaf8748ea",
+    "camera_id": "etapa4-assoc-e2ae6ce35f",
+    "created_at": "2026-12-02T18:02:09.664214Z"
+  },
+  "state": "receiving",
+  "frame_id": 524,
+  "people": [
+    {
+      "username": "worker-a",
+      "color": "azul",
+      "track_id": 5
+    },
+    {
+      "username": "worker-b",
+      "color": "vermelha",
+      "track_id": 12
+    }
+  ],
+  "image": "C:\\Users\\iath\\Downloads\\Hack.IA++\\Mandagasqueiros_VIGIA\\reports\\etapa4-associacao\\console-20261202-14d4b820\\associacao.png",
+  "image_sha256": "97e485d6c321b80158fae8338524cbe19f0fdfa3313c78521fa27608820a6948",
+  "request_hash": "02b25fea0408651663d9a1531c3c73eb04acf381dbbb4c0b7fe8bd8d0d5744b8"
+}

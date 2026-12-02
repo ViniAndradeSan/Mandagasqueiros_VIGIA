@@ -1,0 +1,94 @@
+[
+  {
+    "path": "frontend/scripts/association-channel.ts",
+    "sha256": "34169e840448d8b6074934657b7092d0f98786f6fd97af85130e1226209c92ce"
+  },
+  {
+    "path": "frontend/scripts/association-console-host.py",
+    "sha256": "f3d765dd04ccb8abb947a089e634b67e7138b91ba6b60465ac198106af35ffb6"
+  },
+  {
+    "path": "frontend/scripts/association-console.ts",
+    "sha256": "07b224fb22f9e25264d1cfc462aab79bd71f462c0c8e0d2494c677e840519551"
+  },
+  {
+    "path": "frontend/scripts/association-coordinator.ts",
+    "sha256": "bbbdaa46dae8765f99965feb5ebf9aa03afb3951f2a66bfed2c4a1e5535ddd56"
+  },
+  {
+    "path": "frontend/tests/association-channel.test.ts",
+    "sha256": "c8fc1c5f539ac6845f6ad4ceccac5abd24130a824eaf8893ef2c3926ae77e51a"
+  },
+  {
+    "path": "frontend/tests/live-association.ts",
+    "sha256": "544ca788dd303de70d7e2a15eb62f478691f99327cf1be4c7a0df73ecbd51561"
+  },
+  {
+    "path": "reports/etapa4-associacao/console-20261202-df9bec20/abrir-confirmacao.cmd",
+    "sha256": "2a6d4d990a13a43882a4db82736fe9a1c2a1d3683527dcfc3728fb98edc92dd9"
+  },
+  {
+    "path": "reports/etapa4-associacao/console-20261202-df9bec20/channel.json",
+    "sha256": "08cd6227c02a9014d2ecdf72b6a6a6edc461c1f0b410016ca4effd2ae76fe446"
+  },
+  {
+    "path": "reports/etapa4-associacao/console-20261202-df9bec20/COMO_CONFIRMAR.md",
+    "sha256": "3b538cf5b3ffcfd8698a17ae714be62c1d655d1ab93ca0c880c0051a22ad5596"
+  },
+  {
+    "path": "reports/etapa4-associacao/console-20261202-df9bec20/console-launch-1/channel.json",
+    "sha256": "b3caecb9f285fd5690c5107263b9e61a81324aed8bbf316aeece5ef9ea079e2e"
+  },
+  {
+    "path": "reports/etapa4-associacao/console-20261202-df9bec20/console-launch-2/channel.json",
+    "sha256": "9cf6e8d3eb20ab47b9978b4f3cbb0ac8ac15bbd7750af5e4bc0b6e5e75dceed4"
+  },
+  {
+    "path": "reports/etapa4-associacao/console-20261202-df9bec20/engine-output/sintetico(1)_calib.json",
+    "sha256": "e9248cbf5e937729d018fb39ecab7983dc3fdbc586a2e1cadc90fb786a3ac1da"
+  },
+  {
+    "path": "reports/etapa4-associacao/console-20261202-df9bec20/preflight-complete.json",
+    "sha256": "e067fb440a264b9d5cb10ac50f5388d7b0563eb7ef9b97e037238ac136403b72"
+  },
+  {
+    "path": "reports/etapa4-associacao/console-20261202-df9bec20/preflight.json",
+    "sha256": "0c34698cd4ef19922a2e493381cfc6b582ed6de2b916e32f3a47d92e1a125a8e"
+  },
+  {
+    "path": "reports/etapa4-associacao/console-20261202-df9bec20/prepared-run.json",
+    "sha256": "96a59d1004c07f2930bb9461f45f84c2636cdd4b017157a93f921e47a5badf31"
+  },
+  {
+    "path": "reports/etapa4-associacao/console-20261202-df9bec20/security-preflight.log",
+    "sha256": "bac90a4c96d1c2ffd131eb30afe345e35dc781eaef676e460ce1e86a4f516246"
+  },
+  {
+    "path": "reports/etapa4-associacao/console-20261202-df9bec20/sharing-stress-preflight.json",
+    "sha256": "15ebc670b28666948cd233f850ae466e8cbf796f12b883ae531eba948f137645"
+  },
+  {
+    "path": "reports/etapa4-associacao/console-20261202-df9bec20/source-before.json",
+    "sha256": "5de0148617e8d70ea387fadd1ddfcdf4c1bfc8fb84e12f442a5f578d78238904"
+  },
+  {
+    "path": "reports/etapa4-associacao/console-20261202-df9bec20/start-rejected-2.json",
+    "sha256": "920da43d29e84435167619aa638e972f21a7428635eece75f6344a199f455c62"
+  },
+  {
+    "path": "reports/etapa4-associacao/console-20261202-df9bec20/tests-preflight.log",
+    "sha256": "48b98459cc488275a2a2e26be8fd2dd51dca93d43819873493d34008d3d09ad9"
+  },
+  {
+    "path": "reports/etapa4-associacao/console-20261202-df9bec20/typecheck-preflight.log",
+    "sha256": "eca248be76edf1d86b495d05a11705c68d45e78ce3ac262225af52c31b37a558"
+  },
+  {
+    "path": "reports/etapa4-associacao/nova_run.py",
+    "sha256": "e0afb9c49871b74faa9b46558f2c03fdb2e083ca8785a4732fcf6a014baa4bc7"
+  },
+  {
+    "path": "reports/etapa4-associacao/RESULTADO.md",
+    "sha256": "79b922d875fb055e7cedcb97e40968b43ffe1c7aeea496ef191b9e564ad2f191"
+  }
+]

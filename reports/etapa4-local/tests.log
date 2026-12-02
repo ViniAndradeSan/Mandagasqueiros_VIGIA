@@ -1,0 +1,65 @@
+
+> vigia-server-layer@0.1.0 test
+> node --conditions=react-server --import tsx --test tests/*.test.ts
+
+✔ scrypt uses random 16-byte salts and verifies without storing plaintext (419.2058ms)
+✔ login issues secure expiring cookie; public session contains only role (100.3187ms)
+✔ unknown user and wrong password return identical errors (143.0357ms)
+✔ login rejects cross-origin, missing Origin, query, extra role/track, malformed/oversized input and GET (4.4747ms)
+✔ stalled login body is bounded and cancelled before password verification or upstream (5008.3347ms)
+✔ durable atomic limiter persists across calls, counts successes, expires and has a global cap (18.2422ms)
+✔ HTTP login returns 429 with Retry-After after five attempts (383.4743ms)
+✔ logout revokes copied token server-side; immediate new login still works (140.7013ms)
+✔ worker 3 and 7 get only personal alerts and assessment; supervisor sees scoped group (257.2175ms)
+✔ absent expired forged and duplicate sessions denied before backend (126.8799ms)
+✔ run/track/camera/role/query tampering cannot expand worker permissions (149.7972ms)
+✔ server assignment or credential changes invalidate the signed session (232.338ms)
+✔ observed lost track permanently revokes binding, even if the ID returns (216.7717ms)
+✔ restart frame rollback and changed run creation time revoke association (111.7706ms)
+✔ waiting stale finished and upstream-unavailable cannot reveal personal alerts (110.7596ms)
+✔ Redis unavailable/missing config fails closed for login and authenticated reads (103.2342ms)
+✔ store redirects, HTML, oversized or malformed response fail closed (106.6747ms)
+✔ missing enrollment/duplicate worker assignment fails closed, not automatic pairing (1.413ms)
+✔ local demo provisioner generates three fictitious accounts, refuses overwrite and preserves $ in Next env parsing (854.7627ms)
+✔ all routes require session before upstream (7.1973ms)
+✔ forged/expired/duplicate cookies rejected (8.9849ms)
+✔ cookie adapter secure flags and no public issuer (0.772ms)
+✔ deny unassigned run and worker metrics/clips before upstream (2.7687ms)
+✔ strict queries UUID duplicate keys injection and numbers (6.4313ms)
+✔ fixed method path cache redirect auth and no incoming auth forwarded (3.28ms)
+✔ scoped runs, camera reassignment and empty grants (3.577ms)
+✔ worker pagination advances by raw page not filtered count; no other IDs or paths (3.8206ms)
+✔ empty filtered full page keeps advancing (1.6109ms)
+✔ cross-run payload rejected rather than leaked (1.6626ms)
+✔ worker status omits global counters and metrics availability (2.1143ms)
+✔ worker telemetry projects self and stale/finished never imply safety (7.143ms)
+✔ missing configuration and invalid assignments fail closed (1.0527ms)
+✔ reject unsafe base URL query/userinfo/path and HTTP without explicit local flag (2.6871ms)
+✔ timeout HTML invalid JSON bad schema and upstream errors controlled (5.0205ms)
+✔ oversized JSON body bounded (5.4532ms)
+✔ Range syntax rejects multi ranges overflow reversed zero suffix (1.0733ms)
+✔ clip scope event validation happens before binary request (4.5365ms)
+✔ clip streams 200 and validates 206 Range headers (5.2641ms)
+✔ clip transient 404 and 416 controlled (6.7991ms)
+✔ clip HTML missing length malformed or mismatched Content-Range rejected (3.4847ms)
+✔ normalize observed legacy Starlette 416 Content-Range safely (1.0725ms)
+✔ truncated clip errors the stream instead of completing successfully (1.3394ms)
+✔ If-Range absent keeps ordinary 206 without forwarding arbitrary headers (2.531ms)
+✔ If-Range matching strong ETag preserves 206 and forwards only validated condition (1.3753ms)
+✔ If-Range matching IMF-fixdate preserves 206 (1.098ms)
+✔ If-Range divergent ETag or date preserves complete 200 and body (2.1722ms)
+✔ invalid If-Range rejected before any upstream request (3.4965ms)
+✔ valid If-Range without Range is ignored and complete 200 preserved (1.3722ms)
+✔ If-Range validator blocks controls and cross-resource forwarding (0.4304ms)
+✔ conditional Range retains 404 and 416 behavior (2.2465ms)
+✔ conditional 206 inconsistent validator rejected and arbitrary response headers stripped (2.6515ms)
+✔ conditional fallback 200 cannot bypass clip size and content-type limits (2.1936ms)
+✔ real socket timeout covers headers and stalled JSON body; redirects never followed (8041.8206ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8581.4199

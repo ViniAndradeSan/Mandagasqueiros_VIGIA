@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "changed_existing_source": [
+    "frontend/scripts/association-channel.ts",
+    "frontend/scripts/association-console.ts",
+    "frontend/tests/association-channel.test.ts",
+    "frontend/tests/live-association.ts"
+  ],
+  "protected_production_changes": [],
+  "calibration_copy_matches": true,
+  "git_diff_check_exit": 0,
+  "grants_created": false
+}

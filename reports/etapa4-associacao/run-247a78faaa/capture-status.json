@@ -1,0 +1,16 @@
+{
+  "run": {
+    "camera_id": "etapa4-assoc-247a78faaa",
+    "source_mode": "video",
+    "run_id": "e582adc7-4760-4c40-9272-b454619512bb",
+    "created_at": "2026-11-30T19:49:44.320490Z",
+    "finished_at": null
+  },
+  "state": "receiving",
+  "latest_frame_id": 537,
+  "last_telemetry_at": "2026-11-30T19:50:38.520808Z",
+  "telemetry_age_s": 0.046999999998661224,
+  "stale_after_s": 5.0,
+  "alerts_count": 2,
+  "metrics_available": false
+}

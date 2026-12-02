@@ -1,0 +1,384 @@
+Browser tab: 4, Title: "V.I.G.I.A. API - Swagger UI", URL: "http://127.0.0.1:8000/docs#/Health/health_check_api_v1_health_get".
+0 AXWebArea V.I.G.I.A. API - Swagger UI, URL: 127.0.0.1:8000/docs#/Health/health_check_api_v1_health_get
+	1 container swagger-ui
+		2 container
+			3 heading V.I.G.I.A. API 0.4.0 OAS 3.1, Value: 1
+				4 text V.I.G.I.A. API
+				5 container
+					6 text 0.4.0
+				7 container
+					8 text OAS  3.1
+			9 link Description: /openapi.json, Value: 127.0.0.1:8000/openapi.json
+			10 text Camada REST de comunicação do V.I.G.I.A. — MVP local
+		11 container operations
+			12 container
+				13 heading Health Collapse operation, Value: 3, ID: operations-tag-Health
+					14 link Description: Health, Value: 127.0.0.1:8000/docs#/Health
+					15 button (expanded) Description: Collapse operation, Secondary Actions: Collapse
+				16 container operations-Health-health_check_api_v1_health_get
+					17 button (expanded) GET /api /v1 /health Verificar disponibilidade da API, Secondary Actions: Collapse
+						18 text GET
+						19 link Description: /api /v1 /health, Value: 127.0.0.1:8000/docs#/Health/health_check_api_v1_health_get
+						20 text Verificar disponibilidade da API
+					21 container Copy path to clipboard
+						22 button Copy path to clipboard
+					23 button (expanded) Description: get ​/api​/v1​/health, Secondary Actions: Collapse
+					303 text Confirma que a API responde; não verifica câmera ou motor de IA.
+					304 heading Parameters, Value: 4
+						305 text Parameters
+					306 button Cancel
+					307 text No parameters
+					337 button Execute
+					338 button Clear
+					308 heading Responses, Value: 4
+						309 text Responses
+					339 container
+						340 heading Curl, Value: 4
+							341 text Curl
+						342 container Copy cURL command to clipboard
+							343 button Copy cURL command to clipboard
+						344 container
+							345 text curl -X  'GET'  \
+ 'http://127.0.0.1:8000/api/v1/health'  \
+   -H  'accept: */*'
+					346 heading Request URL, Value: 4
+						347 text Request URL
+					348 text http://127.0.0.1:8000/api/v1/health
+					349 heading Server response, Value: 4
+						350 text Server response
+					351 table
+						352 row
+							353 cell
+								354 text Code
+							355 cell
+								356 text Details
+						357 row
+							358 cell
+								359 text 200
+							360 cell
+								361 heading Response body, Value: 5
+									362 text Response body
+								363 container
+									364 container Copy code to clipboard
+										365 button Copy code to clipboard
+									366 button Download
+									367 container
+										368 text {
+ "status" :  "ok" ,
+ "service" :  "vigia-api" }
+								369 heading Response headers, Value: 5
+									370 text Response headers
+								371 text content-length :  37 content-type :  application/json date :  Sun,29 Nov 2026 21:27:10 GMT server :  uvicorn
+					372 heading Responses, Value: 4
+						373 text Responses
+					310 table get_api_v1_health_responses
+						311 row
+							312 cell
+								313 text Code
+							314 cell
+								315 text Description
+							316 cell
+								317 text Links
+						318 row
+							319 cell
+								320 text 200
+							321 cell
+								322 text Successful Response
+								323 container
+									324 text Media type
+									325 pop up button (collapsed, settable) Description: Media Type, Value: application/json, Secondary Actions: Expand
+										326 menu
+											327 (selected) application/json
+									328 text Controls  Accept  header.
+								329 tab group
+									330 tab (selected, settable, boolean) Example Value, Value: 1, ID: VY9DWZs=
+									331 tab (selectable, settable, boolean) Schema, Value: 0, ID: cMmtQE8=
+								332 container Description: Example Value, ID: UtP9s98=
+									333 container
+										334 text {
+ "additionalProp1" :  "string" ,
+ "additionalProp2" :  "string" ,
+ "additionalProp3" :  "string" }
+							335 cell
+								336 text No links
+				24 heading Runs Collapse operation, Value: 3, ID: operations-tag-Runs
+					25 link Description: Runs, Value: 127.0.0.1:8000/docs#/Runs
+					26 button (expanded) Description: Collapse operation, Secondary Actions: Collapse
+				27 container operations-Runs-list_runs_api_v1_runs_get
+					28 button (collapsed) GET /api /v1 /runs List Runs, Secondary Actions: Expand
+						29 text GET
+						30 link Description: /api /v1 /runs, Value: 127.0.0.1:8000/docs#/Runs/list_runs_api_v1_runs_get
+						31 text List Runs
+					32 container Copy path to clipboard
+						33 button Copy path to clipboard
+					34 button (collapsed) Description: get ​/api​/v1​/runs, Secondary Actions: Expand
+				35 container operations-Runs-create_run_api_v1_runs_post
+					36 button (collapsed) POST /api /v1 /runs Create Run, Secondary Actions: Expand
+						37 text POST
+						38 link Description: /api /v1 /runs, Value: 127.0.0.1:8000/docs#/Runs/create_run_api_v1_runs_post
+						39 text Create Run
+					40 container Copy path to clipboard
+						41 button Copy path to clipboard
+					42 button (collapsed) Description: post ​/api​/v1​/runs, Secondary Actions: Expand
+				43 container operations-Runs-finish_run_api_v1_runs__run_id__finish_post
+					44 button (collapsed) POST /api /v1 /runs /{run_id} /finish Finish Run, Secondary Actions: Expand
+						45 text POST
+						46 link Description: /api /v1 /runs /{run_id} /finish, Value: 127.0.0.1:8000/docs#/Runs/finish_run_api_v1_runs__run_id__finish_post
+						47 text Finish Run
+					48 container Copy path to clipboard
+						49 button Copy path to clipboard
+					50 button (collapsed) Description: post ​/api​/v1​/runs​/{run_id}​/finish, Secondary Actions: Expand
+				51 container operations-Runs-status_api_v1_status_get
+					52 button (collapsed) GET /api /v1 /status Status, Secondary Actions: Expand
+						53 text GET
+						54 link Description: /api /v1 /status, Value: 127.0.0.1:8000/docs#/Runs/status_api_v1_status_get
+						55 text Status
+					56 container Copy path to clipboard
+						57 button Copy path to clipboard
+					58 button (collapsed) Description: get ​/api​/v1​/status, Secondary Actions: Expand
+				59 heading Telemetry Collapse operation, Value: 3, ID: operations-tag-Telemetry
+					60 link Description: Telemetry, Value: 127.0.0.1:8000/docs#/Telemetry
+					61 button (expanded) Description: Collapse operation, Secondary Actions: Collapse
+				62 container operations-Telemetry-ingest_api_v1_telemetry_post
+					63 button (collapsed) POST /api /v1 /telemetry Ingest, Secondary Actions: Expand
+						64 text POST
+						65 link Description: /api /v1 /telemetry, Value: 127.0.0.1:8000/docs#/Telemetry/ingest_api_v1_telemetry_post
+						66 text Ingest
+					67 container Copy path to clipboard
+						68 button Copy path to clipboard
+					69 button (collapsed) Description: post ​/api​/v1​/telemetry, Secondary Actions: Expand
+				70 container operations-Telemetry-latest_api_v1_telemetry_latest_get
+					71 button (collapsed) GET /api /v1 /telemetry /latest Latest, Secondary Actions: Expand
+						72 text GET
+						73 link Description: /api /v1 /telemetry /latest, Value: 127.0.0.1:8000/docs#/Telemetry/latest_api_v1_telemetry_latest_get
+						74 text Latest
+					75 container Copy path to clipboard
+						76 button Copy path to clipboard
+					77 button (collapsed) Description: get ​/api​/v1​/telemetry​/latest, Secondary Actions: Expand
+				78 heading Alerts Collapse operation, Value: 3, ID: operations-tag-Alerts
+					79 link Description: Alerts, Value: 127.0.0.1:8000/docs#/Alerts
+					80 button (expanded) Description: Collapse operation, Secondary Actions: Collapse
+				81 container operations-Alerts-ingest_api_v1_alerts_post
+					82 button (collapsed) POST /api /v1 /alerts Ingest, Secondary Actions: Expand
+						83 text POST
+						84 link Description: /api /v1 /alerts, Value: 127.0.0.1:8000/docs#/Alerts/ingest_api_v1_alerts_post
+						85 text Ingest
+					86 container Copy path to clipboard
+						87 button Copy path to clipboard
+					88 button (collapsed) Description: post ​/api​/v1​/alerts, Secondary Actions: Expand
+				89 container operations-Alerts-list_alerts_api_v1_alerts_get
+					90 button (collapsed) GET /api /v1 /alerts List Alerts, Secondary Actions: Expand
+						91 text GET
+						92 link Description: /api /v1 /alerts, Value: 127.0.0.1:8000/docs#/Alerts/list_alerts_api_v1_alerts_get
+						93 text List Alerts
+					94 container Copy path to clipboard
+						95 button Copy path to clipboard
+					96 button (collapsed) Description: get ​/api​/v1​/alerts, Secondary Actions: Expand
+				97 container operations-Alerts-get_alert_api_v1_alerts__event_id__get
+					98 button (collapsed) GET /api /v1 /alerts /{event_id} Get Alert, Secondary Actions: Expand
+						99 text GET
+						100 link Description: /api /v1 /alerts /{event_id}, Value: 127.0.0.1:8000/docs#/Alerts/get_alert_api_v1_alerts__event_id__get
+						101 text Get Alert
+					102 container Copy path to clipboard
+						103 button Copy path to clipboard
+					104 button (collapsed) Description: get ​/api​/v1​/alerts​/{event_id}, Secondary Actions: Expand
+				105 heading Metrics Collapse operation, Value: 3, ID: operations-tag-Metrics
+					106 link Description: Metrics, Value: 127.0.0.1:8000/docs#/Metrics
+					107 button (expanded) Description: Collapse operation, Secondary Actions: Collapse
+				108 container operations-Metrics-ingest_api_v1_metrics_post
+					109 button (collapsed) POST /api /v1 /metrics Ingest, Secondary Actions: Expand
+						110 text POST
+						111 link Description: /api /v1 /metrics, Value: 127.0.0.1:8000/docs#/Metrics/ingest_api_v1_metrics_post
+						112 text Ingest
+					113 container Copy path to clipboard
+						114 button Copy path to clipboard
+					115 button (collapsed) Description: post ​/api​/v1​/metrics, Secondary Actions: Expand
+				116 container operations-Metrics-get_metrics_api_v1_metrics_get
+					117 button (collapsed) GET /api /v1 /metrics Get Metrics, Secondary Actions: Expand
+						118 text GET
+						119 link Description: /api /v1 /metrics, Value: 127.0.0.1:8000/docs#/Metrics/get_metrics_api_v1_metrics_get
+						120 text Get Metrics
+					121 container Copy path to clipboard
+						122 button Copy path to clipboard
+					123 button (collapsed) Description: get ​/api​/v1​/metrics, Secondary Actions: Expand
+				124 heading Evidence Collapse operation, Value: 3, ID: operations-tag-Evidence
+					125 link Description: Evidence, Value: 127.0.0.1:8000/docs#/Evidence
+					126 button (expanded) Description: Collapse operation, Secondary Actions: Collapse
+				127 container operations-Evidence-get_clip_api_v1_alerts__event_id__clip_get
+					128 button (collapsed) GET /api /v1 /alerts /{event_id} /clip Get Clip, Secondary Actions: Expand
+						129 text GET
+						130 link Description: /api /v1 /alerts /{event_id} /clip, Value: 127.0.0.1:8000/docs#/Evidence/get_clip_api_v1_alerts__event_id__clip_get
+						131 text Get Clip
+					132 container Copy path to clipboard
+						133 button Copy path to clipboard
+					134 button (collapsed) Description: get ​/api​/v1​/alerts​/{event_id}​/clip, Secondary Actions: Expand
+			135 container
+				136 heading Schemas, Value: 4
+					137 button (expanded) Schemas, Secondary Actions: Collapse
+				138 container
+					139 button (collapsed) AlertEvent, Secondary Actions: Expand
+						140 text AlertEvent
+					141 button Expand all
+					142 text object
+				143 container
+					144 button (collapsed) AlertIn, Secondary Actions: Expand
+						145 text AlertIn
+					146 button Expand all
+					147 text object
+				148 container
+					149 button (collapsed) AlertRecord, Secondary Actions: Expand
+						150 text AlertRecord
+					151 button Expand all
+					152 text object
+				153 container
+					154 button (collapsed) Assessment, Secondary Actions: Expand
+						155 text Assessment
+					156 button Expand all
+					157 text string
+				158 container
+					159 button (collapsed) Depth, Secondary Actions: Expand
+						160 text Depth
+					161 button Expand all
+					162 text object
+				163 container
+					164 button (collapsed) DepthSummary, Secondary Actions: Expand
+						165 text DepthSummary
+					166 button Expand all
+					167 text object
+				168 container
+					169 button (collapsed) FrameTelemetry, Secondary Actions: Expand
+						170 text FrameTelemetry
+					171 button Expand all
+					172 text object
+				173 container
+					174 button (collapsed) HTTPValidationError, Secondary Actions: Expand
+						175 text HTTPValidationError
+					176 button Expand all
+					177 text object
+				178 container
+					179 button (collapsed) HookDetection, Secondary Actions: Expand
+						180 text HookDetection
+					181 button Expand all
+					182 text object
+				183 container
+					184 button (collapsed) LatestTelemetry, Secondary Actions: Expand
+						185 text LatestTelemetry
+					186 button Expand all
+					187 text object
+				188 container
+					189 button (collapsed) LoadDetection, Secondary Actions: Expand
+						190 text LoadDetection
+					191 button Expand all
+					192 text object
+				193 container
+					194 button (collapsed) Metrics, Secondary Actions: Expand
+						195 text Metrics
+					196 button Expand all
+					197 text object
+				198 container
+					199 button (collapsed) MetricsIn, Secondary Actions: Expand
+						200 text MetricsIn
+					201 button Expand all
+					202 text object
+				203 container
+					204 button (collapsed) MetricsRecord, Secondary Actions: Expand
+						205 text MetricsRecord
+					206 button Expand all
+					207 text object
+				208 container
+					209 button (collapsed) MonitorState, Secondary Actions: Expand
+						210 text MonitorState
+					211 button Expand all
+					212 text string
+				213 container
+					214 button (collapsed) PersonDetection, Secondary Actions: Expand
+						215 text PersonDetection
+					216 button Expand all
+					217 text object
+				218 container
+					219 button (collapsed) Risk, Secondary Actions: Expand
+						220 text Risk
+					221 button Expand all
+					222 text object
+				223 container
+					224 button (collapsed) RiskAssessment, Secondary Actions: Expand
+						225 text RiskAssessment
+					226 button Expand all
+					227 text object
+				228 container
+					229 button (collapsed) RiskLevel, Secondary Actions: Expand
+						230 text RiskLevel
+					231 button Expand all
+					232 text string
+				233 container
+					234 button (collapsed) RiskStatus, Secondary Actions: Expand
+						235 text RiskStatus
+					236 button Expand all
+					237 text string
+				238 container
+					239 button (collapsed) RunCreate, Secondary Actions: Expand
+						240 text RunCreate
+					241 button Expand all
+					242 text object
+				243 container
+					244 button (collapsed) RunInfo, Secondary Actions: Expand
+						245 text RunInfo
+					246 button Expand all
+					247 text object
+				248 container
+					249 button (collapsed) RunStatus, Secondary Actions: Expand
+						250 text RunStatus
+					251 button Expand all
+					252 text object
+				253 container
+					254 button (collapsed) Scale, Secondary Actions: Expand
+						255 text Scale
+					256 button Expand all
+					257 text object
+				258 container
+					259 button (collapsed) ScaleSource, Secondary Actions: Expand
+						260 text ScaleSource
+					261 button Expand all
+					262 text string
+				263 container
+					264 button (collapsed) Signal, Secondary Actions: Expand
+						265 text Signal
+					266 button Expand all
+					267 text string
+				268 container
+					269 button (collapsed) SourceMode, Secondary Actions: Expand
+						270 text SourceMode
+					271 button Expand all
+					272 text string
+				273 container
+					274 button (collapsed) TelemetryIn, Secondary Actions: Expand
+						275 text TelemetryIn
+					276 button Expand all
+					277 text object
+				278 container
+					279 button (collapsed) TelemetryRecord, Secondary Actions: Expand
+						280 text TelemetryRecord
+					281 button Expand all
+					282 text object
+				283 container
+					284 button (collapsed) TrackingStatus, Secondary Actions: Expand
+						285 text TrackingStatus
+					286 button Expand all
+					287 text string
+				288 container
+					289 button (collapsed) ValidationError, Secondary Actions: Expand
+						290 text ValidationError
+					291 button Expand all
+					292 text object
+				293 container
+					294 button (collapsed) Vision, Secondary Actions: Expand
+						295 text Vision
+					296 button Expand all
+					297 text object
+				298 container
+					299 button (collapsed) Zone, Secondary Actions: Expand
+						300 text Zone
+					301 button Expand all
+					302 text object
+
+The focused UI element is 0 AXWebArea V.I.G.I.A. API - Swagger UI, URL: 127.0.0.1:8000/docs#/Health/health_check_api_v1_health_get

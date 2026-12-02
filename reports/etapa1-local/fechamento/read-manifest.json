@@ -1,0 +1,22 @@
+[
+  {
+    "file": "sintetico_gt(1).json",
+    "bytes": 601432,
+    "sha256": "534c55e42bcc7598b42fb8b83033a66f065be39969f992879d40877127a1c800"
+  },
+  {
+    "file": "reports\\etapa1-local\\real-synthetic\\frames.jsonl",
+    "bytes": 3676264,
+    "sha256": "06cda6ecb40cfc5e8e95c675c7bc3d3566168797a769d35449e3bd5106d81e68"
+  },
+  {
+    "file": "reports\\etapa1-local\\api-evidence.json",
+    "bytes": 155202,
+    "sha256": "ed3409aa231f4b4224129a5aa2042a012b65197654b87e5e33e04b2a664a58f4"
+  },
+  {
+    "file": "reports\\etapa1-local\\engine-real.log",
+    "bytes": 30816,
+    "sha256": "7251ebc3ec235f4d1caec849605ddedf0c5bfb5e8dc96a8211cc1bb346a79103"
+  }
+]

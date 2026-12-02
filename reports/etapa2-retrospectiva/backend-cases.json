@@ -1,0 +1,5187 @@
+[
+  {
+    "name": "health",
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "headers": {
+      "content-length": "37",
+      "content-type": "application/json"
+    },
+    "body": {
+      "status": "ok",
+      "service": "vigia-api"
+    }
+  },
+  {
+    "name": "runs_empty_array",
+    "method": "GET",
+    "path": "/runs",
+    "status": 200,
+    "headers": {
+      "content-length": "2",
+      "content-type": "application/json"
+    },
+    "body": []
+  },
+  {
+    "name": "create_run",
+    "method": "POST",
+    "path": "/runs",
+    "status": 201,
+    "headers": {
+      "content-length": "163",
+      "content-type": "application/json"
+    },
+    "body": {
+      "camera_id": "contract-a",
+      "source_mode": "simulation",
+      "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+      "created_at": "2026-11-29T22:04:54.196481Z",
+      "finished_at": null
+    }
+  },
+  {
+    "name": "waiting",
+    "method": "GET",
+    "path": "/status?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+    "status": 200,
+    "headers": {
+      "content-length": "323",
+      "content-type": "application/json"
+    },
+    "body": {
+      "run": {
+        "camera_id": "contract-a",
+        "source_mode": "simulation",
+        "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+        "created_at": "2026-11-29T22:04:54.196481Z",
+        "finished_at": null
+      },
+      "state": "waiting",
+      "latest_frame_id": null,
+      "last_telemetry_at": null,
+      "telemetry_age_s": null,
+      "stale_after_s": 5.0,
+      "alerts_count": 0,
+      "metrics_available": false
+    }
+  },
+  {
+    "name": "initial_telemetry_404",
+    "method": "GET",
+    "path": "/telemetry/latest?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+    "status": 404,
+    "headers": {
+      "content-length": "40",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": "nenhuma telemetria recebida"
+    }
+  },
+  {
+    "name": "initial_metrics_404",
+    "method": "GET",
+    "path": "/metrics?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+    "status": 404,
+    "headers": {
+      "content-length": "43",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": "métricas ainda não recebidas"
+    }
+  },
+  {
+    "name": "no_get_telemetry",
+    "method": "GET",
+    "path": "/telemetry?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+    "status": 405,
+    "headers": {
+      "allow": "POST",
+      "content-length": "31",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": "Method Not Allowed"
+    }
+  },
+  {
+    "name": "missing_uuid_422",
+    "method": "GET",
+    "path": "/status",
+    "status": 422,
+    "headers": {
+      "content-length": "92",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "missing",
+          "loc": [
+            "query",
+            "run_id"
+          ],
+          "msg": "Field required",
+          "input": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "bad_uuid_422",
+    "method": "GET",
+    "path": "/status?run_id=bad",
+    "status": 422,
+    "headers": {
+      "content-length": "255",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "uuid_parsing",
+          "loc": [
+            "query",
+            "run_id"
+          ],
+          "msg": "Input should be a valid UUID, invalid length: expected length 32 for simple format, found 3",
+          "input": "bad",
+          "ctx": {
+            "error": "invalid length: expected length 32 for simple format, found 3"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "unknown_run_404",
+    "method": "GET",
+    "path": "/status?run_id=7cd7cb99-c498-4059-ab49-bfb315af534d",
+    "status": 404,
+    "headers": {
+      "content-length": "39",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": "execução não encontrada"
+    }
+  },
+  {
+    "name": "bad_offset_422",
+    "method": "GET",
+    "path": "/alerts?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f&offset=-1",
+    "status": 422,
+    "headers": {
+      "content-length": "146",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "greater_than_equal",
+          "loc": [
+            "query",
+            "offset"
+          ],
+          "msg": "Input should be greater than or equal to 0",
+          "input": "-1",
+          "ctx": {
+            "ge": 0
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "bad_limit_422",
+    "method": "GET",
+    "path": "/alerts?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f&limit=101",
+    "status": 422,
+    "headers": {
+      "content-length": "144",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "less_than_equal",
+          "loc": [
+            "query",
+            "limit"
+          ],
+          "msg": "Input should be less than or equal to 100",
+          "input": "101",
+          "ctx": {
+            "le": 100
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "legacy_telemetry_without_depth",
+    "method": "POST",
+    "path": "/telemetry",
+    "status": 200,
+    "headers": {
+      "content-length": "822",
+      "content-type": "application/json"
+    },
+    "body": {
+      "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+      "frame": {
+        "frame_id": 30,
+        "timestamp_ms": 1000,
+        "vision": {
+          "load": {
+            "bbox": [
+              100,
+              100,
+              200,
+              170
+            ],
+            "status": "tracking",
+            "velocity_px_s": [
+              12.0,
+              0.0
+            ]
+          },
+          "hook": {
+            "point": [
+              150,
+              60
+            ],
+            "status": "tracking"
+          },
+          "people": [
+            {
+              "id": 3,
+              "bbox": [
+                145,
+                170,
+                170,
+                245
+              ],
+              "foot_point": [
+                157,
+                245
+              ]
+            },
+            {
+              "id": -1,
+              "bbox": [
+                300,
+                160,
+                330,
+                240
+              ],
+              "foot_point": [
+                315,
+                240
+              ]
+            }
+          ]
+        },
+        "risk": {
+          "scale": {
+            "person_height_px": 75.0,
+            "source": "homography_local_scale"
+          },
+          "zones": [
+            {
+              "level": "red",
+              "polygon": [
+                [
+                  [
+                    110,
+                    210
+                  ],
+                  [
+                    210,
+                    210
+                  ],
+                  [
+                    210,
+                    270
+                  ],
+                  [
+                    110,
+                    270
+                  ],
+                  [
+                    110,
+                    210
+                  ]
+                ]
+              ]
+            },
+            {
+              "level": "yellow",
+              "polygon": [
+                [
+                  [
+                    80,
+                    190
+                  ],
+                  [
+                    240,
+                    190
+                  ],
+                  [
+                    240,
+                    290
+                  ],
+                  [
+                    80,
+                    290
+                  ],
+                  [
+                    80,
+                    190
+                  ]
+                ]
+              ]
+            }
+          ],
+          "risk": {
+            "status": "intrusion_detected",
+            "level": "red",
+            "person_ids": [
+              3
+            ],
+            "assessment": "geo3d_pendulum+scale"
+          },
+          "signals": [
+            "strong_sway"
+          ],
+          "unassessed_person_ids": [
+            -1
+          ]
+        },
+        "depth": null
+      },
+      "received_at": "2026-11-29T22:04:54.222487Z"
+    }
+  },
+  {
+    "name": "latest_legacy_depth_null",
+    "method": "GET",
+    "path": "/telemetry/latest?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+    "status": 200,
+    "headers": {
+      "content-length": "871",
+      "content-type": "application/json"
+    },
+    "body": {
+      "telemetry": {
+        "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+        "frame": {
+          "frame_id": 30,
+          "timestamp_ms": 1000,
+          "vision": {
+            "load": {
+              "bbox": [
+                100,
+                100,
+                200,
+                170
+              ],
+              "status": "tracking",
+              "velocity_px_s": [
+                12.0,
+                0.0
+              ]
+            },
+            "hook": {
+              "point": [
+                150,
+                60
+              ],
+              "status": "tracking"
+            },
+            "people": [
+              {
+                "id": 3,
+                "bbox": [
+                  145,
+                  170,
+                  170,
+                  245
+                ],
+                "foot_point": [
+                  157,
+                  245
+                ]
+              },
+              {
+                "id": -1,
+                "bbox": [
+                  300,
+                  160,
+                  330,
+                  240
+                ],
+                "foot_point": [
+                  315,
+                  240
+                ]
+              }
+            ]
+          },
+          "risk": {
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "zones": [
+              {
+                "level": "red",
+                "polygon": [
+                  [
+                    [
+                      110,
+                      210
+                    ],
+                    [
+                      210,
+                      210
+                    ],
+                    [
+                      210,
+                      270
+                    ],
+                    [
+                      110,
+                      270
+                    ],
+                    [
+                      110,
+                      210
+                    ]
+                  ]
+                ]
+              },
+              {
+                "level": "yellow",
+                "polygon": [
+                  [
+                    [
+                      80,
+                      190
+                    ],
+                    [
+                      240,
+                      190
+                    ],
+                    [
+                      240,
+                      290
+                    ],
+                    [
+                      80,
+                      290
+                    ],
+                    [
+                      80,
+                      190
+                    ]
+                  ]
+                ]
+              }
+            ],
+            "risk": {
+              "status": "intrusion_detected",
+              "level": "red",
+              "person_ids": [
+                3
+              ],
+              "assessment": "geo3d_pendulum+scale"
+            },
+            "signals": [
+              "strong_sway"
+            ],
+            "unassessed_person_ids": [
+              -1
+            ]
+          },
+          "depth": null
+        },
+        "received_at": "2026-11-29T22:04:54.222487Z"
+      },
+      "stale": false,
+      "run_finished": false
+    }
+  },
+  {
+    "name": "receiving",
+    "method": "GET",
+    "path": "/status?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+    "status": 200,
+    "headers": {
+      "content-length": "347",
+      "content-type": "application/json"
+    },
+    "body": {
+      "run": {
+        "camera_id": "contract-a",
+        "source_mode": "simulation",
+        "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+        "created_at": "2026-11-29T22:04:54.196481Z",
+        "finished_at": null
+      },
+      "state": "receiving",
+      "latest_frame_id": 30,
+      "last_telemetry_at": "2026-11-29T22:04:54.222487Z",
+      "telemetry_age_s": 0.0,
+      "stale_after_s": 5.0,
+      "alerts_count": 0,
+      "metrics_available": false
+    }
+  },
+  {
+    "name": "stale_at_5s",
+    "method": "GET",
+    "path": "/status?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+    "status": 200,
+    "headers": {
+      "content-length": "343",
+      "content-type": "application/json"
+    },
+    "body": {
+      "run": {
+        "camera_id": "contract-a",
+        "source_mode": "simulation",
+        "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+        "created_at": "2026-11-29T22:04:54.196481Z",
+        "finished_at": null
+      },
+      "state": "stale",
+      "latest_frame_id": 30,
+      "last_telemetry_at": "2026-11-29T22:04:54.222487Z",
+      "telemetry_age_s": 5.0,
+      "stale_after_s": 5.0,
+      "alerts_count": 0,
+      "metrics_available": false
+    }
+  },
+  {
+    "name": "retry_frame_does_not_refresh",
+    "method": "POST",
+    "path": "/telemetry",
+    "status": 200,
+    "headers": {
+      "content-length": "822",
+      "content-type": "application/json"
+    },
+    "body": {
+      "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+      "frame": {
+        "frame_id": 30,
+        "timestamp_ms": 1000,
+        "vision": {
+          "load": {
+            "bbox": [
+              100,
+              100,
+              200,
+              170
+            ],
+            "status": "tracking",
+            "velocity_px_s": [
+              12.0,
+              0.0
+            ]
+          },
+          "hook": {
+            "point": [
+              150,
+              60
+            ],
+            "status": "tracking"
+          },
+          "people": [
+            {
+              "id": 3,
+              "bbox": [
+                145,
+                170,
+                170,
+                245
+              ],
+              "foot_point": [
+                157,
+                245
+              ]
+            },
+            {
+              "id": -1,
+              "bbox": [
+                300,
+                160,
+                330,
+                240
+              ],
+              "foot_point": [
+                315,
+                240
+              ]
+            }
+          ]
+        },
+        "risk": {
+          "scale": {
+            "person_height_px": 75.0,
+            "source": "homography_local_scale"
+          },
+          "zones": [
+            {
+              "level": "red",
+              "polygon": [
+                [
+                  [
+                    110,
+                    210
+                  ],
+                  [
+                    210,
+                    210
+                  ],
+                  [
+                    210,
+                    270
+                  ],
+                  [
+                    110,
+                    270
+                  ],
+                  [
+                    110,
+                    210
+                  ]
+                ]
+              ]
+            },
+            {
+              "level": "yellow",
+              "polygon": [
+                [
+                  [
+                    80,
+                    190
+                  ],
+                  [
+                    240,
+                    190
+                  ],
+                  [
+                    240,
+                    290
+                  ],
+                  [
+                    80,
+                    290
+                  ],
+                  [
+                    80,
+                    190
+                  ]
+                ]
+              ]
+            }
+          ],
+          "risk": {
+            "status": "intrusion_detected",
+            "level": "red",
+            "person_ids": [
+              3
+            ],
+            "assessment": "geo3d_pendulum+scale"
+          },
+          "signals": [
+            "strong_sway"
+          ],
+          "unassessed_person_ids": [
+            -1
+          ]
+        },
+        "depth": null
+      },
+      "received_at": "2026-11-29T22:04:54.222487Z"
+    }
+  },
+  {
+    "name": "still_stale",
+    "method": "GET",
+    "path": "/status?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+    "status": 200,
+    "headers": {
+      "content-length": "343",
+      "content-type": "application/json"
+    },
+    "body": {
+      "run": {
+        "camera_id": "contract-a",
+        "source_mode": "simulation",
+        "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+        "created_at": "2026-11-29T22:04:54.196481Z",
+        "finished_at": null
+      },
+      "state": "stale",
+      "latest_frame_id": 30,
+      "last_telemetry_at": "2026-11-29T22:04:54.222487Z",
+      "telemetry_age_s": 5.0,
+      "stale_after_s": 5.0,
+      "alerts_count": 0,
+      "metrics_available": false
+    }
+  },
+  {
+    "name": "conflicting_frame_409",
+    "method": "POST",
+    "path": "/telemetry",
+    "status": 409,
+    "headers": {
+      "content-length": "53",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": "frame_id já registrado com outros dados"
+    }
+  },
+  {
+    "name": "telemetry_depth_present",
+    "method": "POST",
+    "path": "/telemetry",
+    "status": 200,
+    "headers": {
+      "content-length": "3837",
+      "content-type": "application/json"
+    },
+    "body": {
+      "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+      "frame": {
+        "frame_id": 1000,
+        "timestamp_ms": 33333,
+        "vision": {
+          "load": {
+            "bbox": [
+              842,
+              720,
+              923,
+              815
+            ],
+            "status": "tracking",
+            "velocity_px_s": [
+              0.0,
+              -0.0
+            ]
+          },
+          "hook": {
+            "point": [
+              874,
+              574
+            ],
+            "status": "tracking"
+          },
+          "people": [
+            {
+              "id": 5,
+              "bbox": [
+                756,
+                535,
+                834,
+                728
+              ],
+              "foot_point": [
+                795,
+                728
+              ]
+            }
+          ]
+        },
+        "risk": {
+          "scale": {
+            "person_height_px": 214.8,
+            "source": "homography_local_scale"
+          },
+          "zones": [
+            {
+              "level": "red",
+              "polygon": [
+                [
+                  [
+                    895,
+                    666
+                  ],
+                  [
+                    888,
+                    666
+                  ],
+                  [
+                    880,
+                    667
+                  ],
+                  [
+                    873,
+                    668
+                  ],
+                  [
+                    865,
+                    670
+                  ],
+                  [
+                    858,
+                    671
+                  ],
+                  [
+                    851,
+                    674
+                  ],
+                  [
+                    844,
+                    676
+                  ],
+                  [
+                    837,
+                    679
+                  ],
+                  [
+                    830,
+                    682
+                  ],
+                  [
+                    824,
+                    685
+                  ],
+                  [
+                    817,
+                    689
+                  ],
+                  [
+                    812,
+                    693
+                  ],
+                  [
+                    806,
+                    697
+                  ],
+                  [
+                    801,
+                    702
+                  ],
+                  [
+                    796,
+                    706
+                  ],
+                  [
+                    791,
+                    711
+                  ],
+                  [
+                    787,
+                    717
+                  ],
+                  [
+                    784,
+                    722
+                  ],
+                  [
+                    780,
+                    727
+                  ],
+                  [
+                    777,
+                    733
+                  ],
+                  [
+                    775,
+                    739
+                  ],
+                  [
+                    773,
+                    745
+                  ],
+                  [
+                    772,
+                    751
+                  ],
+                  [
+                    771,
+                    757
+                  ],
+                  [
+                    771,
+                    763
+                  ],
+                  [
+                    771,
+                    778
+                  ],
+                  [
+                    771,
+                    784
+                  ],
+                  [
+                    772,
+                    790
+                  ],
+                  [
+                    773,
+                    797
+                  ],
+                  [
+                    775,
+                    803
+                  ],
+                  [
+                    778,
+                    809
+                  ],
+                  [
+                    781,
+                    815
+                  ],
+                  [
+                    785,
+                    821
+                  ],
+                  [
+                    789,
+                    826
+                  ],
+                  [
+                    794,
+                    832
+                  ],
+                  [
+                    799,
+                    837
+                  ],
+                  [
+                    805,
+                    842
+                  ],
+                  [
+                    812,
+                    846
+                  ],
+                  [
+                    818,
+                    850
+                  ],
+                  [
+                    826,
+                    854
+                  ],
+                  [
+                    833,
+                    858
+                  ],
+                  [
+                    841,
+                    861
+                  ],
+                  [
+                    849,
+                    863
+                  ],
+                  [
+                    858,
+                    866
+                  ],
+                  [
+                    867,
+                    867
+                  ],
+                  [
+                    876,
+                    869
+                  ],
+                  [
+                    885,
+                    869
+                  ],
+                  [
+                    894,
+                    869
+                  ],
+                  [
+                    903,
+                    869
+                  ],
+                  [
+                    912,
+                    869
+                  ],
+                  [
+                    921,
+                    867
+                  ],
+                  [
+                    930,
+                    866
+                  ],
+                  [
+                    939,
+                    863
+                  ],
+                  [
+                    947,
+                    861
+                  ],
+                  [
+                    956,
+                    858
+                  ],
+                  [
+                    963,
+                    854
+                  ],
+                  [
+                    971,
+                    851
+                  ],
+                  [
+                    978,
+                    846
+                  ],
+                  [
+                    985,
+                    842
+                  ],
+                  [
+                    992,
+                    837
+                  ],
+                  [
+                    997,
+                    832
+                  ],
+                  [
+                    1003,
+                    826
+                  ],
+                  [
+                    1008,
+                    821
+                  ],
+                  [
+                    1012,
+                    815
+                  ],
+                  [
+                    1016,
+                    809
+                  ],
+                  [
+                    1019,
+                    803
+                  ],
+                  [
+                    1022,
+                    797
+                  ],
+                  [
+                    1024,
+                    790
+                  ],
+                  [
+                    1026,
+                    784
+                  ],
+                  [
+                    1027,
+                    778
+                  ],
+                  [
+                    1027,
+                    771
+                  ],
+                  [
+                    1027,
+                    765
+                  ],
+                  [
+                    1026,
+                    759
+                  ],
+                  [
+                    1025,
+                    753
+                  ],
+                  [
+                    1022,
+                    739
+                  ],
+                  [
+                    1020,
+                    733
+                  ],
+                  [
+                    1018,
+                    728
+                  ],
+                  [
+                    1016,
+                    722
+                  ],
+                  [
+                    1012,
+                    717
+                  ],
+                  [
+                    1009,
+                    711
+                  ],
+                  [
+                    1005,
+                    707
+                  ],
+                  [
+                    1001,
+                    702
+                  ],
+                  [
+                    996,
+                    697
+                  ],
+                  [
+                    991,
+                    693
+                  ],
+                  [
+                    985,
+                    689
+                  ],
+                  [
+                    980,
+                    685
+                  ],
+                  [
+                    974,
+                    682
+                  ],
+                  [
+                    967,
+                    679
+                  ],
+                  [
+                    961,
+                    676
+                  ],
+                  [
+                    954,
+                    674
+                  ],
+                  [
+                    947,
+                    672
+                  ],
+                  [
+                    940,
+                    670
+                  ],
+                  [
+                    933,
+                    668
+                  ],
+                  [
+                    925,
+                    667
+                  ],
+                  [
+                    918,
+                    666
+                  ],
+                  [
+                    910,
+                    666
+                  ],
+                  [
+                    903,
+                    665
+                  ],
+                  [
+                    895,
+                    666
+                  ]
+                ]
+              ]
+            },
+            {
+              "level": "yellow",
+              "polygon": [
+                [
+                  [
+                    896,
+                    626
+                  ],
+                  [
+                    892,
+                    626
+                  ],
+                  [
+                    885,
+                    627
+                  ],
+                  [
+                    881,
+                    627
+                  ],
+                  [
+                    874,
+                    628
+                  ],
+                  [
+                    870,
+                    628
+                  ],
+                  [
+                    863,
+                    629
+                  ],
+                  [
+                    859,
+                    630
+                  ],
+                  [
+                    852,
+                    631
+                  ],
+                  [
+                    848,
+                    632
+                  ],
+                  [
+                    841,
+                    634
+                  ],
+                  [
+                    837,
+                    635
+                  ],
+                  [
+                    830,
+                    637
+                  ],
+                  [
+                    827,
+                    638
+                  ],
+                  [
+                    820,
+                    640
+                  ],
+                  [
+                    816,
+                    642
+                  ],
+                  [
+                    810,
+                    644
+                  ],
+                  [
+                    806,
+                    646
+                  ],
+                  [
+                    800,
+                    648
+                  ],
+                  [
+                    796,
+                    650
+                  ],
+                  [
+                    790,
+                    653
+                  ],
+                  [
+                    787,
+                    655
+                  ],
+                  [
+                    781,
+                    658
+                  ],
+                  [
+                    777,
+                    660
+                  ],
+                  [
+                    772,
+                    664
+                  ],
+                  [
+                    769,
+                    666
+                  ],
+                  [
+                    763,
+                    670
+                  ],
+                  [
+                    760,
+                    672
+                  ],
+                  [
+                    755,
+                    677
+                  ],
+                  [
+                    752,
+                    679
+                  ],
+                  [
+                    747,
+                    683
+                  ],
+                  [
+                    744,
+                    686
+                  ],
+                  [
+                    740,
+                    691
+                  ],
+                  [
+                    737,
+                    693
+                  ],
+                  [
+                    733,
+                    698
+                  ],
+                  [
+                    731,
+                    701
+                  ],
+                  [
+                    727,
+                    706
+                  ],
+                  [
+                    725,
+                    709
+                  ],
+                  [
+                    722,
+                    714
+                  ],
+                  [
+                    720,
+                    717
+                  ],
+                  [
+                    717,
+                    723
+                  ],
+                  [
+                    715,
+                    726
+                  ],
+                  [
+                    713,
+                    731
+                  ],
+                  [
+                    711,
+                    734
+                  ],
+                  [
+                    709,
+                    740
+                  ],
+                  [
+                    708,
+                    743
+                  ],
+                  [
+                    706,
+                    749
+                  ],
+                  [
+                    706,
+                    753
+                  ],
+                  [
+                    705,
+                    759
+                  ],
+                  [
+                    704,
+                    762
+                  ],
+                  [
+                    703,
+                    768
+                  ],
+                  [
+                    703,
+                    769
+                  ],
+                  [
+                    702,
+                    784
+                  ],
+                  [
+                    702,
+                    786
+                  ],
+                  [
+                    702,
+                    792
+                  ],
+                  [
+                    702,
+                    796
+                  ],
+                  [
+                    703,
+                    802
+                  ],
+                  [
+                    703,
+                    806
+                  ],
+                  [
+                    704,
+                    812
+                  ],
+                  [
+                    705,
+                    815
+                  ],
+                  [
+                    707,
+                    822
+                  ],
+                  [
+                    708,
+                    825
+                  ],
+                  [
+                    710,
+                    832
+                  ],
+                  [
+                    711,
+                    835
+                  ],
+                  [
+                    714,
+                    841
+                  ],
+                  [
+                    716,
+                    844
+                  ],
+                  [
+                    719,
+                    851
+                  ],
+                  [
+                    721,
+                    854
+                  ],
+                  [
+                    725,
+                    860
+                  ],
+                  [
+                    728,
+                    863
+                  ],
+                  [
+                    732,
+                    868
+                  ],
+                  [
+                    735,
+                    871
+                  ],
+                  [
+                    740,
+                    877
+                  ],
+                  [
+                    743,
+                    880
+                  ],
+                  [
+                    749,
+                    885
+                  ],
+                  [
+                    752,
+                    888
+                  ],
+                  [
+                    759,
+                    892
+                  ],
+                  [
+                    762,
+                    895
+                  ],
+                  [
+                    769,
+                    900
+                  ],
+                  [
+                    773,
+                    902
+                  ],
+                  [
+                    780,
+                    906
+                  ],
+                  [
+                    784,
+                    908
+                  ],
+                  [
+                    792,
+                    912
+                  ],
+                  [
+                    796,
+                    914
+                  ],
+                  [
+                    804,
+                    917
+                  ],
+                  [
+                    809,
+                    919
+                  ],
+                  [
+                    817,
+                    922
+                  ],
+                  [
+                    822,
+                    923
+                  ],
+                  [
+                    831,
+                    925
+                  ],
+                  [
+                    835,
+                    926
+                  ],
+                  [
+                    844,
+                    928
+                  ],
+                  [
+                    849,
+                    929
+                  ],
+                  [
+                    859,
+                    930
+                  ],
+                  [
+                    864,
+                    931
+                  ],
+                  [
+                    873,
+                    932
+                  ],
+                  [
+                    878,
+                    932
+                  ],
+                  [
+                    888,
+                    932
+                  ],
+                  [
+                    893,
+                    932
+                  ],
+                  [
+                    902,
+                    932
+                  ],
+                  [
+                    907,
+                    932
+                  ],
+                  [
+                    917,
+                    931
+                  ],
+                  [
+                    922,
+                    930
+                  ],
+                  [
+                    932,
+                    929
+                  ],
+                  [
+                    936,
+                    928
+                  ],
+                  [
+                    946,
+                    926
+                  ],
+                  [
+                    951,
+                    925
+                  ],
+                  [
+                    960,
+                    923
+                  ],
+                  [
+                    965,
+                    922
+                  ],
+                  [
+                    973,
+                    919
+                  ],
+                  [
+                    978,
+                    917
+                  ],
+                  [
+                    987,
+                    914
+                  ],
+                  [
+                    991,
+                    912
+                  ],
+                  [
+                    999,
+                    908
+                  ],
+                  [
+                    1003,
+                    906
+                  ],
+                  [
+                    1011,
+                    902
+                  ],
+                  [
+                    1015,
+                    900
+                  ],
+                  [
+                    1023,
+                    895
+                  ],
+                  [
+                    1026,
+                    893
+                  ],
+                  [
+                    1033,
+                    888
+                  ],
+                  [
+                    1037,
+                    885
+                  ],
+                  [
+                    1043,
+                    880
+                  ],
+                  [
+                    1046,
+                    877
+                  ],
+                  [
+                    1052,
+                    871
+                  ],
+                  [
+                    1055,
+                    869
+                  ],
+                  [
+                    1060,
+                    863
+                  ],
+                  [
+                    1063,
+                    860
+                  ],
+                  [
+                    1068,
+                    854
+                  ],
+                  [
+                    1070,
+                    851
+                  ],
+                  [
+                    1074,
+                    845
+                  ],
+                  [
+                    1076,
+                    841
+                  ],
+                  [
+                    1080,
+                    835
+                  ],
+                  [
+                    1082,
+                    832
+                  ],
+                  [
+                    1084,
+                    825
+                  ],
+                  [
+                    1086,
+                    822
+                  ],
+                  [
+                    1088,
+                    816
+                  ],
+                  [
+                    1089,
+                    812
+                  ],
+                  [
+                    1091,
+                    806
+                  ],
+                  [
+                    1092,
+                    802
+                  ],
+                  [
+                    1093,
+                    796
+                  ],
+                  [
+                    1094,
+                    793
+                  ],
+                  [
+                    1094,
+                    786
+                  ],
+                  [
+                    1094,
+                    783
+                  ],
+                  [
+                    1094,
+                    776
+                  ],
+                  [
+                    1094,
+                    773
+                  ],
+                  [
+                    1094,
+                    767
+                  ],
+                  [
+                    1093,
+                    764
+                  ],
+                  [
+                    1092,
+                    757
+                  ],
+                  [
+                    1092,
+                    754
+                  ],
+                  [
+                    1090,
+                    748
+                  ],
+                  [
+                    1090,
+                    747
+                  ],
+                  [
+                    1086,
+                    734
+                  ],
+                  [
+                    1085,
+                    731
+                  ],
+                  [
+                    1083,
+                    726
+                  ],
+                  [
+                    1082,
+                    723
+                  ],
+                  [
+                    1080,
+                    717
+                  ],
+                  [
+                    1078,
+                    714
+                  ],
+                  [
+                    1075,
+                    709
+                  ],
+                  [
+                    1074,
+                    706
+                  ],
+                  [
+                    1070,
+                    701
+                  ],
+                  [
+                    1069,
+                    698
+                  ],
+                  [
+                    1065,
+                    693
+                  ],
+                  [
+                    1063,
+                    691
+                  ],
+                  [
+                    1059,
+                    686
+                  ],
+                  [
+                    1056,
+                    683
+                  ],
+                  [
+                    1052,
+                    679
+                  ],
+                  [
+                    1049,
+                    677
+                  ],
+                  [
+                    1045,
+                    672
+                  ],
+                  [
+                    1042,
+                    670
+                  ],
+                  [
+                    1037,
+                    666
+                  ],
+                  [
+                    1034,
+                    664
+                  ],
+                  [
+                    1029,
+                    660
+                  ],
+                  [
+                    1026,
+                    659
+                  ],
+                  [
+                    1020,
+                    655
+                  ],
+                  [
+                    1017,
+                    653
+                  ],
+                  [
+                    1011,
+                    650
+                  ],
+                  [
+                    1008,
+                    649
+                  ],
+                  [
+                    1002,
+                    646
+                  ],
+                  [
+                    998,
+                    644
+                  ],
+                  [
+                    992,
+                    642
+                  ],
+                  [
+                    989,
+                    640
+                  ],
+                  [
+                    982,
+                    638
+                  ],
+                  [
+                    979,
+                    637
+                  ],
+                  [
+                    972,
+                    635
+                  ],
+                  [
+                    968,
+                    634
+                  ],
+                  [
+                    961,
+                    632
+                  ],
+                  [
+                    958,
+                    631
+                  ],
+                  [
+                    951,
+                    630
+                  ],
+                  [
+                    947,
+                    629
+                  ],
+                  [
+                    940,
+                    628
+                  ],
+                  [
+                    936,
+                    628
+                  ],
+                  [
+                    929,
+                    627
+                  ],
+                  [
+                    925,
+                    627
+                  ],
+                  [
+                    918,
+                    626
+                  ],
+                  [
+                    914,
+                    626
+                  ],
+                  [
+                    907,
+                    626
+                  ],
+                  [
+                    903,
+                    626
+                  ],
+                  [
+                    896,
+                    626
+                  ]
+                ]
+              ]
+            }
+          ],
+          "risk": {
+            "status": "intrusion_detected",
+            "level": "red",
+            "person_ids": [
+              5
+            ],
+            "assessment": "geo3d_pendulum"
+          },
+          "signals": [],
+          "unassessed_person_ids": []
+        },
+        "depth": {
+          "prumo_m": 0.594,
+          "escala_m": -0.173,
+          "final_m": 0.594,
+          "peso_escala": 0.0,
+          "erro_h_m": 0.1,
+          "prumo_ok": false,
+          "largura_px": 82.0,
+          "metodo": "geo3d_pendulum"
+        }
+      },
+      "received_at": "2026-11-29T22:04:54.256494Z"
+    }
+  },
+  {
+    "name": "latest_with_depth",
+    "method": "GET",
+    "path": "/telemetry/latest?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+    "status": 200,
+    "headers": {
+      "content-length": "3886",
+      "content-type": "application/json"
+    },
+    "body": {
+      "telemetry": {
+        "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+        "frame": {
+          "frame_id": 1000,
+          "timestamp_ms": 33333,
+          "vision": {
+            "load": {
+              "bbox": [
+                842,
+                720,
+                923,
+                815
+              ],
+              "status": "tracking",
+              "velocity_px_s": [
+                0.0,
+                -0.0
+              ]
+            },
+            "hook": {
+              "point": [
+                874,
+                574
+              ],
+              "status": "tracking"
+            },
+            "people": [
+              {
+                "id": 5,
+                "bbox": [
+                  756,
+                  535,
+                  834,
+                  728
+                ],
+                "foot_point": [
+                  795,
+                  728
+                ]
+              }
+            ]
+          },
+          "risk": {
+            "scale": {
+              "person_height_px": 214.8,
+              "source": "homography_local_scale"
+            },
+            "zones": [
+              {
+                "level": "red",
+                "polygon": [
+                  [
+                    [
+                      895,
+                      666
+                    ],
+                    [
+                      888,
+                      666
+                    ],
+                    [
+                      880,
+                      667
+                    ],
+                    [
+                      873,
+                      668
+                    ],
+                    [
+                      865,
+                      670
+                    ],
+                    [
+                      858,
+                      671
+                    ],
+                    [
+                      851,
+                      674
+                    ],
+                    [
+                      844,
+                      676
+                    ],
+                    [
+                      837,
+                      679
+                    ],
+                    [
+                      830,
+                      682
+                    ],
+                    [
+                      824,
+                      685
+                    ],
+                    [
+                      817,
+                      689
+                    ],
+                    [
+                      812,
+                      693
+                    ],
+                    [
+                      806,
+                      697
+                    ],
+                    [
+                      801,
+                      702
+                    ],
+                    [
+                      796,
+                      706
+                    ],
+                    [
+                      791,
+                      711
+                    ],
+                    [
+                      787,
+                      717
+                    ],
+                    [
+                      784,
+                      722
+                    ],
+                    [
+                      780,
+                      727
+                    ],
+                    [
+                      777,
+                      733
+                    ],
+                    [
+                      775,
+                      739
+                    ],
+                    [
+                      773,
+                      745
+                    ],
+                    [
+                      772,
+                      751
+                    ],
+                    [
+                      771,
+                      757
+                    ],
+                    [
+                      771,
+                      763
+                    ],
+                    [
+                      771,
+                      778
+                    ],
+                    [
+                      771,
+                      784
+                    ],
+                    [
+                      772,
+                      790
+                    ],
+                    [
+                      773,
+                      797
+                    ],
+                    [
+                      775,
+                      803
+                    ],
+                    [
+                      778,
+                      809
+                    ],
+                    [
+                      781,
+                      815
+                    ],
+                    [
+                      785,
+                      821
+                    ],
+                    [
+                      789,
+                      826
+                    ],
+                    [
+                      794,
+                      832
+                    ],
+                    [
+                      799,
+                      837
+                    ],
+                    [
+                      805,
+                      842
+                    ],
+                    [
+                      812,
+                      846
+                    ],
+                    [
+                      818,
+                      850
+                    ],
+                    [
+                      826,
+                      854
+                    ],
+                    [
+                      833,
+                      858
+                    ],
+                    [
+                      841,
+                      861
+                    ],
+                    [
+                      849,
+                      863
+                    ],
+                    [
+                      858,
+                      866
+                    ],
+                    [
+                      867,
+                      867
+                    ],
+                    [
+                      876,
+                      869
+                    ],
+                    [
+                      885,
+                      869
+                    ],
+                    [
+                      894,
+                      869
+                    ],
+                    [
+                      903,
+                      869
+                    ],
+                    [
+                      912,
+                      869
+                    ],
+                    [
+                      921,
+                      867
+                    ],
+                    [
+                      930,
+                      866
+                    ],
+                    [
+                      939,
+                      863
+                    ],
+                    [
+                      947,
+                      861
+                    ],
+                    [
+                      956,
+                      858
+                    ],
+                    [
+                      963,
+                      854
+                    ],
+                    [
+                      971,
+                      851
+                    ],
+                    [
+                      978,
+                      846
+                    ],
+                    [
+                      985,
+                      842
+                    ],
+                    [
+                      992,
+                      837
+                    ],
+                    [
+                      997,
+                      832
+                    ],
+                    [
+                      1003,
+                      826
+                    ],
+                    [
+                      1008,
+                      821
+                    ],
+                    [
+                      1012,
+                      815
+                    ],
+                    [
+                      1016,
+                      809
+                    ],
+                    [
+                      1019,
+                      803
+                    ],
+                    [
+                      1022,
+                      797
+                    ],
+                    [
+                      1024,
+                      790
+                    ],
+                    [
+                      1026,
+                      784
+                    ],
+                    [
+                      1027,
+                      778
+                    ],
+                    [
+                      1027,
+                      771
+                    ],
+                    [
+                      1027,
+                      765
+                    ],
+                    [
+                      1026,
+                      759
+                    ],
+                    [
+                      1025,
+                      753
+                    ],
+                    [
+                      1022,
+                      739
+                    ],
+                    [
+                      1020,
+                      733
+                    ],
+                    [
+                      1018,
+                      728
+                    ],
+                    [
+                      1016,
+                      722
+                    ],
+                    [
+                      1012,
+                      717
+                    ],
+                    [
+                      1009,
+                      711
+                    ],
+                    [
+                      1005,
+                      707
+                    ],
+                    [
+                      1001,
+                      702
+                    ],
+                    [
+                      996,
+                      697
+                    ],
+                    [
+                      991,
+                      693
+                    ],
+                    [
+                      985,
+                      689
+                    ],
+                    [
+                      980,
+                      685
+                    ],
+                    [
+                      974,
+                      682
+                    ],
+                    [
+                      967,
+                      679
+                    ],
+                    [
+                      961,
+                      676
+                    ],
+                    [
+                      954,
+                      674
+                    ],
+                    [
+                      947,
+                      672
+                    ],
+                    [
+                      940,
+                      670
+                    ],
+                    [
+                      933,
+                      668
+                    ],
+                    [
+                      925,
+                      667
+                    ],
+                    [
+                      918,
+                      666
+                    ],
+                    [
+                      910,
+                      666
+                    ],
+                    [
+                      903,
+                      665
+                    ],
+                    [
+                      895,
+                      666
+                    ]
+                  ]
+                ]
+              },
+              {
+                "level": "yellow",
+                "polygon": [
+                  [
+                    [
+                      896,
+                      626
+                    ],
+                    [
+                      892,
+                      626
+                    ],
+                    [
+                      885,
+                      627
+                    ],
+                    [
+                      881,
+                      627
+                    ],
+                    [
+                      874,
+                      628
+                    ],
+                    [
+                      870,
+                      628
+                    ],
+                    [
+                      863,
+                      629
+                    ],
+                    [
+                      859,
+                      630
+                    ],
+                    [
+                      852,
+                      631
+                    ],
+                    [
+                      848,
+                      632
+                    ],
+                    [
+                      841,
+                      634
+                    ],
+                    [
+                      837,
+                      635
+                    ],
+                    [
+                      830,
+                      637
+                    ],
+                    [
+                      827,
+                      638
+                    ],
+                    [
+                      820,
+                      640
+                    ],
+                    [
+                      816,
+                      642
+                    ],
+                    [
+                      810,
+                      644
+                    ],
+                    [
+                      806,
+                      646
+                    ],
+                    [
+                      800,
+                      648
+                    ],
+                    [
+                      796,
+                      650
+                    ],
+                    [
+                      790,
+                      653
+                    ],
+                    [
+                      787,
+                      655
+                    ],
+                    [
+                      781,
+                      658
+                    ],
+                    [
+                      777,
+                      660
+                    ],
+                    [
+                      772,
+                      664
+                    ],
+                    [
+                      769,
+                      666
+                    ],
+                    [
+                      763,
+                      670
+                    ],
+                    [
+                      760,
+                      672
+                    ],
+                    [
+                      755,
+                      677
+                    ],
+                    [
+                      752,
+                      679
+                    ],
+                    [
+                      747,
+                      683
+                    ],
+                    [
+                      744,
+                      686
+                    ],
+                    [
+                      740,
+                      691
+                    ],
+                    [
+                      737,
+                      693
+                    ],
+                    [
+                      733,
+                      698
+                    ],
+                    [
+                      731,
+                      701
+                    ],
+                    [
+                      727,
+                      706
+                    ],
+                    [
+                      725,
+                      709
+                    ],
+                    [
+                      722,
+                      714
+                    ],
+                    [
+                      720,
+                      717
+                    ],
+                    [
+                      717,
+                      723
+                    ],
+                    [
+                      715,
+                      726
+                    ],
+                    [
+                      713,
+                      731
+                    ],
+                    [
+                      711,
+                      734
+                    ],
+                    [
+                      709,
+                      740
+                    ],
+                    [
+                      708,
+                      743
+                    ],
+                    [
+                      706,
+                      749
+                    ],
+                    [
+                      706,
+                      753
+                    ],
+                    [
+                      705,
+                      759
+                    ],
+                    [
+                      704,
+                      762
+                    ],
+                    [
+                      703,
+                      768
+                    ],
+                    [
+                      703,
+                      769
+                    ],
+                    [
+                      702,
+                      784
+                    ],
+                    [
+                      702,
+                      786
+                    ],
+                    [
+                      702,
+                      792
+                    ],
+                    [
+                      702,
+                      796
+                    ],
+                    [
+                      703,
+                      802
+                    ],
+                    [
+                      703,
+                      806
+                    ],
+                    [
+                      704,
+                      812
+                    ],
+                    [
+                      705,
+                      815
+                    ],
+                    [
+                      707,
+                      822
+                    ],
+                    [
+                      708,
+                      825
+                    ],
+                    [
+                      710,
+                      832
+                    ],
+                    [
+                      711,
+                      835
+                    ],
+                    [
+                      714,
+                      841
+                    ],
+                    [
+                      716,
+                      844
+                    ],
+                    [
+                      719,
+                      851
+                    ],
+                    [
+                      721,
+                      854
+                    ],
+                    [
+                      725,
+                      860
+                    ],
+                    [
+                      728,
+                      863
+                    ],
+                    [
+                      732,
+                      868
+                    ],
+                    [
+                      735,
+                      871
+                    ],
+                    [
+                      740,
+                      877
+                    ],
+                    [
+                      743,
+                      880
+                    ],
+                    [
+                      749,
+                      885
+                    ],
+                    [
+                      752,
+                      888
+                    ],
+                    [
+                      759,
+                      892
+                    ],
+                    [
+                      762,
+                      895
+                    ],
+                    [
+                      769,
+                      900
+                    ],
+                    [
+                      773,
+                      902
+                    ],
+                    [
+                      780,
+                      906
+                    ],
+                    [
+                      784,
+                      908
+                    ],
+                    [
+                      792,
+                      912
+                    ],
+                    [
+                      796,
+                      914
+                    ],
+                    [
+                      804,
+                      917
+                    ],
+                    [
+                      809,
+                      919
+                    ],
+                    [
+                      817,
+                      922
+                    ],
+                    [
+                      822,
+                      923
+                    ],
+                    [
+                      831,
+                      925
+                    ],
+                    [
+                      835,
+                      926
+                    ],
+                    [
+                      844,
+                      928
+                    ],
+                    [
+                      849,
+                      929
+                    ],
+                    [
+                      859,
+                      930
+                    ],
+                    [
+                      864,
+                      931
+                    ],
+                    [
+                      873,
+                      932
+                    ],
+                    [
+                      878,
+                      932
+                    ],
+                    [
+                      888,
+                      932
+                    ],
+                    [
+                      893,
+                      932
+                    ],
+                    [
+                      902,
+                      932
+                    ],
+                    [
+                      907,
+                      932
+                    ],
+                    [
+                      917,
+                      931
+                    ],
+                    [
+                      922,
+                      930
+                    ],
+                    [
+                      932,
+                      929
+                    ],
+                    [
+                      936,
+                      928
+                    ],
+                    [
+                      946,
+                      926
+                    ],
+                    [
+                      951,
+                      925
+                    ],
+                    [
+                      960,
+                      923
+                    ],
+                    [
+                      965,
+                      922
+                    ],
+                    [
+                      973,
+                      919
+                    ],
+                    [
+                      978,
+                      917
+                    ],
+                    [
+                      987,
+                      914
+                    ],
+                    [
+                      991,
+                      912
+                    ],
+                    [
+                      999,
+                      908
+                    ],
+                    [
+                      1003,
+                      906
+                    ],
+                    [
+                      1011,
+                      902
+                    ],
+                    [
+                      1015,
+                      900
+                    ],
+                    [
+                      1023,
+                      895
+                    ],
+                    [
+                      1026,
+                      893
+                    ],
+                    [
+                      1033,
+                      888
+                    ],
+                    [
+                      1037,
+                      885
+                    ],
+                    [
+                      1043,
+                      880
+                    ],
+                    [
+                      1046,
+                      877
+                    ],
+                    [
+                      1052,
+                      871
+                    ],
+                    [
+                      1055,
+                      869
+                    ],
+                    [
+                      1060,
+                      863
+                    ],
+                    [
+                      1063,
+                      860
+                    ],
+                    [
+                      1068,
+                      854
+                    ],
+                    [
+                      1070,
+                      851
+                    ],
+                    [
+                      1074,
+                      845
+                    ],
+                    [
+                      1076,
+                      841
+                    ],
+                    [
+                      1080,
+                      835
+                    ],
+                    [
+                      1082,
+                      832
+                    ],
+                    [
+                      1084,
+                      825
+                    ],
+                    [
+                      1086,
+                      822
+                    ],
+                    [
+                      1088,
+                      816
+                    ],
+                    [
+                      1089,
+                      812
+                    ],
+                    [
+                      1091,
+                      806
+                    ],
+                    [
+                      1092,
+                      802
+                    ],
+                    [
+                      1093,
+                      796
+                    ],
+                    [
+                      1094,
+                      793
+                    ],
+                    [
+                      1094,
+                      786
+                    ],
+                    [
+                      1094,
+                      783
+                    ],
+                    [
+                      1094,
+                      776
+                    ],
+                    [
+                      1094,
+                      773
+                    ],
+                    [
+                      1094,
+                      767
+                    ],
+                    [
+                      1093,
+                      764
+                    ],
+                    [
+                      1092,
+                      757
+                    ],
+                    [
+                      1092,
+                      754
+                    ],
+                    [
+                      1090,
+                      748
+                    ],
+                    [
+                      1090,
+                      747
+                    ],
+                    [
+                      1086,
+                      734
+                    ],
+                    [
+                      1085,
+                      731
+                    ],
+                    [
+                      1083,
+                      726
+                    ],
+                    [
+                      1082,
+                      723
+                    ],
+                    [
+                      1080,
+                      717
+                    ],
+                    [
+                      1078,
+                      714
+                    ],
+                    [
+                      1075,
+                      709
+                    ],
+                    [
+                      1074,
+                      706
+                    ],
+                    [
+                      1070,
+                      701
+                    ],
+                    [
+                      1069,
+                      698
+                    ],
+                    [
+                      1065,
+                      693
+                    ],
+                    [
+                      1063,
+                      691
+                    ],
+                    [
+                      1059,
+                      686
+                    ],
+                    [
+                      1056,
+                      683
+                    ],
+                    [
+                      1052,
+                      679
+                    ],
+                    [
+                      1049,
+                      677
+                    ],
+                    [
+                      1045,
+                      672
+                    ],
+                    [
+                      1042,
+                      670
+                    ],
+                    [
+                      1037,
+                      666
+                    ],
+                    [
+                      1034,
+                      664
+                    ],
+                    [
+                      1029,
+                      660
+                    ],
+                    [
+                      1026,
+                      659
+                    ],
+                    [
+                      1020,
+                      655
+                    ],
+                    [
+                      1017,
+                      653
+                    ],
+                    [
+                      1011,
+                      650
+                    ],
+                    [
+                      1008,
+                      649
+                    ],
+                    [
+                      1002,
+                      646
+                    ],
+                    [
+                      998,
+                      644
+                    ],
+                    [
+                      992,
+                      642
+                    ],
+                    [
+                      989,
+                      640
+                    ],
+                    [
+                      982,
+                      638
+                    ],
+                    [
+                      979,
+                      637
+                    ],
+                    [
+                      972,
+                      635
+                    ],
+                    [
+                      968,
+                      634
+                    ],
+                    [
+                      961,
+                      632
+                    ],
+                    [
+                      958,
+                      631
+                    ],
+                    [
+                      951,
+                      630
+                    ],
+                    [
+                      947,
+                      629
+                    ],
+                    [
+                      940,
+                      628
+                    ],
+                    [
+                      936,
+                      628
+                    ],
+                    [
+                      929,
+                      627
+                    ],
+                    [
+                      925,
+                      627
+                    ],
+                    [
+                      918,
+                      626
+                    ],
+                    [
+                      914,
+                      626
+                    ],
+                    [
+                      907,
+                      626
+                    ],
+                    [
+                      903,
+                      626
+                    ],
+                    [
+                      896,
+                      626
+                    ]
+                  ]
+                ]
+              }
+            ],
+            "risk": {
+              "status": "intrusion_detected",
+              "level": "red",
+              "person_ids": [
+                5
+              ],
+              "assessment": "geo3d_pendulum"
+            },
+            "signals": [],
+            "unassessed_person_ids": []
+          },
+          "depth": {
+            "prumo_m": 0.594,
+            "escala_m": -0.173,
+            "final_m": 0.594,
+            "peso_escala": 0.0,
+            "erro_h_m": 0.1,
+            "prumo_ok": false,
+            "largura_px": 82.0,
+            "metodo": "geo3d_pendulum"
+          }
+        },
+        "received_at": "2026-11-29T22:04:54.256494Z"
+      },
+      "stale": false,
+      "run_finished": false
+    }
+  },
+  {
+    "name": "new_alert",
+    "method": "POST",
+    "path": "/alerts",
+    "status": 201,
+    "headers": {
+      "content-length": "453",
+      "content-type": "application/json"
+    },
+    "body": {
+      "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+      "event": {
+        "frame_id": 200,
+        "timestamp_ms": 1000,
+        "person_ids": [
+          3
+        ],
+        "level": "red",
+        "assessment": "homography_2d",
+        "approximate": false,
+        "scale": {
+          "person_height_px": 75.0,
+          "source": "homography_local_scale"
+        },
+        "swing_radius_m": 2.4,
+        "load_moving": true,
+        "unassessed_people": 1,
+        "signals": [
+          "strong_sway"
+        ],
+        "clip": "alerta_01_t1.0s.mp4"
+      },
+      "event_id": "0fd85dd7-b9ce-4419-af50-0584fe765b8c",
+      "received_at": "2026-11-29T22:04:54.263496Z"
+    }
+  },
+  {
+    "name": "idempotent_alert",
+    "method": "POST",
+    "path": "/alerts",
+    "status": 200,
+    "headers": {
+      "content-length": "453",
+      "content-type": "application/json"
+    },
+    "body": {
+      "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+      "event": {
+        "frame_id": 200,
+        "timestamp_ms": 1000,
+        "person_ids": [
+          3
+        ],
+        "level": "red",
+        "assessment": "homography_2d",
+        "approximate": false,
+        "scale": {
+          "person_height_px": 75.0,
+          "source": "homography_local_scale"
+        },
+        "swing_radius_m": 2.4,
+        "load_moving": true,
+        "unassessed_people": 1,
+        "signals": [
+          "strong_sway"
+        ],
+        "clip": "alerta_01_t1.0s.mp4"
+      },
+      "event_id": "0fd85dd7-b9ce-4419-af50-0584fe765b8c",
+      "received_at": "2026-11-29T22:04:54.263496Z"
+    }
+  },
+  {
+    "name": "conflicting_alert_409",
+    "method": "POST",
+    "path": "/alerts",
+    "status": 409,
+    "headers": {
+      "content-length": "63",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": "alerta deste frame já existe com dados diferentes"
+    }
+  },
+  {
+    "name": "clip_missing_404",
+    "method": "GET",
+    "path": "/alerts/0fd85dd7-b9ce-4419-af50-0584fe765b8c/clip?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+    "status": 404,
+    "headers": {
+      "content-length": "55",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": "clipe indisponível ou ainda em gravação"
+    }
+  },
+  {
+    "name": "out_of_order_alert_inserted",
+    "method": "POST",
+    "path": "/alerts",
+    "status": 201,
+    "headers": {
+      "content-length": "451",
+      "content-type": "application/json"
+    },
+    "body": {
+      "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+      "event": {
+        "frame_id": 2,
+        "timestamp_ms": 1000,
+        "person_ids": [
+          3
+        ],
+        "level": "red",
+        "assessment": "homography_2d",
+        "approximate": false,
+        "scale": {
+          "person_height_px": 75.0,
+          "source": "homography_local_scale"
+        },
+        "swing_radius_m": 2.4,
+        "load_moving": true,
+        "unassessed_people": 1,
+        "signals": [
+          "strong_sway"
+        ],
+        "clip": "alerta_01_t1.0s.mp4"
+      },
+      "event_id": "32534095-e1e5-4976-b30d-1c439325489d",
+      "received_at": "2026-11-29T22:04:54.273498Z"
+    }
+  },
+  {
+    "name": "page_insertion_order",
+    "method": "GET",
+    "path": "/alerts?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f&offset=0&limit=1",
+    "status": 200,
+    "headers": {
+      "content-length": "455",
+      "content-type": "application/json"
+    },
+    "body": [
+      {
+        "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+        "event": {
+          "frame_id": 200,
+          "timestamp_ms": 1000,
+          "person_ids": [
+            3
+          ],
+          "level": "red",
+          "assessment": "homography_2d",
+          "approximate": false,
+          "scale": {
+            "person_height_px": 75.0,
+            "source": "homography_local_scale"
+          },
+          "swing_radius_m": 2.4,
+          "load_moving": true,
+          "unassessed_people": 1,
+          "signals": [
+            "strong_sway"
+          ],
+          "clip": "alerta_01_t1.0s.mp4"
+        },
+        "event_id": "0fd85dd7-b9ce-4419-af50-0584fe765b8c",
+        "received_at": "2026-11-29T22:04:54.263496Z"
+      }
+    ]
+  },
+  {
+    "name": "page_second",
+    "method": "GET",
+    "path": "/alerts?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f&offset=1&limit=1",
+    "status": 200,
+    "headers": {
+      "content-length": "453",
+      "content-type": "application/json"
+    },
+    "body": [
+      {
+        "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+        "event": {
+          "frame_id": 2,
+          "timestamp_ms": 1000,
+          "person_ids": [
+            3
+          ],
+          "level": "red",
+          "assessment": "homography_2d",
+          "approximate": false,
+          "scale": {
+            "person_height_px": 75.0,
+            "source": "homography_local_scale"
+          },
+          "swing_radius_m": 2.4,
+          "load_moving": true,
+          "unassessed_people": 1,
+          "signals": [
+            "strong_sway"
+          ],
+          "clip": "alerta_01_t1.0s.mp4"
+        },
+        "event_id": "32534095-e1e5-4976-b30d-1c439325489d",
+        "received_at": "2026-11-29T22:04:54.273498Z"
+      }
+    ]
+  },
+  {
+    "name": "page_exhausted",
+    "method": "GET",
+    "path": "/alerts?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f&offset=2&limit=100",
+    "status": 200,
+    "headers": {
+      "content-length": "2",
+      "content-type": "application/json"
+    },
+    "body": []
+  },
+  {
+    "name": "capacity_alert_503",
+    "method": "POST",
+    "path": "/alerts",
+    "status": 503,
+    "headers": {
+      "content-length": "63",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": "limite de alertas atingido; evento não armazenado"
+    }
+  },
+  {
+    "name": "event_detail",
+    "method": "GET",
+    "path": "/alerts/0fd85dd7-b9ce-4419-af50-0584fe765b8c?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+    "status": 200,
+    "headers": {
+      "content-length": "453",
+      "content-type": "application/json"
+    },
+    "body": {
+      "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+      "event": {
+        "frame_id": 200,
+        "timestamp_ms": 1000,
+        "person_ids": [
+          3
+        ],
+        "level": "red",
+        "assessment": "homography_2d",
+        "approximate": false,
+        "scale": {
+          "person_height_px": 75.0,
+          "source": "homography_local_scale"
+        },
+        "swing_radius_m": 2.4,
+        "load_moving": true,
+        "unassessed_people": 1,
+        "signals": [
+          "strong_sway"
+        ],
+        "clip": "alerta_01_t1.0s.mp4"
+      },
+      "event_id": "0fd85dd7-b9ce-4419-af50-0584fe765b8c",
+      "received_at": "2026-11-29T22:04:54.263496Z"
+    }
+  },
+  {
+    "name": "create_second_run",
+    "method": "POST",
+    "path": "/runs",
+    "status": 201,
+    "headers": {
+      "content-length": "158",
+      "content-type": "application/json"
+    },
+    "body": {
+      "camera_id": "contract-b",
+      "source_mode": "video",
+      "run_id": "dd6d828a-d8c7-44e2-b1e0-ef4ce69badab",
+      "created_at": "2026-11-29T22:04:54.287501Z",
+      "finished_at": null
+    }
+  },
+  {
+    "name": "wrong_event_run_404",
+    "method": "GET",
+    "path": "/alerts/0fd85dd7-b9ce-4419-af50-0584fe765b8c?run_id=dd6d828a-d8c7-44e2-b1e0-ef4ce69badab",
+    "status": 404,
+    "headers": {
+      "content-length": "52",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": "alerta não encontrado nesta execução"
+    }
+  },
+  {
+    "name": "legacy_metrics",
+    "method": "POST",
+    "path": "/metrics",
+    "status": 200,
+    "headers": {
+      "content-length": "456",
+      "content-type": "application/json"
+    },
+    "body": {
+      "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+      "metrics": {
+        "video": "simulacao.mp4",
+        "frames": 31,
+        "alertas_criticos": 1,
+        "fps_medio": 10.0,
+        "pct_indeterminado": 0.0,
+        "pct_aproximado": 0.0,
+        "angulo_max_observado_deg": 5.9,
+        "cobertura_balanco_pct": 100.0,
+        "escala_px_por_m": 27.3,
+        "escala_fonte": "homography_local_scale",
+        "modelo": "modelo-simulado.pt",
+        "imgsz": 928,
+        "largura_carga_m": 1.5,
+        "video_processado": null,
+        "profundidade": null
+      },
+      "received_at": "2026-11-29T22:04:54.291502Z"
+    }
+  },
+  {
+    "name": "metrics_null_optionals",
+    "method": "GET",
+    "path": "/metrics?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+    "status": 200,
+    "headers": {
+      "content-length": "456",
+      "content-type": "application/json"
+    },
+    "body": {
+      "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+      "metrics": {
+        "video": "simulacao.mp4",
+        "frames": 31,
+        "alertas_criticos": 1,
+        "fps_medio": 10.0,
+        "pct_indeterminado": 0.0,
+        "pct_aproximado": 0.0,
+        "angulo_max_observado_deg": 5.9,
+        "cobertura_balanco_pct": 100.0,
+        "escala_px_por_m": 27.3,
+        "escala_fonte": "homography_local_scale",
+        "modelo": "modelo-simulado.pt",
+        "imgsz": 928,
+        "largura_carga_m": 1.5,
+        "video_processado": null,
+        "profundidade": null
+      },
+      "received_at": "2026-11-29T22:04:54.291502Z"
+    }
+  },
+  {
+    "name": "finish",
+    "method": "POST",
+    "path": "/runs/f594809a-f3a9-42b9-8d92-d50ce1efc58f/finish",
+    "status": 200,
+    "headers": {
+      "content-length": "188",
+      "content-type": "application/json"
+    },
+    "body": {
+      "camera_id": "contract-a",
+      "source_mode": "simulation",
+      "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+      "created_at": "2026-11-29T22:04:54.196481Z",
+      "finished_at": "2026-11-29T22:04:54.296503Z"
+    }
+  },
+  {
+    "name": "finish_idempotent",
+    "method": "POST",
+    "path": "/runs/f594809a-f3a9-42b9-8d92-d50ce1efc58f/finish",
+    "status": 200,
+    "headers": {
+      "content-length": "188",
+      "content-type": "application/json"
+    },
+    "body": {
+      "camera_id": "contract-a",
+      "source_mode": "simulation",
+      "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+      "created_at": "2026-11-29T22:04:54.196481Z",
+      "finished_at": "2026-11-29T22:04:54.296503Z"
+    }
+  },
+  {
+    "name": "finished",
+    "method": "GET",
+    "path": "/status?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+    "status": 200,
+    "headers": {
+      "content-length": "372",
+      "content-type": "application/json"
+    },
+    "body": {
+      "run": {
+        "camera_id": "contract-a",
+        "source_mode": "simulation",
+        "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+        "created_at": "2026-11-29T22:04:54.196481Z",
+        "finished_at": "2026-11-29T22:04:54.296503Z"
+      },
+      "state": "finished",
+      "latest_frame_id": 1000,
+      "last_telemetry_at": "2026-11-29T22:04:54.256494Z",
+      "telemetry_age_s": 0.0,
+      "stale_after_s": 5.0,
+      "alerts_count": 2,
+      "metrics_available": true
+    }
+  },
+  {
+    "name": "finished_latest_is_stale",
+    "method": "GET",
+    "path": "/telemetry/latest?run_id=f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+    "status": 200,
+    "headers": {
+      "content-length": "3884",
+      "content-type": "application/json"
+    },
+    "body": {
+      "telemetry": {
+        "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+        "frame": {
+          "frame_id": 1000,
+          "timestamp_ms": 33333,
+          "vision": {
+            "load": {
+              "bbox": [
+                842,
+                720,
+                923,
+                815
+              ],
+              "status": "tracking",
+              "velocity_px_s": [
+                0.0,
+                -0.0
+              ]
+            },
+            "hook": {
+              "point": [
+                874,
+                574
+              ],
+              "status": "tracking"
+            },
+            "people": [
+              {
+                "id": 5,
+                "bbox": [
+                  756,
+                  535,
+                  834,
+                  728
+                ],
+                "foot_point": [
+                  795,
+                  728
+                ]
+              }
+            ]
+          },
+          "risk": {
+            "scale": {
+              "person_height_px": 214.8,
+              "source": "homography_local_scale"
+            },
+            "zones": [
+              {
+                "level": "red",
+                "polygon": [
+                  [
+                    [
+                      895,
+                      666
+                    ],
+                    [
+                      888,
+                      666
+                    ],
+                    [
+                      880,
+                      667
+                    ],
+                    [
+                      873,
+                      668
+                    ],
+                    [
+                      865,
+                      670
+                    ],
+                    [
+                      858,
+                      671
+                    ],
+                    [
+                      851,
+                      674
+                    ],
+                    [
+                      844,
+                      676
+                    ],
+                    [
+                      837,
+                      679
+                    ],
+                    [
+                      830,
+                      682
+                    ],
+                    [
+                      824,
+                      685
+                    ],
+                    [
+                      817,
+                      689
+                    ],
+                    [
+                      812,
+                      693
+                    ],
+                    [
+                      806,
+                      697
+                    ],
+                    [
+                      801,
+                      702
+                    ],
+                    [
+                      796,
+                      706
+                    ],
+                    [
+                      791,
+                      711
+                    ],
+                    [
+                      787,
+                      717
+                    ],
+                    [
+                      784,
+                      722
+                    ],
+                    [
+                      780,
+                      727
+                    ],
+                    [
+                      777,
+                      733
+                    ],
+                    [
+                      775,
+                      739
+                    ],
+                    [
+                      773,
+                      745
+                    ],
+                    [
+                      772,
+                      751
+                    ],
+                    [
+                      771,
+                      757
+                    ],
+                    [
+                      771,
+                      763
+                    ],
+                    [
+                      771,
+                      778
+                    ],
+                    [
+                      771,
+                      784
+                    ],
+                    [
+                      772,
+                      790
+                    ],
+                    [
+                      773,
+                      797
+                    ],
+                    [
+                      775,
+                      803
+                    ],
+                    [
+                      778,
+                      809
+                    ],
+                    [
+                      781,
+                      815
+                    ],
+                    [
+                      785,
+                      821
+                    ],
+                    [
+                      789,
+                      826
+                    ],
+                    [
+                      794,
+                      832
+                    ],
+                    [
+                      799,
+                      837
+                    ],
+                    [
+                      805,
+                      842
+                    ],
+                    [
+                      812,
+                      846
+                    ],
+                    [
+                      818,
+                      850
+                    ],
+                    [
+                      826,
+                      854
+                    ],
+                    [
+                      833,
+                      858
+                    ],
+                    [
+                      841,
+                      861
+                    ],
+                    [
+                      849,
+                      863
+                    ],
+                    [
+                      858,
+                      866
+                    ],
+                    [
+                      867,
+                      867
+                    ],
+                    [
+                      876,
+                      869
+                    ],
+                    [
+                      885,
+                      869
+                    ],
+                    [
+                      894,
+                      869
+                    ],
+                    [
+                      903,
+                      869
+                    ],
+                    [
+                      912,
+                      869
+                    ],
+                    [
+                      921,
+                      867
+                    ],
+                    [
+                      930,
+                      866
+                    ],
+                    [
+                      939,
+                      863
+                    ],
+                    [
+                      947,
+                      861
+                    ],
+                    [
+                      956,
+                      858
+                    ],
+                    [
+                      963,
+                      854
+                    ],
+                    [
+                      971,
+                      851
+                    ],
+                    [
+                      978,
+                      846
+                    ],
+                    [
+                      985,
+                      842
+                    ],
+                    [
+                      992,
+                      837
+                    ],
+                    [
+                      997,
+                      832
+                    ],
+                    [
+                      1003,
+                      826
+                    ],
+                    [
+                      1008,
+                      821
+                    ],
+                    [
+                      1012,
+                      815
+                    ],
+                    [
+                      1016,
+                      809
+                    ],
+                    [
+                      1019,
+                      803
+                    ],
+                    [
+                      1022,
+                      797
+                    ],
+                    [
+                      1024,
+                      790
+                    ],
+                    [
+                      1026,
+                      784
+                    ],
+                    [
+                      1027,
+                      778
+                    ],
+                    [
+                      1027,
+                      771
+                    ],
+                    [
+                      1027,
+                      765
+                    ],
+                    [
+                      1026,
+                      759
+                    ],
+                    [
+                      1025,
+                      753
+                    ],
+                    [
+                      1022,
+                      739
+                    ],
+                    [
+                      1020,
+                      733
+                    ],
+                    [
+                      1018,
+                      728
+                    ],
+                    [
+                      1016,
+                      722
+                    ],
+                    [
+                      1012,
+                      717
+                    ],
+                    [
+                      1009,
+                      711
+                    ],
+                    [
+                      1005,
+                      707
+                    ],
+                    [
+                      1001,
+                      702
+                    ],
+                    [
+                      996,
+                      697
+                    ],
+                    [
+                      991,
+                      693
+                    ],
+                    [
+                      985,
+                      689
+                    ],
+                    [
+                      980,
+                      685
+                    ],
+                    [
+                      974,
+                      682
+                    ],
+                    [
+                      967,
+                      679
+                    ],
+                    [
+                      961,
+                      676
+                    ],
+                    [
+                      954,
+                      674
+                    ],
+                    [
+                      947,
+                      672
+                    ],
+                    [
+                      940,
+                      670
+                    ],
+                    [
+                      933,
+                      668
+                    ],
+                    [
+                      925,
+                      667
+                    ],
+                    [
+                      918,
+                      666
+                    ],
+                    [
+                      910,
+                      666
+                    ],
+                    [
+                      903,
+                      665
+                    ],
+                    [
+                      895,
+                      666
+                    ]
+                  ]
+                ]
+              },
+              {
+                "level": "yellow",
+                "polygon": [
+                  [
+                    [
+                      896,
+                      626
+                    ],
+                    [
+                      892,
+                      626
+                    ],
+                    [
+                      885,
+                      627
+                    ],
+                    [
+                      881,
+                      627
+                    ],
+                    [
+                      874,
+                      628
+                    ],
+                    [
+                      870,
+                      628
+                    ],
+                    [
+                      863,
+                      629
+                    ],
+                    [
+                      859,
+                      630
+                    ],
+                    [
+                      852,
+                      631
+                    ],
+                    [
+                      848,
+                      632
+                    ],
+                    [
+                      841,
+                      634
+                    ],
+                    [
+                      837,
+                      635
+                    ],
+                    [
+                      830,
+                      637
+                    ],
+                    [
+                      827,
+                      638
+                    ],
+                    [
+                      820,
+                      640
+                    ],
+                    [
+                      816,
+                      642
+                    ],
+                    [
+                      810,
+                      644
+                    ],
+                    [
+                      806,
+                      646
+                    ],
+                    [
+                      800,
+                      648
+                    ],
+                    [
+                      796,
+                      650
+                    ],
+                    [
+                      790,
+                      653
+                    ],
+                    [
+                      787,
+                      655
+                    ],
+                    [
+                      781,
+                      658
+                    ],
+                    [
+                      777,
+                      660
+                    ],
+                    [
+                      772,
+                      664
+                    ],
+                    [
+                      769,
+                      666
+                    ],
+                    [
+                      763,
+                      670
+                    ],
+                    [
+                      760,
+                      672
+                    ],
+                    [
+                      755,
+                      677
+                    ],
+                    [
+                      752,
+                      679
+                    ],
+                    [
+                      747,
+                      683
+                    ],
+                    [
+                      744,
+                      686
+                    ],
+                    [
+                      740,
+                      691
+                    ],
+                    [
+                      737,
+                      693
+                    ],
+                    [
+                      733,
+                      698
+                    ],
+                    [
+                      731,
+                      701
+                    ],
+                    [
+                      727,
+                      706
+                    ],
+                    [
+                      725,
+                      709
+                    ],
+                    [
+                      722,
+                      714
+                    ],
+                    [
+                      720,
+                      717
+                    ],
+                    [
+                      717,
+                      723
+                    ],
+                    [
+                      715,
+                      726
+                    ],
+                    [
+                      713,
+                      731
+                    ],
+                    [
+                      711,
+                      734
+                    ],
+                    [
+                      709,
+                      740
+                    ],
+                    [
+                      708,
+                      743
+                    ],
+                    [
+                      706,
+                      749
+                    ],
+                    [
+                      706,
+                      753
+                    ],
+                    [
+                      705,
+                      759
+                    ],
+                    [
+                      704,
+                      762
+                    ],
+                    [
+                      703,
+                      768
+                    ],
+                    [
+                      703,
+                      769
+                    ],
+                    [
+                      702,
+                      784
+                    ],
+                    [
+                      702,
+                      786
+                    ],
+                    [
+                      702,
+                      792
+                    ],
+                    [
+                      702,
+                      796
+                    ],
+                    [
+                      703,
+                      802
+                    ],
+                    [
+                      703,
+                      806
+                    ],
+                    [
+                      704,
+                      812
+                    ],
+                    [
+                      705,
+                      815
+                    ],
+                    [
+                      707,
+                      822
+                    ],
+                    [
+                      708,
+                      825
+                    ],
+                    [
+                      710,
+                      832
+                    ],
+                    [
+                      711,
+                      835
+                    ],
+                    [
+                      714,
+                      841
+                    ],
+                    [
+                      716,
+                      844
+                    ],
+                    [
+                      719,
+                      851
+                    ],
+                    [
+                      721,
+                      854
+                    ],
+                    [
+                      725,
+                      860
+                    ],
+                    [
+                      728,
+                      863
+                    ],
+                    [
+                      732,
+                      868
+                    ],
+                    [
+                      735,
+                      871
+                    ],
+                    [
+                      740,
+                      877
+                    ],
+                    [
+                      743,
+                      880
+                    ],
+                    [
+                      749,
+                      885
+                    ],
+                    [
+                      752,
+                      888
+                    ],
+                    [
+                      759,
+                      892
+                    ],
+                    [
+                      762,
+                      895
+                    ],
+                    [
+                      769,
+                      900
+                    ],
+                    [
+                      773,
+                      902
+                    ],
+                    [
+                      780,
+                      906
+                    ],
+                    [
+                      784,
+                      908
+                    ],
+                    [
+                      792,
+                      912
+                    ],
+                    [
+                      796,
+                      914
+                    ],
+                    [
+                      804,
+                      917
+                    ],
+                    [
+                      809,
+                      919
+                    ],
+                    [
+                      817,
+                      922
+                    ],
+                    [
+                      822,
+                      923
+                    ],
+                    [
+                      831,
+                      925
+                    ],
+                    [
+                      835,
+                      926
+                    ],
+                    [
+                      844,
+                      928
+                    ],
+                    [
+                      849,
+                      929
+                    ],
+                    [
+                      859,
+                      930
+                    ],
+                    [
+                      864,
+                      931
+                    ],
+                    [
+                      873,
+                      932
+                    ],
+                    [
+                      878,
+                      932
+                    ],
+                    [
+                      888,
+                      932
+                    ],
+                    [
+                      893,
+                      932
+                    ],
+                    [
+                      902,
+                      932
+                    ],
+                    [
+                      907,
+                      932
+                    ],
+                    [
+                      917,
+                      931
+                    ],
+                    [
+                      922,
+                      930
+                    ],
+                    [
+                      932,
+                      929
+                    ],
+                    [
+                      936,
+                      928
+                    ],
+                    [
+                      946,
+                      926
+                    ],
+                    [
+                      951,
+                      925
+                    ],
+                    [
+                      960,
+                      923
+                    ],
+                    [
+                      965,
+                      922
+                    ],
+                    [
+                      973,
+                      919
+                    ],
+                    [
+                      978,
+                      917
+                    ],
+                    [
+                      987,
+                      914
+                    ],
+                    [
+                      991,
+                      912
+                    ],
+                    [
+                      999,
+                      908
+                    ],
+                    [
+                      1003,
+                      906
+                    ],
+                    [
+                      1011,
+                      902
+                    ],
+                    [
+                      1015,
+                      900
+                    ],
+                    [
+                      1023,
+                      895
+                    ],
+                    [
+                      1026,
+                      893
+                    ],
+                    [
+                      1033,
+                      888
+                    ],
+                    [
+                      1037,
+                      885
+                    ],
+                    [
+                      1043,
+                      880
+                    ],
+                    [
+                      1046,
+                      877
+                    ],
+                    [
+                      1052,
+                      871
+                    ],
+                    [
+                      1055,
+                      869
+                    ],
+                    [
+                      1060,
+                      863
+                    ],
+                    [
+                      1063,
+                      860
+                    ],
+                    [
+                      1068,
+                      854
+                    ],
+                    [
+                      1070,
+                      851
+                    ],
+                    [
+                      1074,
+                      845
+                    ],
+                    [
+                      1076,
+                      841
+                    ],
+                    [
+                      1080,
+                      835
+                    ],
+                    [
+                      1082,
+                      832
+                    ],
+                    [
+                      1084,
+                      825
+                    ],
+                    [
+                      1086,
+                      822
+                    ],
+                    [
+                      1088,
+                      816
+                    ],
+                    [
+                      1089,
+                      812
+                    ],
+                    [
+                      1091,
+                      806
+                    ],
+                    [
+                      1092,
+                      802
+                    ],
+                    [
+                      1093,
+                      796
+                    ],
+                    [
+                      1094,
+                      793
+                    ],
+                    [
+                      1094,
+                      786
+                    ],
+                    [
+                      1094,
+                      783
+                    ],
+                    [
+                      1094,
+                      776
+                    ],
+                    [
+                      1094,
+                      773
+                    ],
+                    [
+                      1094,
+                      767
+                    ],
+                    [
+                      1093,
+                      764
+                    ],
+                    [
+                      1092,
+                      757
+                    ],
+                    [
+                      1092,
+                      754
+                    ],
+                    [
+                      1090,
+                      748
+                    ],
+                    [
+                      1090,
+                      747
+                    ],
+                    [
+                      1086,
+                      734
+                    ],
+                    [
+                      1085,
+                      731
+                    ],
+                    [
+                      1083,
+                      726
+                    ],
+                    [
+                      1082,
+                      723
+                    ],
+                    [
+                      1080,
+                      717
+                    ],
+                    [
+                      1078,
+                      714
+                    ],
+                    [
+                      1075,
+                      709
+                    ],
+                    [
+                      1074,
+                      706
+                    ],
+                    [
+                      1070,
+                      701
+                    ],
+                    [
+                      1069,
+                      698
+                    ],
+                    [
+                      1065,
+                      693
+                    ],
+                    [
+                      1063,
+                      691
+                    ],
+                    [
+                      1059,
+                      686
+                    ],
+                    [
+                      1056,
+                      683
+                    ],
+                    [
+                      1052,
+                      679
+                    ],
+                    [
+                      1049,
+                      677
+                    ],
+                    [
+                      1045,
+                      672
+                    ],
+                    [
+                      1042,
+                      670
+                    ],
+                    [
+                      1037,
+                      666
+                    ],
+                    [
+                      1034,
+                      664
+                    ],
+                    [
+                      1029,
+                      660
+                    ],
+                    [
+                      1026,
+                      659
+                    ],
+                    [
+                      1020,
+                      655
+                    ],
+                    [
+                      1017,
+                      653
+                    ],
+                    [
+                      1011,
+                      650
+                    ],
+                    [
+                      1008,
+                      649
+                    ],
+                    [
+                      1002,
+                      646
+                    ],
+                    [
+                      998,
+                      644
+                    ],
+                    [
+                      992,
+                      642
+                    ],
+                    [
+                      989,
+                      640
+                    ],
+                    [
+                      982,
+                      638
+                    ],
+                    [
+                      979,
+                      637
+                    ],
+                    [
+                      972,
+                      635
+                    ],
+                    [
+                      968,
+                      634
+                    ],
+                    [
+                      961,
+                      632
+                    ],
+                    [
+                      958,
+                      631
+                    ],
+                    [
+                      951,
+                      630
+                    ],
+                    [
+                      947,
+                      629
+                    ],
+                    [
+                      940,
+                      628
+                    ],
+                    [
+                      936,
+                      628
+                    ],
+                    [
+                      929,
+                      627
+                    ],
+                    [
+                      925,
+                      627
+                    ],
+                    [
+                      918,
+                      626
+                    ],
+                    [
+                      914,
+                      626
+                    ],
+                    [
+                      907,
+                      626
+                    ],
+                    [
+                      903,
+                      626
+                    ],
+                    [
+                      896,
+                      626
+                    ]
+                  ]
+                ]
+              }
+            ],
+            "risk": {
+              "status": "intrusion_detected",
+              "level": "red",
+              "person_ids": [
+                5
+              ],
+              "assessment": "geo3d_pendulum"
+            },
+            "signals": [],
+            "unassessed_person_ids": []
+          },
+          "depth": {
+            "prumo_m": 0.594,
+            "escala_m": -0.173,
+            "final_m": 0.594,
+            "peso_escala": 0.0,
+            "erro_h_m": 0.1,
+            "prumo_ok": false,
+            "largura_px": 82.0,
+            "metodo": "geo3d_pendulum"
+          }
+        },
+        "received_at": "2026-11-29T22:04:54.256494Z"
+      },
+      "stale": true,
+      "run_finished": true
+    }
+  },
+  {
+    "name": "finished_telemetry_409",
+    "method": "POST",
+    "path": "/telemetry",
+    "status": 409,
+    "headers": {
+      "content-length": "33",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": "execução encerrada"
+    }
+  },
+  {
+    "name": "finished_identical_alert_retry_200",
+    "method": "POST",
+    "path": "/alerts",
+    "status": 200,
+    "headers": {
+      "content-length": "453",
+      "content-type": "application/json"
+    },
+    "body": {
+      "run_id": "f594809a-f3a9-42b9-8d92-d50ce1efc58f",
+      "event": {
+        "frame_id": 200,
+        "timestamp_ms": 1000,
+        "person_ids": [
+          3
+        ],
+        "level": "red",
+        "assessment": "homography_2d",
+        "approximate": false,
+        "scale": {
+          "person_height_px": 75.0,
+          "source": "homography_local_scale"
+        },
+        "swing_radius_m": 2.4,
+        "load_moving": true,
+        "unassessed_people": 1,
+        "signals": [
+          "strong_sway"
+        ],
+        "clip": "alerta_01_t1.0s.mp4"
+      },
+      "event_id": "0fd85dd7-b9ce-4419-af50-0584fe765b8c",
+      "received_at": "2026-11-29T22:04:54.263496Z"
+    }
+  },
+  {
+    "name": "finished_metrics_retry_409",
+    "method": "POST",
+    "path": "/metrics",
+    "status": 409,
+    "headers": {
+      "content-length": "33",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": "execução encerrada"
+    }
+  },
+  {
+    "name": "create_third_run",
+    "method": "POST",
+    "path": "/runs",
+    "status": 201,
+    "headers": {
+      "content-length": "159",
+      "content-type": "application/json"
+    },
+    "body": {
+      "camera_id": "contract-c",
+      "source_mode": "camera",
+      "run_id": "51655b13-442e-4c04-8264-c7c78368349d",
+      "created_at": "2026-11-29T22:04:54.312507Z",
+      "finished_at": null
+    }
+  },
+  {
+    "name": "run_capacity_503",
+    "method": "POST",
+    "path": "/runs",
+    "status": 503,
+    "headers": {
+      "content-length": "55",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": "limite de execuções em memória atingido"
+    }
+  },
+  {
+    "name": "clip_200",
+    "method": "GET",
+    "path": "/alerts/9aa2f5fb-4854-41d8-a029-0d47f9d77591/clip?run_id=af0e512a-23da-41bc-a914-0c232f2fb622",
+    "status": 200,
+    "headers": {
+      "content-type": "video/mp4",
+      "accept-ranges": "bytes",
+      "content-disposition": "inline; filename=\"contract.mp4\"",
+      "content-length": "3615631",
+      "last-modified": "Sun, 29 Nov 2026 20:01:46 GMT",
+      "etag": "\"b3aec62ca6d27097142da57a82db4d38\""
+    },
+    "body": {
+      "bytes": 3615631,
+      "sha256": "a831b7651ab14809c6b646a531a2b4164d158157920c2082b1d42161f734b864"
+    }
+  },
+  {
+    "name": "clip_range_206",
+    "method": "GET",
+    "path": "/alerts/9aa2f5fb-4854-41d8-a029-0d47f9d77591/clip?run_id=af0e512a-23da-41bc-a914-0c232f2fb622",
+    "status": 206,
+    "headers": {
+      "content-type": "video/mp4",
+      "accept-ranges": "bytes",
+      "content-disposition": "inline; filename=\"contract.mp4\"",
+      "content-length": "100",
+      "last-modified": "Sun, 29 Nov 2026 20:01:46 GMT",
+      "etag": "\"b3aec62ca6d27097142da57a82db4d38\"",
+      "content-range": "bytes 0-99/3615631"
+    },
+    "body": {
+      "bytes": 100,
+      "sha256": "e6f829e9a1e05a960a547cfffad4e8cef5dc1d608da34e864dd5de88d7a952e1"
+    }
+  },
+  {
+    "name": "clip_suffix_206",
+    "method": "GET",
+    "path": "/alerts/9aa2f5fb-4854-41d8-a029-0d47f9d77591/clip?run_id=af0e512a-23da-41bc-a914-0c232f2fb622",
+    "status": 206,
+    "headers": {
+      "content-type": "video/mp4",
+      "accept-ranges": "bytes",
+      "content-disposition": "inline; filename=\"contract.mp4\"",
+      "content-length": "100",
+      "last-modified": "Sun, 29 Nov 2026 20:01:46 GMT",
+      "etag": "\"b3aec62ca6d27097142da57a82db4d38\"",
+      "content-range": "bytes 3615531-3615630/3615631"
+    },
+    "body": {
+      "bytes": 100,
+      "sha256": "d2d5a896cd995f4e49d3220e3936535817a1260641addc8f3d177f3673bb0847"
+    }
+  },
+  {
+    "name": "clip_range_416",
+    "method": "GET",
+    "path": "/alerts/9aa2f5fb-4854-41d8-a029-0d47f9d77591/clip?run_id=af0e512a-23da-41bc-a914-0c232f2fb622",
+    "status": 416,
+    "headers": {
+      "content-range": "*/3615631",
+      "content-length": "0",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "body": ""
+  }
+]

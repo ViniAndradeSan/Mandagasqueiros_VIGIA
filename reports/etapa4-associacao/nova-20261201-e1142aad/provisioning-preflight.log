@@ -1,0 +1,14 @@
+✔ provisioner accepts explicit arbitrary tracks, hashes/salts and preserves $ through Next dotenv (692.6283ms)
+✔ provisioner preserves existing Redis, backend, secret, comments, CRLF and unrelated multiline content byte for byte (419.5256ms)
+✔ tracks and account names are mandatory, distinct and validated before any writes (1068.3755ms)
+✔ dry-run prints only account/variable names and never creates or modifies private files (135.7021ms)
+✔ explicit credential rotation changes passwords/bindings while preserving the existing session secret (862.909ms)
+✔ invalid existing session secret and private lock fail without changing configuration (404.7829ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3889.179

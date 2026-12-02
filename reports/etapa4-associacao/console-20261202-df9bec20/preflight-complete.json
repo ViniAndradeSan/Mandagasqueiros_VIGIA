@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "phase": "WAITING_FOR_NEW_INICIAR_RUN_AGORA",
+  "helper_state": "AGUARDANDO_SOLICITACAO_DA_RUN",
+  "visible": true,
+  "minimized": false,
+  "selection_flags": 0,
+  "private_env_preserved": true,
+  "motor_started": false,
+  "response_exists": false,
+  "credentials_exist": false,
+  "grants_created": false,
+  "checked_at": "2026-12-02T17:41:24.3044482+00:00"
+}

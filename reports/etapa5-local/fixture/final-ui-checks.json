@@ -1,0 +1,18 @@
+{
+  "kind": "deterministic fixture, final build; original real clip reused only for codec error rendering",
+  "clip_error_message": true,
+  "authorized_download_link": true,
+  "notification_controls": [
+    {
+      "checked": true,
+      "label": " Som para novos eventos"
+    },
+    {
+      "checked": true,
+      "label": " Vibração para novos eventos"
+    }
+  ],
+  "new_event_visual": true,
+  "normal_logout": true,
+  "physical_sound_or_vibration_delivery_not_claimed": true
+}

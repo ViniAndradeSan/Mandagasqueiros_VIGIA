@@ -1,0 +1,42 @@
+
+> vigia-server-layer@0.1.0 test
+> node --conditions=react-server --import tsx --test tests/*.test.ts
+
+✔ all routes require session before upstream (8.1ms)
+✔ forged/expired/duplicate cookies rejected (6.2616ms)
+✔ cookie adapter secure flags and no public issuer (0.3405ms)
+✔ deny unassigned run and worker metrics/clips before upstream (1.5449ms)
+✔ strict queries UUID duplicate keys injection and numbers (2.935ms)
+✔ fixed method path cache redirect auth and no incoming auth forwarded (2.6446ms)
+✔ scoped runs, camera reassignment and empty grants (2.4328ms)
+✔ worker pagination advances by raw page not filtered count; no other IDs or paths (2.5541ms)
+✔ empty filtered full page keeps advancing (1.0529ms)
+✔ cross-run payload rejected rather than leaked (1.0007ms)
+✔ worker status omits global counters and metrics availability (1.3843ms)
+✔ worker telemetry projects self and stale/finished never imply safety (4.8697ms)
+✔ missing configuration and invalid assignments fail closed (0.7696ms)
+✔ reject unsafe base URL query/userinfo/path and HTTP without explicit local flag (1.3469ms)
+✔ timeout HTML invalid JSON bad schema and upstream errors controlled (3.2647ms)
+✔ oversized JSON body bounded (3.7812ms)
+✔ Range syntax rejects multi ranges overflow reversed zero suffix (0.5824ms)
+✔ clip scope event validation happens before binary request (1.6854ms)
+✔ clip streams 200 and validates 206 Range headers (6.4754ms)
+✔ clip transient 404 and 416 controlled (1.8096ms)
+✔ clip HTML missing length malformed or mismatched Content-Range rejected (2.3869ms)
+✔ normalize observed legacy Starlette 416 Content-Range safely (0.8733ms)
+✔ truncated clip errors the stream instead of completing successfully (1.1007ms)
+✔ If-Range absent keeps ordinary 206 without forwarding arbitrary headers (2.1445ms)
+✔ If-Range matching strong ETag preserves 206 and forwards only validated condition (1.0067ms)
+✔ If-Range matching IMF-fixdate preserves 206 (0.8567ms)
+✔ If-Range divergent ETag or date preserves complete 200 and body (1.5355ms)
+✔ invalid If-Range rejected before any upstream request (2.302ms)
+✔ valid If-Range without Range is ignored and complete 200 preserved (1.1372ms)
+✔ real socket timeout covers headers and stalled JSON body; redirects never followed (8025.9643ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8529.4238

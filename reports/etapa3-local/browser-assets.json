@@ -1,0 +1,30 @@
+[
+  {
+    "tag": "LINK",
+    "url": "/_next/static/chunks/webpack-323cc2108a6b7371.js"
+  },
+  {
+    "tag": "SCRIPT",
+    "url": "/_next/static/chunks/4bd1b696-c7408084347438ae.js"
+  },
+  {
+    "tag": "SCRIPT",
+    "url": "/_next/static/chunks/794-268803444e87b940.js"
+  },
+  {
+    "tag": "SCRIPT",
+    "url": "/_next/static/chunks/main-app-2dd88b7902c80dcd.js"
+  },
+  {
+    "tag": "SCRIPT",
+    "url": "/_next/static/chunks/app/page-82c869b676fed4ec.js"
+  },
+  {
+    "tag": "SCRIPT",
+    "url": "/_next/static/chunks/polyfills-42372ed130431b0a.js"
+  },
+  {
+    "tag": "SCRIPT",
+    "url": "/_next/static/chunks/webpack-323cc2108a6b7371.js"
+  }
+]

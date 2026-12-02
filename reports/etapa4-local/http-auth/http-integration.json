@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "kind": "Real compiled Next HTTP; SIMULATED backend and Redis REST fixtures, not external deployment",
+  "checks": [
+    {
+      "name": "login page",
+      "status": 200
+    },
+    {
+      "name": "no session",
+      "status": 401
+    },
+    {
+      "name": "cross origin blocked",
+      "status": 403
+    },
+    {
+      "name": "unknown account",
+      "status": 401
+    },
+    {
+      "name": "wrong password",
+      "status": 401
+    },
+    {
+      "name": "login sup",
+      "status": 200
+    },
+    {
+      "name": "login worker3",
+      "status": 200
+    },
+    {
+      "name": "login worker7",
+      "status": 200
+    },
+    {
+      "name": "personal alerts 3",
+      "status": 200
+    },
+    {
+      "name": "deny metrics 3",
+      "status": 403
+    },
+    {
+      "name": "deny clips 3",
+      "status": 403
+    },
+    {
+      "name": "deny run manipulation 3",
+      "status": 403
+    },
+    {
+      "name": "deny track manipulation 3",
+      "status": 400
+    },
+    {
+      "name": "personal telemetry 3",
+      "status": 200
+    },
+    {
+      "name": "personal alerts 7",
+      "status": 200
+    },
+    {
+      "name": "deny metrics 7",
+      "status": 403
+    },
+    {
+      "name": "deny clips 7",
+      "status": 403
+    },
+    {
+      "name": "deny run manipulation 7",
+      "status": 403
+    },
+    {
+      "name": "deny track manipulation 7",
+      "status": 400
+    },
+    {
+      "name": "personal telemetry 7",
+      "status": 200
+    },
+    {
+      "name": "supervisor group view",
+      "status": 200
+    },
+    {
+      "name": "session role",
+      "status": 200
+    },
+    {
+      "name": "lost track revoked",
+      "status": 403
+    },
+    {
+      "name": "reused ID remains revoked",
+      "status": 403
+    },
+    {
+      "name": "worker7 unaffected",
+      "status": 200
+    },
+    {
+      "name": "stale denied",
+      "status": 503
+    },
+    {
+      "name": "logout CSRF denied",
+      "status": 403
+    },
+    {
+      "name": "logout",
+      "status": 200
+    },
+    {
+      "name": "copied token after logout",
+      "status": 401
+    },
+    {
+      "name": "failed retry 0",
+      "status": 401
+    },
+    {
+      "name": "failed retry 1",
+      "status": 401
+    },
+    {
+      "name": "failed retry 2",
+      "status": 401
+    },
+    {
+      "name": "failed retry 3",
+      "status": 401
+    },
+    {
+      "name": "attempt limit",
+      "status": 429
+    },
+    {
+      "name": "store unavailable denies session",
+      "status": 503
+    }
+  ],
+  "static_files": 30,
+  "private_marker_hits": 0
+}

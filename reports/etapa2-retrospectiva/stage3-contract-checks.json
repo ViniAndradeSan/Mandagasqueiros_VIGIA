@@ -1,0 +1,131 @@
+[
+  {
+    "name": "preserved status demo-01",
+    "pass": true
+  },
+  {
+    "name": "preserved telemetry/latest demo-01",
+    "pass": true
+  },
+  {
+    "name": "preserved metrics demo-01",
+    "pass": true
+  },
+  {
+    "name": "preserved status benchmark",
+    "pass": true
+  },
+  {
+    "name": "preserved status stale-check",
+    "pass": true
+  },
+  {
+    "name": "preserved telemetry/latest stale-check",
+    "pass": true
+  },
+  {
+    "name": "preserved status smoke-stub",
+    "pass": true
+  },
+  {
+    "name": "preserved telemetry/latest smoke-stub",
+    "pass": true
+  },
+  {
+    "name": "preserved metrics smoke-stub",
+    "pass": true
+  },
+  {
+    "name": "preserved status etapa1-yolo-synthetic",
+    "pass": true
+  },
+  {
+    "name": "preserved telemetry/latest etapa1-yolo-synthetic",
+    "pass": true
+  },
+  {
+    "name": "preserved metrics etapa1-yolo-synthetic",
+    "pass": true
+  },
+  {
+    "name": "preserved status smoke-stub",
+    "pass": true
+  },
+  {
+    "name": "preserved telemetry/latest smoke-stub",
+    "pass": true
+  },
+  {
+    "name": "preserved metrics smoke-stub",
+    "pass": true
+  },
+  {
+    "name": "isolated optional/null depth and metrics accepted",
+    "pass": true
+  },
+  {
+    "name": "absent depth accepted",
+    "pass": true
+  },
+  {
+    "name": "finished_at optional in OpenAPI but mandatory in Zod",
+    "accepted": false,
+    "classification": "potential_future_break; current backend serializes default null"
+  },
+  {
+    "name": "upstream error mapping",
+    "backend_status": 404,
+    "adapter_status": 404,
+    "body": {
+      "error": "not_found"
+    }
+  },
+  {
+    "name": "upstream error mapping",
+    "backend_status": 409,
+    "adapter_status": 502,
+    "body": {
+      "error": "upstream_unavailable"
+    }
+  },
+  {
+    "name": "upstream error mapping",
+    "backend_status": 422,
+    "adapter_status": 502,
+    "body": {
+      "error": "upstream_unavailable"
+    }
+  },
+  {
+    "name": "upstream error mapping",
+    "backend_status": 503,
+    "adapter_status": 502,
+    "body": {
+      "error": "upstream_unavailable"
+    }
+  },
+  {
+    "name": "HTML timeout missing configuration path method",
+    "pass": true
+  },
+  {
+    "name": "conditional_range_real_backend_vs_adapter",
+    "request_headers": {
+      "Range": "bytes=0-99",
+      "If-Range": "\"audit-obsolete-etag\""
+    },
+    "run_id": "e8e60c39-175a-4f2d-9c8f-b9cb69f93ebe",
+    "event_id": "530130c2-f47e-4f5a-ae77-bf4602ad3d1b",
+    "direct": {
+      "status": 200,
+      "bytes": 3613282,
+      "content_range": null
+    },
+    "adapter": {
+      "status": 206,
+      "bytes": 100,
+      "content_range": "bytes 0-99/3613282"
+    },
+    "material_conflict": true
+  }
+]

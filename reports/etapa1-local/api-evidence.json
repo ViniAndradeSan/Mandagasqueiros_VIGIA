@@ -1,0 +1,5438 @@
+{
+  "health": {
+    "status": "ok",
+    "service": "vigia-api"
+  },
+  "runs": [
+    {
+      "run": {
+        "camera_id": "demo-01",
+        "source_mode": "simulation",
+        "run_id": "7e6d8ccf-23ff-4a8f-b0b3-479e3e0eb967",
+        "created_at": "2026-11-29T19:58:27.061862Z",
+        "finished_at": "2026-11-29T19:58:27.085867Z"
+      },
+      "status": {
+        "run": {
+          "camera_id": "demo-01",
+          "source_mode": "simulation",
+          "run_id": "7e6d8ccf-23ff-4a8f-b0b3-479e3e0eb967",
+          "created_at": "2026-11-29T19:58:27.061862Z",
+          "finished_at": "2026-11-29T19:58:27.085867Z"
+        },
+        "state": "finished",
+        "latest_frame_id": 30,
+        "last_telemetry_at": "2026-11-29T19:58:27.066863Z",
+        "telemetry_age_s": 260.8429999999935,
+        "stale_after_s": 5.0,
+        "alerts_count": 1,
+        "metrics_available": true
+      },
+      "telemetry/latest": {
+        "telemetry": {
+          "run_id": "7e6d8ccf-23ff-4a8f-b0b3-479e3e0eb967",
+          "frame": {
+            "frame_id": 30,
+            "timestamp_ms": 1000,
+            "vision": {
+              "load": {
+                "bbox": [
+                  100,
+                  100,
+                  200,
+                  170
+                ],
+                "status": "tracking",
+                "velocity_px_s": [
+                  12.0,
+                  0.0
+                ]
+              },
+              "hook": {
+                "point": [
+                  150,
+                  60
+                ],
+                "status": "tracking"
+              },
+              "people": [
+                {
+                  "id": 3,
+                  "bbox": [
+                    145,
+                    170,
+                    170,
+                    245
+                  ],
+                  "foot_point": [
+                    157,
+                    245
+                  ]
+                },
+                {
+                  "id": -1,
+                  "bbox": [
+                    300,
+                    160,
+                    330,
+                    240
+                  ],
+                  "foot_point": [
+                    315,
+                    240
+                  ]
+                }
+              ]
+            },
+            "risk": {
+              "scale": {
+                "person_height_px": 75.0,
+                "source": "homography_local_scale"
+              },
+              "zones": [
+                {
+                  "level": "red",
+                  "polygon": [
+                    [
+                      [
+                        110,
+                        210
+                      ],
+                      [
+                        210,
+                        210
+                      ],
+                      [
+                        210,
+                        270
+                      ],
+                      [
+                        110,
+                        270
+                      ],
+                      [
+                        110,
+                        210
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "level": "yellow",
+                  "polygon": [
+                    [
+                      [
+                        80,
+                        190
+                      ],
+                      [
+                        240,
+                        190
+                      ],
+                      [
+                        240,
+                        290
+                      ],
+                      [
+                        80,
+                        290
+                      ],
+                      [
+                        80,
+                        190
+                      ]
+                    ]
+                  ]
+                }
+              ],
+              "risk": {
+                "status": "intrusion_detected",
+                "level": "red",
+                "person_ids": [
+                  3
+                ],
+                "assessment": "geo3d_pendulum+scale"
+              },
+              "signals": [
+                "strong_sway"
+              ],
+              "unassessed_person_ids": [
+                -1
+              ]
+            },
+            "depth": {
+              "prumo_m": 0.8,
+              "escala_m": 0.82,
+              "final_m": 0.803,
+              "peso_escala": 0.15,
+              "erro_h_m": 0.1,
+              "prumo_ok": true,
+              "largura_px": 120.0,
+              "metodo": "geo3d_pendulum+scale"
+            }
+          },
+          "received_at": "2026-11-29T19:58:27.066863Z"
+        },
+        "stale": true,
+        "run_finished": true
+      },
+      "alerts": [
+        {
+          "run_id": "7e6d8ccf-23ff-4a8f-b0b3-479e3e0eb967",
+          "event": {
+            "frame_id": 30,
+            "timestamp_ms": 1000,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": "alerta_01_t1.0s.mp4"
+          },
+          "event_id": "e258a6b0-ddf4-45af-af8e-8862fd3ebc05",
+          "received_at": "2026-11-29T19:58:27.069863Z"
+        }
+      ],
+      "metrics": {
+        "run_id": "7e6d8ccf-23ff-4a8f-b0b3-479e3e0eb967",
+        "metrics": {
+          "video": "simulacao.mp4",
+          "frames": 31,
+          "alertas_criticos": 1,
+          "fps_medio": 10.0,
+          "pct_indeterminado": 0.0,
+          "pct_aproximado": 0.0,
+          "angulo_max_observado_deg": 5.9,
+          "cobertura_balanco_pct": 100.0,
+          "escala_px_por_m": 27.3,
+          "escala_fonte": "homography_local_scale",
+          "modelo": "modelo-simulado.pt",
+          "imgsz": 928,
+          "largura_carga_m": 1.5,
+          "video_processado": null,
+          "profundidade": null
+        },
+        "received_at": "2026-11-29T19:58:27.075865Z"
+      },
+      "clip_checks": [
+        {
+          "event_id": "e258a6b0-ddf4-45af-af8e-8862fd3ebc05",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "run": {
+        "camera_id": "benchmark",
+        "source_mode": "simulation",
+        "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+        "created_at": "2026-11-29T19:58:27.745015Z",
+        "finished_at": "2026-11-29T19:58:27.794027Z"
+      },
+      "status": {
+        "run": {
+          "camera_id": "benchmark",
+          "source_mode": "simulation",
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "created_at": "2026-11-29T19:58:27.745015Z",
+          "finished_at": "2026-11-29T19:58:27.794027Z"
+        },
+        "state": "finished",
+        "latest_frame_id": null,
+        "last_telemetry_at": null,
+        "telemetry_age_s": null,
+        "stale_after_s": 5.0,
+        "alerts_count": 30,
+        "metrics_available": false
+      },
+      "telemetry/latest": "HTTP Error 404: Not Found",
+      "alerts": [
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 0,
+            "timestamp_ms": 0,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "f00f7761-6e69-4ddd-aff4-3633a2db2620",
+          "received_at": "2026-11-29T19:58:27.747016Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 1,
+            "timestamp_ms": 33,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "771d5006-0d30-4ce2-ba89-99a07196f3c9",
+          "received_at": "2026-11-29T19:58:27.749016Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 2,
+            "timestamp_ms": 66,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "b3f9cc8c-b75e-4e1f-a50c-5dd471b28aa4",
+          "received_at": "2026-11-29T19:58:27.750016Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 3,
+            "timestamp_ms": 99,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "7fcdc2ec-73ad-41f9-9871-2d26d65330fd",
+          "received_at": "2026-11-29T19:58:27.752017Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 4,
+            "timestamp_ms": 132,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "e7a29863-72bf-4f30-a83a-69ff51428d00",
+          "received_at": "2026-11-29T19:58:27.753017Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 5,
+            "timestamp_ms": 165,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "dc55b98b-caf0-431a-885c-80abbeff4d98",
+          "received_at": "2026-11-29T19:58:27.755018Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 6,
+            "timestamp_ms": 198,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "8f705379-74cc-44ba-a0bc-9afd9110ad19",
+          "received_at": "2026-11-29T19:58:27.756018Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 7,
+            "timestamp_ms": 231,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "03412344-0722-499c-a4c4-6a5653436266",
+          "received_at": "2026-11-29T19:58:27.758018Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 8,
+            "timestamp_ms": 264,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "c213d14c-44a0-42dd-817b-7d3f1fbdfa28",
+          "received_at": "2026-11-29T19:58:27.759019Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 9,
+            "timestamp_ms": 297,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "49f85ac5-733d-4bbb-b8c3-5fdea8bd945d",
+          "received_at": "2026-11-29T19:58:27.761019Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 10,
+            "timestamp_ms": 330,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "765e36de-f4ba-48d2-9261-46519ffa1f81",
+          "received_at": "2026-11-29T19:58:27.763019Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 11,
+            "timestamp_ms": 363,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "c4ec0d5c-68e4-495e-aa85-c860b692f06c",
+          "received_at": "2026-11-29T19:58:27.764020Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 12,
+            "timestamp_ms": 396,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "45f44b14-13a9-4492-9958-f6901f4cfcbc",
+          "received_at": "2026-11-29T19:58:27.766021Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 13,
+            "timestamp_ms": 429,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "f48c8ef4-32a6-4970-9bda-860d7ced6ef9",
+          "received_at": "2026-11-29T19:58:27.768021Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 14,
+            "timestamp_ms": 462,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "d5b6b982-866d-4cf4-998d-127dab38c838",
+          "received_at": "2026-11-29T19:58:27.769021Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 15,
+            "timestamp_ms": 495,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "35c958b0-61a2-46bb-b0d5-6d78f76bbc36",
+          "received_at": "2026-11-29T19:58:27.771022Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 16,
+            "timestamp_ms": 528,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "36b30833-ab16-4546-9b6d-65cb9407003b",
+          "received_at": "2026-11-29T19:58:27.773022Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 17,
+            "timestamp_ms": 561,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "d3b3587d-4b1d-49b9-95be-240e5261173d",
+          "received_at": "2026-11-29T19:58:27.774023Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 18,
+            "timestamp_ms": 594,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "f4948ca7-5148-4aca-bb5e-1f0c152d5cd4",
+          "received_at": "2026-11-29T19:58:27.776022Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 19,
+            "timestamp_ms": 627,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "f544fba1-b6b7-4b49-8f73-dfc5ddb87e7a",
+          "received_at": "2026-11-29T19:58:27.777022Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 20,
+            "timestamp_ms": 660,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "145da0df-eb93-4bb8-aaa4-e78383a360d7",
+          "received_at": "2026-11-29T19:58:27.779023Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 21,
+            "timestamp_ms": 693,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "17c886b3-ce5e-4d3a-9ef1-b176f8c64060",
+          "received_at": "2026-11-29T19:58:27.780023Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 22,
+            "timestamp_ms": 726,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "1160330b-81f5-42a6-84ce-ccb797d32cc4",
+          "received_at": "2026-11-29T19:58:27.781024Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 23,
+            "timestamp_ms": 759,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "e6a9c323-0226-41c8-ab9d-172f4f5a4ae1",
+          "received_at": "2026-11-29T19:58:27.783024Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 24,
+            "timestamp_ms": 792,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "6efc1119-a86b-447c-9c4c-256ac8bf3e50",
+          "received_at": "2026-11-29T19:58:27.784024Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 25,
+            "timestamp_ms": 825,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "f4192135-4cdb-41a6-a7ca-6464e6b384a4",
+          "received_at": "2026-11-29T19:58:27.786025Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 26,
+            "timestamp_ms": 858,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "b57bfe8b-0c04-48a4-bd0b-da60a65d16e2",
+          "received_at": "2026-11-29T19:58:27.788025Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 27,
+            "timestamp_ms": 891,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "1dc4ed47-393d-41ec-a434-297f9d0a23ee",
+          "received_at": "2026-11-29T19:58:27.789025Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 28,
+            "timestamp_ms": 924,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "fa0f04f9-ad81-4831-b23a-426770467362",
+          "received_at": "2026-11-29T19:58:27.791026Z"
+        },
+        {
+          "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+          "event": {
+            "frame_id": 29,
+            "timestamp_ms": 957,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 75.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 2.4,
+            "load_moving": true,
+            "unassessed_people": 1,
+            "signals": [
+              "strong_sway"
+            ],
+            "clip": null
+          },
+          "event_id": "24f3c6a4-7831-4b24-91e9-d3c8dce1957f",
+          "received_at": "2026-11-29T19:58:27.792026Z"
+        }
+      ],
+      "metrics": "HTTP Error 404: Not Found",
+      "clip_checks": [
+        {
+          "event_id": "f00f7761-6e69-4ddd-aff4-3633a2db2620",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "771d5006-0d30-4ce2-ba89-99a07196f3c9",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "b3f9cc8c-b75e-4e1f-a50c-5dd471b28aa4",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "7fcdc2ec-73ad-41f9-9871-2d26d65330fd",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "e7a29863-72bf-4f30-a83a-69ff51428d00",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "dc55b98b-caf0-431a-885c-80abbeff4d98",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "8f705379-74cc-44ba-a0bc-9afd9110ad19",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "03412344-0722-499c-a4c4-6a5653436266",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "c213d14c-44a0-42dd-817b-7d3f1fbdfa28",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "49f85ac5-733d-4bbb-b8c3-5fdea8bd945d",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "765e36de-f4ba-48d2-9261-46519ffa1f81",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "c4ec0d5c-68e4-495e-aa85-c860b692f06c",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "45f44b14-13a9-4492-9958-f6901f4cfcbc",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "f48c8ef4-32a6-4970-9bda-860d7ced6ef9",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "d5b6b982-866d-4cf4-998d-127dab38c838",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "35c958b0-61a2-46bb-b0d5-6d78f76bbc36",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "36b30833-ab16-4546-9b6d-65cb9407003b",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "d3b3587d-4b1d-49b9-95be-240e5261173d",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "f4948ca7-5148-4aca-bb5e-1f0c152d5cd4",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "f544fba1-b6b7-4b49-8f73-dfc5ddb87e7a",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "145da0df-eb93-4bb8-aaa4-e78383a360d7",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "17c886b3-ce5e-4d3a-9ef1-b176f8c64060",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "1160330b-81f5-42a6-84ce-ccb797d32cc4",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "e6a9c323-0226-41c8-ab9d-172f4f5a4ae1",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "6efc1119-a86b-447c-9c4c-256ac8bf3e50",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "f4192135-4cdb-41a6-a7ca-6464e6b384a4",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "b57bfe8b-0c04-48a4-bd0b-da60a65d16e2",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "1dc4ed47-393d-41ec-a434-297f9d0a23ee",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "fa0f04f9-ad81-4831-b23a-426770467362",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "event_id": "24f3c6a4-7831-4b24-91e9-d3c8dce1957f",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "run": {
+        "camera_id": "stale-check",
+        "source_mode": "simulation",
+        "run_id": "41c1c7da-6962-446a-9295-dc5b68909b94",
+        "created_at": "2026-11-29T19:59:18.239673Z",
+        "finished_at": null
+      },
+      "status": {
+        "run": {
+          "camera_id": "stale-check",
+          "source_mode": "simulation",
+          "run_id": "41c1c7da-6962-446a-9295-dc5b68909b94",
+          "created_at": "2026-11-29T19:59:18.239673Z",
+          "finished_at": null
+        },
+        "state": "stale",
+        "latest_frame_id": 30,
+        "last_telemetry_at": "2026-11-29T19:59:18.303687Z",
+        "telemetry_age_s": 209.6720000000205,
+        "stale_after_s": 5.0,
+        "alerts_count": 0,
+        "metrics_available": false
+      },
+      "telemetry/latest": {
+        "telemetry": {
+          "run_id": "41c1c7da-6962-446a-9295-dc5b68909b94",
+          "frame": {
+            "frame_id": 30,
+            "timestamp_ms": 1000,
+            "vision": {
+              "load": {
+                "bbox": [
+                  100,
+                  100,
+                  200,
+                  170
+                ],
+                "status": "tracking",
+                "velocity_px_s": [
+                  12.0,
+                  0.0
+                ]
+              },
+              "hook": {
+                "point": [
+                  150,
+                  60
+                ],
+                "status": "tracking"
+              },
+              "people": [
+                {
+                  "id": 3,
+                  "bbox": [
+                    145,
+                    170,
+                    170,
+                    245
+                  ],
+                  "foot_point": [
+                    157,
+                    245
+                  ]
+                },
+                {
+                  "id": -1,
+                  "bbox": [
+                    300,
+                    160,
+                    330,
+                    240
+                  ],
+                  "foot_point": [
+                    315,
+                    240
+                  ]
+                }
+              ]
+            },
+            "risk": {
+              "scale": {
+                "person_height_px": 75.0,
+                "source": "homography_local_scale"
+              },
+              "zones": [
+                {
+                  "level": "red",
+                  "polygon": [
+                    [
+                      [
+                        110,
+                        210
+                      ],
+                      [
+                        210,
+                        210
+                      ],
+                      [
+                        210,
+                        270
+                      ],
+                      [
+                        110,
+                        270
+                      ],
+                      [
+                        110,
+                        210
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "level": "yellow",
+                  "polygon": [
+                    [
+                      [
+                        80,
+                        190
+                      ],
+                      [
+                        240,
+                        190
+                      ],
+                      [
+                        240,
+                        290
+                      ],
+                      [
+                        80,
+                        290
+                      ],
+                      [
+                        80,
+                        190
+                      ]
+                    ]
+                  ]
+                }
+              ],
+              "risk": {
+                "status": "intrusion_detected",
+                "level": "red",
+                "person_ids": [
+                  3
+                ],
+                "assessment": "geo3d_pendulum+scale"
+              },
+              "signals": [
+                "strong_sway"
+              ],
+              "unassessed_person_ids": [
+                -1
+              ]
+            },
+            "depth": {
+              "prumo_m": 0.8,
+              "escala_m": 0.82,
+              "final_m": 0.803,
+              "peso_escala": 0.15,
+              "erro_h_m": 0.1,
+              "prumo_ok": true,
+              "largura_px": 120.0,
+              "metodo": "geo3d_pendulum+scale"
+            }
+          },
+          "received_at": "2026-11-29T19:59:18.303687Z"
+        },
+        "stale": true,
+        "run_finished": false
+      },
+      "alerts": [],
+      "metrics": "HTTP Error 404: Not Found",
+      "clip_checks": []
+    },
+    {
+      "run": {
+        "camera_id": "smoke-stub",
+        "source_mode": "simulation",
+        "run_id": "832d651c-f449-42ff-9e87-b22604ea1822",
+        "created_at": "2026-11-29T20:00:27.295738Z",
+        "finished_at": "2026-11-29T20:00:28.843831Z"
+      },
+      "status": {
+        "run": {
+          "camera_id": "smoke-stub",
+          "source_mode": "simulation",
+          "run_id": "832d651c-f449-42ff-9e87-b22604ea1822",
+          "created_at": "2026-11-29T20:00:27.295738Z",
+          "finished_at": "2026-11-29T20:00:28.843831Z"
+        },
+        "state": "finished",
+        "latest_frame_id": 37,
+        "last_telemetry_at": "2026-11-29T20:00:28.830828Z",
+        "telemetry_age_s": 139.14100000000326,
+        "stale_after_s": 5.0,
+        "alerts_count": 1,
+        "metrics_available": true
+      },
+      "telemetry/latest": {
+        "telemetry": {
+          "run_id": "832d651c-f449-42ff-9e87-b22604ea1822",
+          "frame": {
+            "frame_id": 37,
+            "timestamp_ms": 1233,
+            "vision": {
+              "load": {
+                "bbox": [
+                  342,
+                  285,
+                  393,
+                  355
+                ],
+                "status": "tracking",
+                "velocity_px_s": [
+                  0.5,
+                  -1.3
+                ]
+              },
+              "hook": {
+                "point": [
+                  363,
+                  213
+                ],
+                "status": "tracking"
+              },
+              "people": [
+                {
+                  "id": 3,
+                  "bbox": [
+                    358,
+                    284,
+                    378,
+                    372
+                  ],
+                  "foot_point": [
+                    368,
+                    372
+                  ]
+                }
+              ]
+            },
+            "risk": {
+              "scale": {
+                "person_height_px": 88.0,
+                "source": "homography_human_scale"
+              },
+              "zones": [
+                {
+                  "level": "red",
+                  "polygon": [
+                    [
+                      [
+                        391,
+                        369
+                      ],
+                      [
+                        391,
+                        368
+                      ],
+                      [
+                        391,
+                        366
+                      ],
+                      [
+                        390,
+                        365
+                      ],
+                      [
+                        390,
+                        364
+                      ],
+                      [
+                        389,
+                        363
+                      ],
+                      [
+                        388,
+                        362
+                      ],
+                      [
+                        388,
+                        360
+                      ],
+                      [
+                        387,
+                        359
+                      ],
+                      [
+                        386,
+                        358
+                      ],
+                      [
+                        385,
+                        358
+                      ],
+                      [
+                        384,
+                        357
+                      ],
+                      [
+                        383,
+                        356
+                      ],
+                      [
+                        381,
+                        355
+                      ],
+                      [
+                        380,
+                        355
+                      ],
+                      [
+                        379,
+                        354
+                      ],
+                      [
+                        377,
+                        354
+                      ],
+                      [
+                        376,
+                        353
+                      ],
+                      [
+                        374,
+                        353
+                      ],
+                      [
+                        373,
+                        353
+                      ],
+                      [
+                        371,
+                        352
+                      ],
+                      [
+                        369,
+                        352
+                      ],
+                      [
+                        368,
+                        352
+                      ],
+                      [
+                        366,
+                        352
+                      ],
+                      [
+                        364,
+                        352
+                      ],
+                      [
+                        363,
+                        353
+                      ],
+                      [
+                        361,
+                        353
+                      ],
+                      [
+                        359,
+                        353
+                      ],
+                      [
+                        358,
+                        354
+                      ],
+                      [
+                        356,
+                        354
+                      ],
+                      [
+                        354,
+                        355
+                      ],
+                      [
+                        353,
+                        355
+                      ],
+                      [
+                        351,
+                        356
+                      ],
+                      [
+                        350,
+                        357
+                      ],
+                      [
+                        348,
+                        358
+                      ],
+                      [
+                        347,
+                        358
+                      ],
+                      [
+                        346,
+                        359
+                      ],
+                      [
+                        344,
+                        360
+                      ],
+                      [
+                        343,
+                        362
+                      ],
+                      [
+                        342,
+                        363
+                      ],
+                      [
+                        341,
+                        364
+                      ],
+                      [
+                        340,
+                        365
+                      ],
+                      [
+                        339,
+                        366
+                      ],
+                      [
+                        338,
+                        368
+                      ],
+                      [
+                        337,
+                        369
+                      ],
+                      [
+                        337,
+                        370
+                      ],
+                      [
+                        336,
+                        372
+                      ],
+                      [
+                        336,
+                        373
+                      ],
+                      [
+                        336,
+                        374
+                      ],
+                      [
+                        336,
+                        376
+                      ],
+                      [
+                        336,
+                        377
+                      ],
+                      [
+                        336,
+                        378
+                      ],
+                      [
+                        336,
+                        380
+                      ],
+                      [
+                        336,
+                        381
+                      ],
+                      [
+                        337,
+                        382
+                      ],
+                      [
+                        337,
+                        384
+                      ],
+                      [
+                        338,
+                        385
+                      ],
+                      [
+                        339,
+                        386
+                      ],
+                      [
+                        340,
+                        387
+                      ],
+                      [
+                        341,
+                        388
+                      ],
+                      [
+                        342,
+                        389
+                      ],
+                      [
+                        343,
+                        390
+                      ],
+                      [
+                        345,
+                        391
+                      ],
+                      [
+                        346,
+                        392
+                      ],
+                      [
+                        348,
+                        392
+                      ],
+                      [
+                        350,
+                        393
+                      ],
+                      [
+                        351,
+                        393
+                      ],
+                      [
+                        353,
+                        394
+                      ],
+                      [
+                        355,
+                        394
+                      ],
+                      [
+                        357,
+                        394
+                      ],
+                      [
+                        359,
+                        394
+                      ],
+                      [
+                        361,
+                        394
+                      ],
+                      [
+                        363,
+                        394
+                      ],
+                      [
+                        365,
+                        394
+                      ],
+                      [
+                        367,
+                        393
+                      ],
+                      [
+                        369,
+                        393
+                      ],
+                      [
+                        370,
+                        392
+                      ],
+                      [
+                        372,
+                        392
+                      ],
+                      [
+                        374,
+                        391
+                      ],
+                      [
+                        376,
+                        390
+                      ],
+                      [
+                        378,
+                        389
+                      ],
+                      [
+                        379,
+                        388
+                      ],
+                      [
+                        381,
+                        387
+                      ],
+                      [
+                        382,
+                        386
+                      ],
+                      [
+                        383,
+                        385
+                      ],
+                      [
+                        385,
+                        384
+                      ],
+                      [
+                        386,
+                        382
+                      ],
+                      [
+                        387,
+                        381
+                      ],
+                      [
+                        388,
+                        380
+                      ],
+                      [
+                        389,
+                        378
+                      ],
+                      [
+                        389,
+                        377
+                      ],
+                      [
+                        390,
+                        376
+                      ],
+                      [
+                        390,
+                        374
+                      ],
+                      [
+                        391,
+                        373
+                      ],
+                      [
+                        391,
+                        372
+                      ],
+                      [
+                        391,
+                        370
+                      ],
+                      [
+                        391,
+                        369
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "level": "yellow",
+                  "polygon": [
+                    [
+                      [
+                        404,
+                        368
+                      ],
+                      [
+                        404,
+                        367
+                      ],
+                      [
+                        404,
+                        366
+                      ],
+                      [
+                        404,
+                        365
+                      ],
+                      [
+                        404,
+                        364
+                      ],
+                      [
+                        404,
+                        363
+                      ],
+                      [
+                        403,
+                        362
+                      ],
+                      [
+                        403,
+                        362
+                      ],
+                      [
+                        402,
+                        360
+                      ],
+                      [
+                        402,
+                        360
+                      ],
+                      [
+                        401,
+                        359
+                      ],
+                      [
+                        401,
+                        358
+                      ],
+                      [
+                        400,
+                        357
+                      ],
+                      [
+                        400,
+                        357
+                      ],
+                      [
+                        399,
+                        356
+                      ],
+                      [
+                        399,
+                        355
+                      ],
+                      [
+                        398,
+                        354
+                      ],
+                      [
+                        397,
+                        354
+                      ],
+                      [
+                        396,
+                        353
+                      ],
+                      [
+                        396,
+                        352
+                      ],
+                      [
+                        395,
+                        351
+                      ],
+                      [
+                        394,
+                        351
+                      ],
+                      [
+                        393,
+                        350
+                      ],
+                      [
+                        393,
+                        350
+                      ],
+                      [
+                        392,
+                        349
+                      ],
+                      [
+                        391,
+                        349
+                      ],
+                      [
+                        390,
+                        348
+                      ],
+                      [
+                        389,
+                        348
+                      ],
+                      [
+                        388,
+                        347
+                      ],
+                      [
+                        387,
+                        347
+                      ],
+                      [
+                        386,
+                        346
+                      ],
+                      [
+                        385,
+                        346
+                      ],
+                      [
+                        384,
+                        346
+                      ],
+                      [
+                        383,
+                        345
+                      ],
+                      [
+                        381,
+                        345
+                      ],
+                      [
+                        381,
+                        345
+                      ],
+                      [
+                        379,
+                        345
+                      ],
+                      [
+                        379,
+                        344
+                      ],
+                      [
+                        377,
+                        344
+                      ],
+                      [
+                        376,
+                        344
+                      ],
+                      [
+                        375,
+                        344
+                      ],
+                      [
+                        374,
+                        344
+                      ],
+                      [
+                        372,
+                        344
+                      ],
+                      [
+                        372,
+                        344
+                      ],
+                      [
+                        370,
+                        344
+                      ],
+                      [
+                        369,
+                        344
+                      ],
+                      [
+                        368,
+                        344
+                      ],
+                      [
+                        367,
+                        344
+                      ],
+                      [
+                        365,
+                        344
+                      ],
+                      [
+                        364,
+                        344
+                      ],
+                      [
+                        363,
+                        344
+                      ],
+                      [
+                        362,
+                        344
+                      ],
+                      [
+                        360,
+                        344
+                      ],
+                      [
+                        359,
+                        345
+                      ],
+                      [
+                        358,
+                        345
+                      ],
+                      [
+                        357,
+                        345
+                      ],
+                      [
+                        355,
+                        345
+                      ],
+                      [
+                        355,
+                        346
+                      ],
+                      [
+                        353,
+                        346
+                      ],
+                      [
+                        352,
+                        346
+                      ],
+                      [
+                        351,
+                        347
+                      ],
+                      [
+                        350,
+                        347
+                      ],
+                      [
+                        348,
+                        348
+                      ],
+                      [
+                        348,
+                        348
+                      ],
+                      [
+                        346,
+                        349
+                      ],
+                      [
+                        345,
+                        349
+                      ],
+                      [
+                        344,
+                        350
+                      ],
+                      [
+                        343,
+                        350
+                      ],
+                      [
+                        342,
+                        351
+                      ],
+                      [
+                        341,
+                        351
+                      ],
+                      [
+                        340,
+                        352
+                      ],
+                      [
+                        339,
+                        353
+                      ],
+                      [
+                        337,
+                        354
+                      ],
+                      [
+                        337,
+                        354
+                      ],
+                      [
+                        336,
+                        355
+                      ],
+                      [
+                        335,
+                        356
+                      ],
+                      [
+                        334,
+                        357
+                      ],
+                      [
+                        333,
+                        357
+                      ],
+                      [
+                        332,
+                        358
+                      ],
+                      [
+                        331,
+                        359
+                      ],
+                      [
+                        330,
+                        360
+                      ],
+                      [
+                        330,
+                        360
+                      ],
+                      [
+                        329,
+                        362
+                      ],
+                      [
+                        328,
+                        362
+                      ],
+                      [
+                        327,
+                        363
+                      ],
+                      [
+                        327,
+                        364
+                      ],
+                      [
+                        326,
+                        365
+                      ],
+                      [
+                        325,
+                        366
+                      ],
+                      [
+                        325,
+                        367
+                      ],
+                      [
+                        324,
+                        368
+                      ],
+                      [
+                        324,
+                        369
+                      ],
+                      [
+                        323,
+                        370
+                      ],
+                      [
+                        323,
+                        371
+                      ],
+                      [
+                        323,
+                        372
+                      ],
+                      [
+                        322,
+                        373
+                      ],
+                      [
+                        322,
+                        374
+                      ],
+                      [
+                        322,
+                        375
+                      ],
+                      [
+                        322,
+                        376
+                      ],
+                      [
+                        321,
+                        377
+                      ],
+                      [
+                        321,
+                        378
+                      ],
+                      [
+                        321,
+                        379
+                      ],
+                      [
+                        321,
+                        380
+                      ],
+                      [
+                        321,
+                        382
+                      ],
+                      [
+                        321,
+                        382
+                      ],
+                      [
+                        321,
+                        384
+                      ],
+                      [
+                        321,
+                        384
+                      ],
+                      [
+                        322,
+                        386
+                      ],
+                      [
+                        322,
+                        386
+                      ],
+                      [
+                        322,
+                        388
+                      ],
+                      [
+                        323,
+                        388
+                      ],
+                      [
+                        323,
+                        390
+                      ],
+                      [
+                        323,
+                        390
+                      ],
+                      [
+                        324,
+                        392
+                      ],
+                      [
+                        325,
+                        392
+                      ],
+                      [
+                        325,
+                        393
+                      ],
+                      [
+                        326,
+                        394
+                      ],
+                      [
+                        327,
+                        395
+                      ],
+                      [
+                        327,
+                        396
+                      ],
+                      [
+                        328,
+                        397
+                      ],
+                      [
+                        329,
+                        397
+                      ],
+                      [
+                        330,
+                        398
+                      ],
+                      [
+                        331,
+                        399
+                      ],
+                      [
+                        332,
+                        400
+                      ],
+                      [
+                        333,
+                        400
+                      ],
+                      [
+                        334,
+                        401
+                      ],
+                      [
+                        335,
+                        402
+                      ],
+                      [
+                        336,
+                        402
+                      ],
+                      [
+                        337,
+                        403
+                      ],
+                      [
+                        339,
+                        404
+                      ],
+                      [
+                        340,
+                        404
+                      ],
+                      [
+                        341,
+                        404
+                      ],
+                      [
+                        342,
+                        405
+                      ],
+                      [
+                        344,
+                        405
+                      ],
+                      [
+                        345,
+                        405
+                      ],
+                      [
+                        347,
+                        406
+                      ],
+                      [
+                        348,
+                        406
+                      ],
+                      [
+                        350,
+                        406
+                      ],
+                      [
+                        351,
+                        406
+                      ],
+                      [
+                        353,
+                        407
+                      ],
+                      [
+                        354,
+                        407
+                      ],
+                      [
+                        356,
+                        407
+                      ],
+                      [
+                        357,
+                        407
+                      ],
+                      [
+                        359,
+                        407
+                      ],
+                      [
+                        360,
+                        407
+                      ],
+                      [
+                        362,
+                        406
+                      ],
+                      [
+                        363,
+                        406
+                      ],
+                      [
+                        365,
+                        406
+                      ],
+                      [
+                        366,
+                        406
+                      ],
+                      [
+                        368,
+                        405
+                      ],
+                      [
+                        369,
+                        405
+                      ],
+                      [
+                        371,
+                        405
+                      ],
+                      [
+                        372,
+                        404
+                      ],
+                      [
+                        374,
+                        404
+                      ],
+                      [
+                        375,
+                        404
+                      ],
+                      [
+                        377,
+                        403
+                      ],
+                      [
+                        378,
+                        402
+                      ],
+                      [
+                        379,
+                        402
+                      ],
+                      [
+                        380,
+                        401
+                      ],
+                      [
+                        382,
+                        400
+                      ],
+                      [
+                        383,
+                        400
+                      ],
+                      [
+                        385,
+                        399
+                      ],
+                      [
+                        386,
+                        398
+                      ],
+                      [
+                        387,
+                        397
+                      ],
+                      [
+                        388,
+                        397
+                      ],
+                      [
+                        390,
+                        396
+                      ],
+                      [
+                        390,
+                        395
+                      ],
+                      [
+                        392,
+                        394
+                      ],
+                      [
+                        392,
+                        393
+                      ],
+                      [
+                        394,
+                        392
+                      ],
+                      [
+                        394,
+                        392
+                      ],
+                      [
+                        396,
+                        390
+                      ],
+                      [
+                        396,
+                        390
+                      ],
+                      [
+                        397,
+                        388
+                      ],
+                      [
+                        398,
+                        388
+                      ],
+                      [
+                        399,
+                        386
+                      ],
+                      [
+                        399,
+                        386
+                      ],
+                      [
+                        400,
+                        384
+                      ],
+                      [
+                        401,
+                        384
+                      ],
+                      [
+                        401,
+                        382
+                      ],
+                      [
+                        402,
+                        382
+                      ],
+                      [
+                        402,
+                        380
+                      ],
+                      [
+                        403,
+                        379
+                      ],
+                      [
+                        403,
+                        378
+                      ],
+                      [
+                        403,
+                        377
+                      ],
+                      [
+                        404,
+                        376
+                      ],
+                      [
+                        404,
+                        375
+                      ],
+                      [
+                        404,
+                        374
+                      ],
+                      [
+                        404,
+                        373
+                      ],
+                      [
+                        404,
+                        372
+                      ],
+                      [
+                        404,
+                        371
+                      ],
+                      [
+                        405,
+                        370
+                      ],
+                      [
+                        405,
+                        369
+                      ],
+                      [
+                        404,
+                        368
+                      ]
+                    ]
+                  ]
+                }
+              ],
+              "risk": {
+                "status": "intrusion_detected",
+                "level": "red",
+                "person_ids": [
+                  3
+                ],
+                "assessment": "homography_2d"
+              },
+              "signals": [],
+              "unassessed_person_ids": []
+            },
+            "depth": {
+              "prumo_m": null,
+              "escala_m": null,
+              "final_m": 0.75,
+              "peso_escala": 0.0,
+              "erro_h_m": 0.1,
+              "prumo_ok": true,
+              "largura_px": 51.2,
+              "metodo": "homography_2d"
+            }
+          },
+          "received_at": "2026-11-29T20:00:28.830828Z"
+        },
+        "stale": true,
+        "run_finished": true
+      },
+      "alerts": [
+        {
+          "run_id": "832d651c-f449-42ff-9e87-b22604ea1822",
+          "event": {
+            "frame_id": 30,
+            "timestamp_ms": 1000,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 88.0,
+              "source": "homography_human_scale"
+            },
+            "swing_radius_m": 0.52,
+            "load_moving": false,
+            "unassessed_people": 0,
+            "signals": [],
+            "clip": "alerta_01_t1.0s.mp4"
+          },
+          "event_id": "722232a0-7ec8-4adc-ba8a-79bf62097b3d",
+          "received_at": "2026-11-29T20:00:28.538149Z"
+        }
+      ],
+      "metrics": {
+        "run_id": "832d651c-f449-42ff-9e87-b22604ea1822",
+        "metrics": {
+          "video": "ine.mp4",
+          "frames": 38,
+          "alertas_criticos": 1,
+          "fps_medio": 26.5,
+          "pct_indeterminado": 0.0,
+          "pct_aproximado": 0.0,
+          "angulo_max_observado_deg": 4.6,
+          "cobertura_balanco_pct": 100.0,
+          "escala_px_por_m": 50.3,
+          "escala_fonte": "homography_human_scale",
+          "modelo": "yolo26n.pt",
+          "imgsz": 928,
+          "largura_carga_m": 1.5,
+          "video_processado": null,
+          "profundidade": {
+            "metodo": "sem_3d",
+            "pct_fusao_escala": 0.0,
+            "pct_prumo_congelado": 0.0,
+            "pct_escala_descartada": 0.0,
+            "erro_altura_admitido_m": 0.1,
+            "erro_altura_medio_m": 0.1
+          }
+        },
+        "received_at": "2026-11-29T20:00:28.841831Z"
+      },
+      "clip_checks": [
+        {
+          "event_id": "722232a0-7ec8-4adc-ba8a-79bf62097b3d",
+          "bytes": 641539,
+          "sha256": "fbe1800ff7bc32ed3914166417fda0a4b30f7e698c26a8d7eae95ce13804f0fa"
+        }
+      ]
+    },
+    {
+      "run": {
+        "camera_id": "etapa1-yolo-synthetic",
+        "source_mode": "video",
+        "run_id": "7b10cb8a-255a-48fd-9c8d-629e9caddac7",
+        "created_at": "2026-11-29T20:00:53.454170Z",
+        "finished_at": "2026-11-29T20:02:30.596121Z"
+      },
+      "status": {
+        "run": {
+          "camera_id": "etapa1-yolo-synthetic",
+          "source_mode": "video",
+          "run_id": "7b10cb8a-255a-48fd-9c8d-629e9caddac7",
+          "created_at": "2026-11-29T20:00:53.454170Z",
+          "finished_at": "2026-11-29T20:02:30.596121Z"
+        },
+        "state": "finished",
+        "latest_frame_id": 959,
+        "last_telemetry_at": "2026-11-29T20:02:30.579664Z",
+        "telemetry_age_s": 17.405999999959022,
+        "stale_after_s": 5.0,
+        "alerts_count": 3,
+        "metrics_available": true
+      },
+      "telemetry/latest": {
+        "telemetry": {
+          "run_id": "7b10cb8a-255a-48fd-9c8d-629e9caddac7",
+          "frame": {
+            "frame_id": 959,
+            "timestamp_ms": 31966,
+            "vision": {
+              "load": {
+                "bbox": [
+                  841,
+                  718,
+                  922,
+                  813
+                ],
+                "status": "tracking",
+                "velocity_px_s": [
+                  -2.0,
+                  -0.0
+                ]
+              },
+              "hook": {
+                "point": [
+                  874,
+                  574
+                ],
+                "status": "tracking"
+              },
+              "people": [
+                {
+                  "id": 5,
+                  "bbox": [
+                    778,
+                    618,
+                    853,
+                    809
+                  ],
+                  "foot_point": [
+                    815,
+                    809
+                  ]
+                }
+              ]
+            },
+            "risk": {
+              "scale": {
+                "person_height_px": 210.1,
+                "source": "homography_local_scale"
+              },
+              "zones": [
+                {
+                  "level": "red",
+                  "polygon": [
+                    [
+                      [
+                        894,
+                        698
+                      ],
+                      [
+                        888,
+                        699
+                      ],
+                      [
+                        882,
+                        700
+                      ],
+                      [
+                        877,
+                        700
+                      ],
+                      [
+                        871,
+                        702
+                      ],
+                      [
+                        865,
+                        703
+                      ],
+                      [
+                        860,
+                        705
+                      ],
+                      [
+                        854,
+                        707
+                      ],
+                      [
+                        849,
+                        709
+                      ],
+                      [
+                        844,
+                        711
+                      ],
+                      [
+                        839,
+                        714
+                      ],
+                      [
+                        834,
+                        717
+                      ],
+                      [
+                        830,
+                        720
+                      ],
+                      [
+                        826,
+                        724
+                      ],
+                      [
+                        822,
+                        727
+                      ],
+                      [
+                        818,
+                        731
+                      ],
+                      [
+                        815,
+                        735
+                      ],
+                      [
+                        812,
+                        739
+                      ],
+                      [
+                        809,
+                        743
+                      ],
+                      [
+                        807,
+                        747
+                      ],
+                      [
+                        804,
+                        751
+                      ],
+                      [
+                        803,
+                        756
+                      ],
+                      [
+                        802,
+                        761
+                      ],
+                      [
+                        801,
+                        765
+                      ],
+                      [
+                        800,
+                        770
+                      ],
+                      [
+                        800,
+                        775
+                      ],
+                      [
+                        800,
+                        789
+                      ],
+                      [
+                        801,
+                        794
+                      ],
+                      [
+                        802,
+                        799
+                      ],
+                      [
+                        803,
+                        804
+                      ],
+                      [
+                        804,
+                        808
+                      ],
+                      [
+                        806,
+                        813
+                      ],
+                      [
+                        809,
+                        817
+                      ],
+                      [
+                        812,
+                        822
+                      ],
+                      [
+                        815,
+                        826
+                      ],
+                      [
+                        819,
+                        830
+                      ],
+                      [
+                        823,
+                        834
+                      ],
+                      [
+                        827,
+                        838
+                      ],
+                      [
+                        832,
+                        841
+                      ],
+                      [
+                        837,
+                        844
+                      ],
+                      [
+                        843,
+                        847
+                      ],
+                      [
+                        848,
+                        849
+                      ],
+                      [
+                        854,
+                        852
+                      ],
+                      [
+                        860,
+                        854
+                      ],
+                      [
+                        867,
+                        855
+                      ],
+                      [
+                        873,
+                        856
+                      ],
+                      [
+                        880,
+                        857
+                      ],
+                      [
+                        886,
+                        858
+                      ],
+                      [
+                        893,
+                        858
+                      ],
+                      [
+                        900,
+                        858
+                      ],
+                      [
+                        907,
+                        857
+                      ],
+                      [
+                        913,
+                        856
+                      ],
+                      [
+                        920,
+                        855
+                      ],
+                      [
+                        926,
+                        854
+                      ],
+                      [
+                        933,
+                        852
+                      ],
+                      [
+                        939,
+                        849
+                      ],
+                      [
+                        945,
+                        847
+                      ],
+                      [
+                        951,
+                        844
+                      ],
+                      [
+                        956,
+                        841
+                      ],
+                      [
+                        961,
+                        838
+                      ],
+                      [
+                        966,
+                        834
+                      ],
+                      [
+                        971,
+                        830
+                      ],
+                      [
+                        975,
+                        826
+                      ],
+                      [
+                        978,
+                        822
+                      ],
+                      [
+                        982,
+                        818
+                      ],
+                      [
+                        985,
+                        813
+                      ],
+                      [
+                        987,
+                        808
+                      ],
+                      [
+                        990,
+                        804
+                      ],
+                      [
+                        991,
+                        799
+                      ],
+                      [
+                        993,
+                        794
+                      ],
+                      [
+                        994,
+                        789
+                      ],
+                      [
+                        994,
+                        785
+                      ],
+                      [
+                        994,
+                        780
+                      ],
+                      [
+                        994,
+                        775
+                      ],
+                      [
+                        993,
+                        770
+                      ],
+                      [
+                        990,
+                        756
+                      ],
+                      [
+                        989,
+                        752
+                      ],
+                      [
+                        988,
+                        747
+                      ],
+                      [
+                        986,
+                        743
+                      ],
+                      [
+                        983,
+                        739
+                      ],
+                      [
+                        981,
+                        735
+                      ],
+                      [
+                        978,
+                        731
+                      ],
+                      [
+                        975,
+                        727
+                      ],
+                      [
+                        971,
+                        724
+                      ],
+                      [
+                        967,
+                        720
+                      ],
+                      [
+                        963,
+                        717
+                      ],
+                      [
+                        959,
+                        714
+                      ],
+                      [
+                        954,
+                        712
+                      ],
+                      [
+                        949,
+                        709
+                      ],
+                      [
+                        944,
+                        707
+                      ],
+                      [
+                        939,
+                        705
+                      ],
+                      [
+                        934,
+                        703
+                      ],
+                      [
+                        929,
+                        702
+                      ],
+                      [
+                        923,
+                        701
+                      ],
+                      [
+                        917,
+                        700
+                      ],
+                      [
+                        912,
+                        699
+                      ],
+                      [
+                        906,
+                        699
+                      ],
+                      [
+                        900,
+                        698
+                      ],
+                      [
+                        894,
+                        698
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "level": "yellow",
+                  "polygon": [
+                    [
+                      [
+                        895,
+                        659
+                      ],
+                      [
+                        891,
+                        659
+                      ],
+                      [
+                        885,
+                        659
+                      ],
+                      [
+                        882,
+                        660
+                      ],
+                      [
+                        876,
+                        660
+                      ],
+                      [
+                        872,
+                        661
+                      ],
+                      [
+                        867,
+                        662
+                      ],
+                      [
+                        863,
+                        662
+                      ],
+                      [
+                        858,
+                        663
+                      ],
+                      [
+                        854,
+                        664
+                      ],
+                      [
+                        848,
+                        665
+                      ],
+                      [
+                        845,
+                        666
+                      ],
+                      [
+                        840,
+                        668
+                      ],
+                      [
+                        836,
+                        669
+                      ],
+                      [
+                        831,
+                        671
+                      ],
+                      [
+                        827,
+                        672
+                      ],
+                      [
+                        822,
+                        674
+                      ],
+                      [
+                        819,
+                        676
+                      ],
+                      [
+                        814,
+                        678
+                      ],
+                      [
+                        811,
+                        680
+                      ],
+                      [
+                        806,
+                        682
+                      ],
+                      [
+                        803,
+                        684
+                      ],
+                      [
+                        798,
+                        687
+                      ],
+                      [
+                        795,
+                        689
+                      ],
+                      [
+                        791,
+                        691
+                      ],
+                      [
+                        788,
+                        693
+                      ],
+                      [
+                        784,
+                        697
+                      ],
+                      [
+                        781,
+                        699
+                      ],
+                      [
+                        777,
+                        702
+                      ],
+                      [
+                        774,
+                        704
+                      ],
+                      [
+                        771,
+                        708
+                      ],
+                      [
+                        768,
+                        710
+                      ],
+                      [
+                        765,
+                        714
+                      ],
+                      [
+                        762,
+                        717
+                      ],
+                      [
+                        759,
+                        720
+                      ],
+                      [
+                        757,
+                        723
+                      ],
+                      [
+                        754,
+                        727
+                      ],
+                      [
+                        753,
+                        730
+                      ],
+                      [
+                        750,
+                        734
+                      ],
+                      [
+                        748,
+                        737
+                      ],
+                      [
+                        746,
+                        741
+                      ],
+                      [
+                        745,
+                        744
+                      ],
+                      [
+                        743,
+                        749
+                      ],
+                      [
+                        742,
+                        751
+                      ],
+                      [
+                        740,
+                        756
+                      ],
+                      [
+                        739,
+                        759
+                      ],
+                      [
+                        738,
+                        764
+                      ],
+                      [
+                        738,
+                        767
+                      ],
+                      [
+                        737,
+                        771
+                      ],
+                      [
+                        737,
+                        775
+                      ],
+                      [
+                        736,
+                        779
+                      ],
+                      [
+                        736,
+                        780
+                      ],
+                      [
+                        736,
+                        795
+                      ],
+                      [
+                        736,
+                        797
+                      ],
+                      [
+                        736,
+                        802
+                      ],
+                      [
+                        736,
+                        805
+                      ],
+                      [
+                        736,
+                        810
+                      ],
+                      [
+                        737,
+                        814
+                      ],
+                      [
+                        738,
+                        818
+                      ],
+                      [
+                        739,
+                        822
+                      ],
+                      [
+                        740,
+                        827
+                      ],
+                      [
+                        741,
+                        830
+                      ],
+                      [
+                        743,
+                        834
+                      ],
+                      [
+                        744,
+                        838
+                      ],
+                      [
+                        746,
+                        842
+                      ],
+                      [
+                        748,
+                        845
+                      ],
+                      [
+                        751,
+                        850
+                      ],
+                      [
+                        753,
+                        853
+                      ],
+                      [
+                        756,
+                        857
+                      ],
+                      [
+                        758,
+                        860
+                      ],
+                      [
+                        762,
+                        864
+                      ],
+                      [
+                        764,
+                        867
+                      ],
+                      [
+                        768,
+                        871
+                      ],
+                      [
+                        771,
+                        874
+                      ],
+                      [
+                        775,
+                        878
+                      ],
+                      [
+                        779,
+                        880
+                      ],
+                      [
+                        783,
+                        884
+                      ],
+                      [
+                        787,
+                        886
+                      ],
+                      [
+                        792,
+                        890
+                      ],
+                      [
+                        795,
+                        892
+                      ],
+                      [
+                        801,
+                        895
+                      ],
+                      [
+                        805,
+                        897
+                      ],
+                      [
+                        810,
+                        899
+                      ],
+                      [
+                        814,
+                        901
+                      ],
+                      [
+                        820,
+                        904
+                      ],
+                      [
+                        825,
+                        905
+                      ],
+                      [
+                        831,
+                        907
+                      ],
+                      [
+                        835,
+                        908
+                      ],
+                      [
+                        842,
+                        910
+                      ],
+                      [
+                        846,
+                        911
+                      ],
+                      [
+                        853,
+                        913
+                      ],
+                      [
+                        857,
+                        913
+                      ],
+                      [
+                        864,
+                        914
+                      ],
+                      [
+                        869,
+                        915
+                      ],
+                      [
+                        876,
+                        915
+                      ],
+                      [
+                        881,
+                        916
+                      ],
+                      [
+                        888,
+                        916
+                      ],
+                      [
+                        892,
+                        916
+                      ],
+                      [
+                        899,
+                        916
+                      ],
+                      [
+                        904,
+                        915
+                      ],
+                      [
+                        911,
+                        915
+                      ],
+                      [
+                        916,
+                        914
+                      ],
+                      [
+                        923,
+                        913
+                      ],
+                      [
+                        927,
+                        913
+                      ],
+                      [
+                        934,
+                        911
+                      ],
+                      [
+                        939,
+                        910
+                      ],
+                      [
+                        946,
+                        908
+                      ],
+                      [
+                        950,
+                        907
+                      ],
+                      [
+                        957,
+                        905
+                      ],
+                      [
+                        961,
+                        904
+                      ],
+                      [
+                        967,
+                        901
+                      ],
+                      [
+                        971,
+                        899
+                      ],
+                      [
+                        977,
+                        897
+                      ],
+                      [
+                        981,
+                        895
+                      ],
+                      [
+                        987,
+                        892
+                      ],
+                      [
+                        991,
+                        890
+                      ],
+                      [
+                        997,
+                        886
+                      ],
+                      [
+                        1000,
+                        884
+                      ],
+                      [
+                        1005,
+                        880
+                      ],
+                      [
+                        1009,
+                        878
+                      ],
+                      [
+                        1013,
+                        874
+                      ],
+                      [
+                        1017,
+                        871
+                      ],
+                      [
+                        1021,
+                        867
+                      ],
+                      [
+                        1024,
+                        865
+                      ],
+                      [
+                        1028,
+                        860
+                      ],
+                      [
+                        1030,
+                        857
+                      ],
+                      [
+                        1034,
+                        853
+                      ],
+                      [
+                        1036,
+                        850
+                      ],
+                      [
+                        1040,
+                        845
+                      ],
+                      [
+                        1042,
+                        842
+                      ],
+                      [
+                        1044,
+                        838
+                      ],
+                      [
+                        1046,
+                        835
+                      ],
+                      [
+                        1048,
+                        830
+                      ],
+                      [
+                        1050,
+                        827
+                      ],
+                      [
+                        1052,
+                        822
+                      ],
+                      [
+                        1053,
+                        819
+                      ],
+                      [
+                        1054,
+                        814
+                      ],
+                      [
+                        1055,
+                        810
+                      ],
+                      [
+                        1056,
+                        806
+                      ],
+                      [
+                        1057,
+                        802
+                      ],
+                      [
+                        1058,
+                        797
+                      ],
+                      [
+                        1058,
+                        794
+                      ],
+                      [
+                        1058,
+                        789
+                      ],
+                      [
+                        1058,
+                        786
+                      ],
+                      [
+                        1058,
+                        781
+                      ],
+                      [
+                        1057,
+                        778
+                      ],
+                      [
+                        1057,
+                        773
+                      ],
+                      [
+                        1056,
+                        770
+                      ],
+                      [
+                        1055,
+                        766
+                      ],
+                      [
+                        1055,
+                        765
+                      ],
+                      [
+                        1052,
+                        751
+                      ],
+                      [
+                        1051,
+                        749
+                      ],
+                      [
+                        1050,
+                        744
+                      ],
+                      [
+                        1049,
+                        741
+                      ],
+                      [
+                        1047,
+                        737
+                      ],
+                      [
+                        1046,
+                        734
+                      ],
+                      [
+                        1043,
+                        730
+                      ],
+                      [
+                        1042,
+                        727
+                      ],
+                      [
+                        1040,
+                        723
+                      ],
+                      [
+                        1038,
+                        721
+                      ],
+                      [
+                        1035,
+                        717
+                      ],
+                      [
+                        1033,
+                        714
+                      ],
+                      [
+                        1030,
+                        710
+                      ],
+                      [
+                        1028,
+                        708
+                      ],
+                      [
+                        1025,
+                        705
+                      ],
+                      [
+                        1022,
+                        702
+                      ],
+                      [
+                        1019,
+                        699
+                      ],
+                      [
+                        1016,
+                        697
+                      ],
+                      [
+                        1012,
+                        694
+                      ],
+                      [
+                        1010,
+                        692
+                      ],
+                      [
+                        1006,
+                        689
+                      ],
+                      [
+                        1003,
+                        687
+                      ],
+                      [
+                        999,
+                        684
+                      ],
+                      [
+                        996,
+                        682
+                      ],
+                      [
+                        991,
+                        680
+                      ],
+                      [
+                        988,
+                        678
+                      ],
+                      [
+                        983,
+                        676
+                      ],
+                      [
+                        980,
+                        674
+                      ],
+                      [
+                        975,
+                        672
+                      ],
+                      [
+                        972,
+                        671
+                      ],
+                      [
+                        967,
+                        669
+                      ],
+                      [
+                        964,
+                        668
+                      ],
+                      [
+                        958,
+                        666
+                      ],
+                      [
+                        955,
+                        666
+                      ],
+                      [
+                        950,
+                        664
+                      ],
+                      [
+                        946,
+                        663
+                      ],
+                      [
+                        941,
+                        662
+                      ],
+                      [
+                        937,
+                        662
+                      ],
+                      [
+                        932,
+                        661
+                      ],
+                      [
+                        928,
+                        660
+                      ],
+                      [
+                        923,
+                        660
+                      ],
+                      [
+                        919,
+                        659
+                      ],
+                      [
+                        913,
+                        659
+                      ],
+                      [
+                        910,
+                        659
+                      ],
+                      [
+                        904,
+                        659
+                      ],
+                      [
+                        900,
+                        659
+                      ],
+                      [
+                        895,
+                        659
+                      ]
+                    ]
+                  ]
+                }
+              ],
+              "risk": {
+                "status": "intrusion_detected",
+                "level": "red",
+                "person_ids": [
+                  5
+                ],
+                "assessment": "geo3d_pendulum"
+              },
+              "signals": [],
+              "unassessed_person_ids": []
+            },
+            "depth": {
+              "prumo_m": 0.594,
+              "escala_m": -0.336,
+              "final_m": 0.594,
+              "peso_escala": 0.0,
+              "erro_h_m": 0.1,
+              "prumo_ok": false,
+              "largura_px": 80.0,
+              "metodo": "geo3d_pendulum"
+            }
+          },
+          "received_at": "2026-11-29T20:02:30.579664Z"
+        },
+        "stale": true,
+        "run_finished": true
+      },
+      "alerts": [
+        {
+          "run_id": "7b10cb8a-255a-48fd-9c8d-629e9caddac7",
+          "event": {
+            "frame_id": 423,
+            "timestamp_ms": 14100,
+            "person_ids": [
+              5
+            ],
+            "level": "red",
+            "assessment": "geo3d_pendulum",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 200.0,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 0.65,
+            "load_moving": true,
+            "unassessed_people": 0,
+            "signals": [],
+            "clip": "alerta_01_t14.1s.mp4"
+          },
+          "event_id": "ba38ffed-2b7b-44d9-829a-2f71c6caf057",
+          "received_at": "2026-11-29T20:01:37.734555Z"
+        },
+        {
+          "run_id": "7b10cb8a-255a-48fd-9c8d-629e9caddac7",
+          "event": {
+            "frame_id": 519,
+            "timestamp_ms": 17300,
+            "person_ids": [
+              12
+            ],
+            "level": "red",
+            "assessment": "geo3d_pendulum",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 199.7,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 0.62,
+            "load_moving": false,
+            "unassessed_people": 0,
+            "signals": [
+              "people_grouped"
+            ],
+            "clip": "alerta_02_t17.3s.mp4"
+          },
+          "event_id": "fd9880ac-68e3-4148-a54b-2ad5b74050fd",
+          "received_at": "2026-11-29T20:01:47.607096Z"
+        },
+        {
+          "run_id": "7b10cb8a-255a-48fd-9c8d-629e9caddac7",
+          "event": {
+            "frame_id": 877,
+            "timestamp_ms": 29233,
+            "person_ids": [
+              5
+            ],
+            "level": "red",
+            "assessment": "geo3d_pendulum",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 214.8,
+              "source": "homography_local_scale"
+            },
+            "swing_radius_m": 0.59,
+            "load_moving": false,
+            "unassessed_people": 0,
+            "signals": [],
+            "clip": "alerta_03_t29.2s.mp4"
+          },
+          "event_id": "0c58ae2b-8834-4be0-8113-b82700131b64",
+          "received_at": "2026-11-29T20:02:22.440677Z"
+        }
+      ],
+      "metrics": {
+        "run_id": "7b10cb8a-255a-48fd-9c8d-629e9caddac7",
+        "metrics": {
+          "video": "sintetico(1).mp4",
+          "frames": 960,
+          "alertas_criticos": 3,
+          "fps_medio": 11.0,
+          "pct_indeterminado": 0.0,
+          "pct_aproximado": 0.0,
+          "angulo_max_observado_deg": 11.2,
+          "cobertura_balanco_pct": 100.0,
+          "escala_px_por_m": 120.1,
+          "escala_fonte": "homography_local_scale",
+          "modelo": "yolo26n.pt",
+          "imgsz": 928,
+          "largura_carga_m": 0.6,
+          "video_processado": null,
+          "profundidade": {
+            "metodo": "prumo+escala",
+            "pct_fusao_escala": 0.3,
+            "pct_prumo_congelado": 70.6,
+            "pct_escala_descartada": 87.8,
+            "erro_altura_admitido_m": 0.1,
+            "erro_altura_medio_m": 0.1
+          }
+        },
+        "received_at": "2026-11-29T20:02:30.594121Z"
+      },
+      "clip_checks": [
+        {
+          "event_id": "ba38ffed-2b7b-44d9-829a-2f71c6caf057",
+          "bytes": 3615631,
+          "sha256": "a831b7651ab14809c6b646a531a2b4164d158157920c2082b1d42161f734b864"
+        },
+        {
+          "event_id": "fd9880ac-68e3-4148-a54b-2ad5b74050fd",
+          "bytes": 2492278,
+          "sha256": "ba523d50c10fa1db7026fb2975cd875562f4f4d51ecf73d969dcde0f44137599"
+        },
+        {
+          "event_id": "0c58ae2b-8834-4be0-8113-b82700131b64",
+          "bytes": 3134908,
+          "sha256": "3dded4ec79a2989e1395cfde8e694badd4f1bd47b885f0a785760158736b7daf"
+        }
+      ]
+    },
+    {
+      "run": {
+        "camera_id": "smoke-stub",
+        "source_mode": "simulation",
+        "run_id": "c807d2eb-eceb-406c-bc2e-86ad5e017edd",
+        "created_at": "2026-11-29T20:01:49.824089Z",
+        "finished_at": "2026-11-29T20:01:51.509608Z"
+      },
+      "status": {
+        "run": {
+          "camera_id": "smoke-stub",
+          "source_mode": "simulation",
+          "run_id": "c807d2eb-eceb-406c-bc2e-86ad5e017edd",
+          "created_at": "2026-11-29T20:01:49.824089Z",
+          "finished_at": "2026-11-29T20:01:51.509608Z"
+        },
+        "state": "finished",
+        "latest_frame_id": 37,
+        "last_telemetry_at": "2026-11-29T20:01:51.497605Z",
+        "telemetry_age_s": 56.56300000002375,
+        "stale_after_s": 5.0,
+        "alerts_count": 1,
+        "metrics_available": true
+      },
+      "telemetry/latest": {
+        "telemetry": {
+          "run_id": "c807d2eb-eceb-406c-bc2e-86ad5e017edd",
+          "frame": {
+            "frame_id": 37,
+            "timestamp_ms": 1233,
+            "vision": {
+              "load": {
+                "bbox": [
+                  342,
+                  285,
+                  393,
+                  355
+                ],
+                "status": "tracking",
+                "velocity_px_s": [
+                  0.5,
+                  -1.3
+                ]
+              },
+              "hook": {
+                "point": [
+                  363,
+                  213
+                ],
+                "status": "tracking"
+              },
+              "people": [
+                {
+                  "id": 3,
+                  "bbox": [
+                    358,
+                    284,
+                    378,
+                    372
+                  ],
+                  "foot_point": [
+                    368,
+                    372
+                  ]
+                }
+              ]
+            },
+            "risk": {
+              "scale": {
+                "person_height_px": 88.0,
+                "source": "homography_human_scale"
+              },
+              "zones": [
+                {
+                  "level": "red",
+                  "polygon": [
+                    [
+                      [
+                        391,
+                        369
+                      ],
+                      [
+                        391,
+                        368
+                      ],
+                      [
+                        391,
+                        366
+                      ],
+                      [
+                        390,
+                        365
+                      ],
+                      [
+                        390,
+                        364
+                      ],
+                      [
+                        389,
+                        363
+                      ],
+                      [
+                        388,
+                        362
+                      ],
+                      [
+                        388,
+                        360
+                      ],
+                      [
+                        387,
+                        359
+                      ],
+                      [
+                        386,
+                        358
+                      ],
+                      [
+                        385,
+                        358
+                      ],
+                      [
+                        384,
+                        357
+                      ],
+                      [
+                        383,
+                        356
+                      ],
+                      [
+                        381,
+                        355
+                      ],
+                      [
+                        380,
+                        355
+                      ],
+                      [
+                        379,
+                        354
+                      ],
+                      [
+                        377,
+                        354
+                      ],
+                      [
+                        376,
+                        353
+                      ],
+                      [
+                        374,
+                        353
+                      ],
+                      [
+                        373,
+                        353
+                      ],
+                      [
+                        371,
+                        352
+                      ],
+                      [
+                        369,
+                        352
+                      ],
+                      [
+                        368,
+                        352
+                      ],
+                      [
+                        366,
+                        352
+                      ],
+                      [
+                        364,
+                        352
+                      ],
+                      [
+                        363,
+                        353
+                      ],
+                      [
+                        361,
+                        353
+                      ],
+                      [
+                        359,
+                        353
+                      ],
+                      [
+                        358,
+                        354
+                      ],
+                      [
+                        356,
+                        354
+                      ],
+                      [
+                        354,
+                        355
+                      ],
+                      [
+                        353,
+                        355
+                      ],
+                      [
+                        351,
+                        356
+                      ],
+                      [
+                        350,
+                        357
+                      ],
+                      [
+                        348,
+                        358
+                      ],
+                      [
+                        347,
+                        358
+                      ],
+                      [
+                        346,
+                        359
+                      ],
+                      [
+                        344,
+                        360
+                      ],
+                      [
+                        343,
+                        362
+                      ],
+                      [
+                        342,
+                        363
+                      ],
+                      [
+                        341,
+                        364
+                      ],
+                      [
+                        340,
+                        365
+                      ],
+                      [
+                        339,
+                        366
+                      ],
+                      [
+                        338,
+                        368
+                      ],
+                      [
+                        337,
+                        369
+                      ],
+                      [
+                        337,
+                        370
+                      ],
+                      [
+                        336,
+                        372
+                      ],
+                      [
+                        336,
+                        373
+                      ],
+                      [
+                        336,
+                        374
+                      ],
+                      [
+                        336,
+                        376
+                      ],
+                      [
+                        336,
+                        377
+                      ],
+                      [
+                        336,
+                        378
+                      ],
+                      [
+                        336,
+                        380
+                      ],
+                      [
+                        336,
+                        381
+                      ],
+                      [
+                        337,
+                        382
+                      ],
+                      [
+                        337,
+                        384
+                      ],
+                      [
+                        338,
+                        385
+                      ],
+                      [
+                        339,
+                        386
+                      ],
+                      [
+                        340,
+                        387
+                      ],
+                      [
+                        341,
+                        388
+                      ],
+                      [
+                        342,
+                        389
+                      ],
+                      [
+                        343,
+                        390
+                      ],
+                      [
+                        345,
+                        391
+                      ],
+                      [
+                        346,
+                        392
+                      ],
+                      [
+                        348,
+                        392
+                      ],
+                      [
+                        350,
+                        393
+                      ],
+                      [
+                        351,
+                        393
+                      ],
+                      [
+                        353,
+                        394
+                      ],
+                      [
+                        355,
+                        394
+                      ],
+                      [
+                        357,
+                        394
+                      ],
+                      [
+                        359,
+                        394
+                      ],
+                      [
+                        361,
+                        394
+                      ],
+                      [
+                        363,
+                        394
+                      ],
+                      [
+                        365,
+                        394
+                      ],
+                      [
+                        367,
+                        393
+                      ],
+                      [
+                        369,
+                        393
+                      ],
+                      [
+                        370,
+                        392
+                      ],
+                      [
+                        372,
+                        392
+                      ],
+                      [
+                        374,
+                        391
+                      ],
+                      [
+                        376,
+                        390
+                      ],
+                      [
+                        378,
+                        389
+                      ],
+                      [
+                        379,
+                        388
+                      ],
+                      [
+                        381,
+                        387
+                      ],
+                      [
+                        382,
+                        386
+                      ],
+                      [
+                        383,
+                        385
+                      ],
+                      [
+                        385,
+                        384
+                      ],
+                      [
+                        386,
+                        382
+                      ],
+                      [
+                        387,
+                        381
+                      ],
+                      [
+                        388,
+                        380
+                      ],
+                      [
+                        389,
+                        378
+                      ],
+                      [
+                        389,
+                        377
+                      ],
+                      [
+                        390,
+                        376
+                      ],
+                      [
+                        390,
+                        374
+                      ],
+                      [
+                        391,
+                        373
+                      ],
+                      [
+                        391,
+                        372
+                      ],
+                      [
+                        391,
+                        370
+                      ],
+                      [
+                        391,
+                        369
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "level": "yellow",
+                  "polygon": [
+                    [
+                      [
+                        404,
+                        368
+                      ],
+                      [
+                        404,
+                        367
+                      ],
+                      [
+                        404,
+                        366
+                      ],
+                      [
+                        404,
+                        365
+                      ],
+                      [
+                        404,
+                        364
+                      ],
+                      [
+                        404,
+                        363
+                      ],
+                      [
+                        403,
+                        362
+                      ],
+                      [
+                        403,
+                        362
+                      ],
+                      [
+                        402,
+                        360
+                      ],
+                      [
+                        402,
+                        360
+                      ],
+                      [
+                        401,
+                        359
+                      ],
+                      [
+                        401,
+                        358
+                      ],
+                      [
+                        400,
+                        357
+                      ],
+                      [
+                        400,
+                        357
+                      ],
+                      [
+                        399,
+                        356
+                      ],
+                      [
+                        399,
+                        355
+                      ],
+                      [
+                        398,
+                        354
+                      ],
+                      [
+                        397,
+                        354
+                      ],
+                      [
+                        396,
+                        353
+                      ],
+                      [
+                        396,
+                        352
+                      ],
+                      [
+                        395,
+                        351
+                      ],
+                      [
+                        394,
+                        351
+                      ],
+                      [
+                        393,
+                        350
+                      ],
+                      [
+                        393,
+                        350
+                      ],
+                      [
+                        392,
+                        349
+                      ],
+                      [
+                        391,
+                        349
+                      ],
+                      [
+                        390,
+                        348
+                      ],
+                      [
+                        389,
+                        348
+                      ],
+                      [
+                        388,
+                        347
+                      ],
+                      [
+                        387,
+                        347
+                      ],
+                      [
+                        386,
+                        346
+                      ],
+                      [
+                        385,
+                        346
+                      ],
+                      [
+                        384,
+                        346
+                      ],
+                      [
+                        383,
+                        345
+                      ],
+                      [
+                        381,
+                        345
+                      ],
+                      [
+                        381,
+                        345
+                      ],
+                      [
+                        379,
+                        345
+                      ],
+                      [
+                        379,
+                        344
+                      ],
+                      [
+                        377,
+                        344
+                      ],
+                      [
+                        376,
+                        344
+                      ],
+                      [
+                        375,
+                        344
+                      ],
+                      [
+                        374,
+                        344
+                      ],
+                      [
+                        372,
+                        344
+                      ],
+                      [
+                        372,
+                        344
+                      ],
+                      [
+                        370,
+                        344
+                      ],
+                      [
+                        369,
+                        344
+                      ],
+                      [
+                        368,
+                        344
+                      ],
+                      [
+                        367,
+                        344
+                      ],
+                      [
+                        365,
+                        344
+                      ],
+                      [
+                        364,
+                        344
+                      ],
+                      [
+                        363,
+                        344
+                      ],
+                      [
+                        362,
+                        344
+                      ],
+                      [
+                        360,
+                        344
+                      ],
+                      [
+                        359,
+                        345
+                      ],
+                      [
+                        358,
+                        345
+                      ],
+                      [
+                        357,
+                        345
+                      ],
+                      [
+                        355,
+                        345
+                      ],
+                      [
+                        355,
+                        346
+                      ],
+                      [
+                        353,
+                        346
+                      ],
+                      [
+                        352,
+                        346
+                      ],
+                      [
+                        351,
+                        347
+                      ],
+                      [
+                        350,
+                        347
+                      ],
+                      [
+                        348,
+                        348
+                      ],
+                      [
+                        348,
+                        348
+                      ],
+                      [
+                        346,
+                        349
+                      ],
+                      [
+                        345,
+                        349
+                      ],
+                      [
+                        344,
+                        350
+                      ],
+                      [
+                        343,
+                        350
+                      ],
+                      [
+                        342,
+                        351
+                      ],
+                      [
+                        341,
+                        351
+                      ],
+                      [
+                        340,
+                        352
+                      ],
+                      [
+                        339,
+                        353
+                      ],
+                      [
+                        337,
+                        354
+                      ],
+                      [
+                        337,
+                        354
+                      ],
+                      [
+                        336,
+                        355
+                      ],
+                      [
+                        335,
+                        356
+                      ],
+                      [
+                        334,
+                        357
+                      ],
+                      [
+                        333,
+                        357
+                      ],
+                      [
+                        332,
+                        358
+                      ],
+                      [
+                        331,
+                        359
+                      ],
+                      [
+                        330,
+                        360
+                      ],
+                      [
+                        330,
+                        360
+                      ],
+                      [
+                        329,
+                        362
+                      ],
+                      [
+                        328,
+                        362
+                      ],
+                      [
+                        327,
+                        363
+                      ],
+                      [
+                        327,
+                        364
+                      ],
+                      [
+                        326,
+                        365
+                      ],
+                      [
+                        325,
+                        366
+                      ],
+                      [
+                        325,
+                        367
+                      ],
+                      [
+                        324,
+                        368
+                      ],
+                      [
+                        324,
+                        369
+                      ],
+                      [
+                        323,
+                        370
+                      ],
+                      [
+                        323,
+                        371
+                      ],
+                      [
+                        323,
+                        372
+                      ],
+                      [
+                        322,
+                        373
+                      ],
+                      [
+                        322,
+                        374
+                      ],
+                      [
+                        322,
+                        375
+                      ],
+                      [
+                        322,
+                        376
+                      ],
+                      [
+                        321,
+                        377
+                      ],
+                      [
+                        321,
+                        378
+                      ],
+                      [
+                        321,
+                        379
+                      ],
+                      [
+                        321,
+                        380
+                      ],
+                      [
+                        321,
+                        382
+                      ],
+                      [
+                        321,
+                        382
+                      ],
+                      [
+                        321,
+                        384
+                      ],
+                      [
+                        321,
+                        384
+                      ],
+                      [
+                        322,
+                        386
+                      ],
+                      [
+                        322,
+                        386
+                      ],
+                      [
+                        322,
+                        388
+                      ],
+                      [
+                        323,
+                        388
+                      ],
+                      [
+                        323,
+                        390
+                      ],
+                      [
+                        323,
+                        390
+                      ],
+                      [
+                        324,
+                        392
+                      ],
+                      [
+                        325,
+                        392
+                      ],
+                      [
+                        325,
+                        393
+                      ],
+                      [
+                        326,
+                        394
+                      ],
+                      [
+                        327,
+                        395
+                      ],
+                      [
+                        327,
+                        396
+                      ],
+                      [
+                        328,
+                        397
+                      ],
+                      [
+                        329,
+                        397
+                      ],
+                      [
+                        330,
+                        398
+                      ],
+                      [
+                        331,
+                        399
+                      ],
+                      [
+                        332,
+                        400
+                      ],
+                      [
+                        333,
+                        400
+                      ],
+                      [
+                        334,
+                        401
+                      ],
+                      [
+                        335,
+                        402
+                      ],
+                      [
+                        336,
+                        402
+                      ],
+                      [
+                        337,
+                        403
+                      ],
+                      [
+                        339,
+                        404
+                      ],
+                      [
+                        340,
+                        404
+                      ],
+                      [
+                        341,
+                        404
+                      ],
+                      [
+                        342,
+                        405
+                      ],
+                      [
+                        344,
+                        405
+                      ],
+                      [
+                        345,
+                        405
+                      ],
+                      [
+                        347,
+                        406
+                      ],
+                      [
+                        348,
+                        406
+                      ],
+                      [
+                        350,
+                        406
+                      ],
+                      [
+                        351,
+                        406
+                      ],
+                      [
+                        353,
+                        407
+                      ],
+                      [
+                        354,
+                        407
+                      ],
+                      [
+                        356,
+                        407
+                      ],
+                      [
+                        357,
+                        407
+                      ],
+                      [
+                        359,
+                        407
+                      ],
+                      [
+                        360,
+                        407
+                      ],
+                      [
+                        362,
+                        406
+                      ],
+                      [
+                        363,
+                        406
+                      ],
+                      [
+                        365,
+                        406
+                      ],
+                      [
+                        366,
+                        406
+                      ],
+                      [
+                        368,
+                        405
+                      ],
+                      [
+                        369,
+                        405
+                      ],
+                      [
+                        371,
+                        405
+                      ],
+                      [
+                        372,
+                        404
+                      ],
+                      [
+                        374,
+                        404
+                      ],
+                      [
+                        375,
+                        404
+                      ],
+                      [
+                        377,
+                        403
+                      ],
+                      [
+                        378,
+                        402
+                      ],
+                      [
+                        379,
+                        402
+                      ],
+                      [
+                        380,
+                        401
+                      ],
+                      [
+                        382,
+                        400
+                      ],
+                      [
+                        383,
+                        400
+                      ],
+                      [
+                        385,
+                        399
+                      ],
+                      [
+                        386,
+                        398
+                      ],
+                      [
+                        387,
+                        397
+                      ],
+                      [
+                        388,
+                        397
+                      ],
+                      [
+                        390,
+                        396
+                      ],
+                      [
+                        390,
+                        395
+                      ],
+                      [
+                        392,
+                        394
+                      ],
+                      [
+                        392,
+                        393
+                      ],
+                      [
+                        394,
+                        392
+                      ],
+                      [
+                        394,
+                        392
+                      ],
+                      [
+                        396,
+                        390
+                      ],
+                      [
+                        396,
+                        390
+                      ],
+                      [
+                        397,
+                        388
+                      ],
+                      [
+                        398,
+                        388
+                      ],
+                      [
+                        399,
+                        386
+                      ],
+                      [
+                        399,
+                        386
+                      ],
+                      [
+                        400,
+                        384
+                      ],
+                      [
+                        401,
+                        384
+                      ],
+                      [
+                        401,
+                        382
+                      ],
+                      [
+                        402,
+                        382
+                      ],
+                      [
+                        402,
+                        380
+                      ],
+                      [
+                        403,
+                        379
+                      ],
+                      [
+                        403,
+                        378
+                      ],
+                      [
+                        403,
+                        377
+                      ],
+                      [
+                        404,
+                        376
+                      ],
+                      [
+                        404,
+                        375
+                      ],
+                      [
+                        404,
+                        374
+                      ],
+                      [
+                        404,
+                        373
+                      ],
+                      [
+                        404,
+                        372
+                      ],
+                      [
+                        404,
+                        371
+                      ],
+                      [
+                        405,
+                        370
+                      ],
+                      [
+                        405,
+                        369
+                      ],
+                      [
+                        404,
+                        368
+                      ]
+                    ]
+                  ]
+                }
+              ],
+              "risk": {
+                "status": "intrusion_detected",
+                "level": "red",
+                "person_ids": [
+                  3
+                ],
+                "assessment": "homography_2d"
+              },
+              "signals": [],
+              "unassessed_person_ids": []
+            },
+            "depth": {
+              "prumo_m": null,
+              "escala_m": null,
+              "final_m": 0.75,
+              "peso_escala": 0.0,
+              "erro_h_m": 0.1,
+              "prumo_ok": true,
+              "largura_px": 51.2,
+              "metodo": "homography_2d"
+            }
+          },
+          "received_at": "2026-11-29T20:01:51.497605Z"
+        },
+        "stale": true,
+        "run_finished": true
+      },
+      "alerts": [
+        {
+          "run_id": "c807d2eb-eceb-406c-bc2e-86ad5e017edd",
+          "event": {
+            "frame_id": 30,
+            "timestamp_ms": 1000,
+            "person_ids": [
+              3
+            ],
+            "level": "red",
+            "assessment": "homography_2d",
+            "approximate": false,
+            "scale": {
+              "person_height_px": 88.0,
+              "source": "homography_human_scale"
+            },
+            "swing_radius_m": 0.52,
+            "load_moving": false,
+            "unassessed_people": 0,
+            "signals": [],
+            "clip": "alerta_01_t1.0s.mp4"
+          },
+          "event_id": "b7a5c881-9c82-4edf-ba3e-2b2879e5fc5f",
+          "received_at": "2026-11-29T20:01:51.150526Z"
+        }
+      ],
+      "metrics": {
+        "run_id": "c807d2eb-eceb-406c-bc2e-86ad5e017edd",
+        "metrics": {
+          "video": "ine.mp4",
+          "frames": 38,
+          "alertas_criticos": 1,
+          "fps_medio": 25.0,
+          "pct_indeterminado": 0.0,
+          "pct_aproximado": 0.0,
+          "angulo_max_observado_deg": 4.6,
+          "cobertura_balanco_pct": 100.0,
+          "escala_px_por_m": 50.3,
+          "escala_fonte": "homography_human_scale",
+          "modelo": "yolo26n.pt",
+          "imgsz": 928,
+          "largura_carga_m": 1.5,
+          "video_processado": null,
+          "profundidade": {
+            "metodo": "sem_3d",
+            "pct_fusao_escala": 0.0,
+            "pct_prumo_congelado": 0.0,
+            "pct_escala_descartada": 0.0,
+            "erro_altura_admitido_m": 0.1,
+            "erro_altura_medio_m": 0.1
+          }
+        },
+        "received_at": "2026-11-29T20:01:51.507607Z"
+      },
+      "clip_checks": [
+        {
+          "event_id": "b7a5c881-9c82-4edf-ba3e-2b2879e5fc5f",
+          "bytes": 643576,
+          "sha256": "f540a77a7f16b06c2d65dfc62a1d19a5f53ebae1ebc5676817f0ef0a1bdcf17c"
+        }
+      ]
+    }
+  ]
+}

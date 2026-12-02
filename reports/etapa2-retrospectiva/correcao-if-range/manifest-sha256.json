@@ -1,0 +1,202 @@
+[
+  {
+    "path": "frontend/.env.example",
+    "bytes": 313,
+    "sha256": "4980bc958cbdce96073ea76e86822d844f156a29f355d360fb985e396674987a"
+  },
+  {
+    "path": "frontend/.gitignore",
+    "bytes": 55,
+    "sha256": "b4b15fbce16b21e3db4b282ef5ca9b822188c10b02f71c37d107d98aa303b36a"
+  },
+  {
+    "path": "frontend/app/api/vigia/alerts/route.ts",
+    "bytes": 459,
+    "sha256": "caa6235aeac82e26ee7a07ceb8820c4a18f54e77c8262679a4403bcc0b65f172"
+  },
+  {
+    "path": "frontend/app/api/vigia/clips/[eventId]/route.ts",
+    "bytes": 531,
+    "sha256": "76abf6c1425532d83df03640411cf6e27ff7559a1e476ddb80b5b3d782b032f2"
+  },
+  {
+    "path": "frontend/app/api/vigia/metrics/route.ts",
+    "bytes": 460,
+    "sha256": "83fdd590fe3fc1753644c1b641454606a07ade58992b524b1b9116c15ef28749"
+  },
+  {
+    "path": "frontend/app/api/vigia/runs/route.ts",
+    "bytes": 457,
+    "sha256": "56aacd880f72894ce23ff353279b77241177519a03ec505464fb4407c44164b5"
+  },
+  {
+    "path": "frontend/app/api/vigia/status/route.ts",
+    "bytes": 459,
+    "sha256": "a3c846edea449c00a12dc12b529a0ecee5350286e837908245a558b20ee4630f"
+  },
+  {
+    "path": "frontend/app/api/vigia/telemetry/route.ts",
+    "bytes": 462,
+    "sha256": "e51ce149e434d274a45428405b18a5da459af362363c99fa1cad55d2a2fafcec"
+  },
+  {
+    "path": "frontend/app/layout.tsx",
+    "bytes": 252,
+    "sha256": "38e9ae5dc6c42dc9bfa979e3d07ba80e24cfc1619d78d72a0555b6115579d4b7"
+  },
+  {
+    "path": "frontend/app/page.tsx",
+    "bytes": 276,
+    "sha256": "97d5f4b232c88980ae2f478fe1f0ff90f8d36eeb55afbfc7fbc591139676ddd2"
+  },
+  {
+    "path": "frontend/app/session-check.tsx",
+    "bytes": 546,
+    "sha256": "87532fdae45ae33a41cac28c81fcfab95027c04d598c1816a2b12ee31a367281"
+  },
+  {
+    "path": "frontend/lib/auth.ts",
+    "bytes": 3458,
+    "sha256": "84d271e1dee2d66eb68c4a7f2b8758944adccd1f0ed3786124f9b4e7bdcfad6c"
+  },
+  {
+    "path": "frontend/lib/clip.ts",
+    "bytes": 4068,
+    "sha256": "29df8fdd2dbda3cf11289807e06bac6d68da2b47510d47e82a8ce32ce157893e"
+  },
+  {
+    "path": "frontend/lib/contracts.ts",
+    "bytes": 3392,
+    "sha256": "bf00cfe53f2b284d09035faff68cc22da97826a8952b444c520802363de4da51"
+  },
+  {
+    "path": "frontend/lib/errors.ts",
+    "bytes": 683,
+    "sha256": "034e39511f25527eab87c9b91f7c411f0efde933c477f48a0a19075a54331db8"
+  },
+  {
+    "path": "frontend/lib/handlers.ts",
+    "bytes": 6131,
+    "sha256": "f35e0421c7da6f8c893ea9b9eb4829cb7eeb8461625fedb91f1766376e014835"
+  },
+  {
+    "path": "frontend/lib/upstream.ts",
+    "bytes": 5646,
+    "sha256": "5151600f96478dda7d268d90b7bf03a3e42241ed04d87a4e6515ac9c5d5ad46b"
+  },
+  {
+    "path": "frontend/next-env.d.ts",
+    "bytes": 288,
+    "sha256": "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b"
+  },
+  {
+    "path": "frontend/next.config.ts",
+    "bytes": 192,
+    "sha256": "d8287e22b98c6a8e3f72989bbe0c909d16ec5e709675d9fbf460921593351b55"
+  },
+  {
+    "path": "frontend/package-lock.json",
+    "bytes": 61900,
+    "sha256": "b331b11ef213d40b6ba22660e6e3c8148e5f2a5198c7488010ffbdec83b78cd2"
+  },
+  {
+    "path": "frontend/package.json",
+    "bytes": 625,
+    "sha256": "d20912a41a4a96d11dfca79e784f115cca89273061437cee152573e139f34d3c"
+  },
+  {
+    "path": "frontend/README.md",
+    "bytes": 10326,
+    "sha256": "50fc591fc86a4bfa826427b29b09ea2ab0fe1d05c13b0373e074821156bd47f1"
+  },
+  {
+    "path": "frontend/tests/http-integration.ts",
+    "bytes": 9421,
+    "sha256": "c09bd35b5af1a4dec81efeab1445e44e0be63c5d1e31a3012672ae5938db9124"
+  },
+  {
+    "path": "frontend/tests/security.test.ts",
+    "bytes": 20888,
+    "sha256": "0b4d34bdbe5a5b5b71b8603b51b6fe832b4894576ea8a943c2485ef2b2b5486f"
+  },
+  {
+    "path": "frontend/tsconfig.json",
+    "bytes": 700,
+    "sha256": "6d5d2c00de2d7f7548eeb79aaf0714fabecb6d8bf80df8791bd9d806640a9d5c"
+  },
+  {
+    "path": "reports/etapa2-retrospectiva/correcao-if-range/backend-tests.log",
+    "bytes": 644,
+    "sha256": "7814dd2c69788a03c559850d150211bb8c66da9025cd8a1b4e737a7392e80c80"
+  },
+  {
+    "path": "reports/etapa2-retrospectiva/correcao-if-range/before.json",
+    "bytes": 24117,
+    "sha256": "74bbd25d779bf4b7d24e91867fabd16cd392ca7768d9a313e9b657214b4d4ede"
+  },
+  {
+    "path": "reports/etapa2-retrospectiva/correcao-if-range/build.log",
+    "bytes": 813,
+    "sha256": "acf39be64585f60ad6520a0b33c8d7230174e85a44c40c41ce9209d841a4055c"
+  },
+  {
+    "path": "reports/etapa2-retrospectiva/correcao-if-range/http-integration.log",
+    "bytes": 114,
+    "sha256": "b852b8097c29dff4b4628b85afbbcf4add9d5271915eb5022f5a54debdd52325"
+  },
+  {
+    "path": "reports/etapa2-retrospectiva/correcao-if-range/http/http-integration.json",
+    "bytes": 3221,
+    "sha256": "d8b7e112cf22d0ff4add2f092030501f6eb7a688e251f12b0223fed46c7291e4"
+  },
+  {
+    "path": "reports/etapa2-retrospectiva/correcao-if-range/http/next-http.log",
+    "bytes": 153,
+    "sha256": "acaab19c95e5af9d5dcea3c1a2c9e2528976736058b2bd375726106ddb5d0fff"
+  },
+  {
+    "path": "reports/etapa2-retrospectiva/correcao-if-range/regression-before.log",
+    "bytes": 5338,
+    "sha256": "22a92f9dbe91c7e754d570b366b2b435131d174606f69991856c99c6878938f9"
+  },
+  {
+    "path": "reports/etapa2-retrospectiva/correcao-if-range/RESULTADO.md",
+    "bytes": 5350,
+    "sha256": "d48050ba1929b86eeee6caf44c5c0aa9e796abe64862841f35e545a237b68777"
+  },
+  {
+    "path": "reports/etapa2-retrospectiva/correcao-if-range/scope-check.json",
+    "bytes": 408,
+    "sha256": "a703145187cc204dd3ee11250e6e1ae3d10d43d163ddafb3f3e9aa5f515f3f5d"
+  },
+  {
+    "path": "reports/etapa2-retrospectiva/correcao-if-range/tests-after.log",
+    "bytes": 2488,
+    "sha256": "3c14f0cbc0651dc2f2ca36585a687d72b6c6612e0c2893fac6d1d9888fdff583"
+  },
+  {
+    "path": "reports/etapa2-retrospectiva/correcao-if-range/tests-final.log",
+    "bytes": 2828,
+    "sha256": "9334c3c3c7b73e3fd25daa561f07066d1e20586bb895b5d5d60843bc35c46a39"
+  },
+  {
+    "path": "reports/etapa2-retrospectiva/correcao-if-range/typecheck.log",
+    "bytes": 58,
+    "sha256": "eca248be76edf1d86b495d05a11705c68d45e78ce3ac262225af52c31b37a558"
+  },
+  {
+    "path": "reports/etapa2-retrospectiva/MATRIZ_COMPATIBILIDADE_ETAPA3.md",
+    "bytes": 15153,
+    "sha256": "865392af9a069f061b01b0e5bce9100f16e5d672a6357d664f1b606693c3be32"
+  },
+  {
+    "path": "reports/etapa2-retrospectiva/RESULTADO.md",
+    "bytes": 10270,
+    "sha256": "687058c742bfe25ccdf6b696c86bff73f695f0c27164255a011a4aae4f324f8a"
+  },
+  {
+    "path": "reports/etapa3-local/RESULTADO.md",
+    "bytes": 9974,
+    "sha256": "11966e2da9b6636f64260b2834544682dffaf050d76005dec108d8a8253f54b7"
+  }
+]

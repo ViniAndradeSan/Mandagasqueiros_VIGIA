@@ -1,0 +1,60 @@
+{
+  "run": {
+    "camera_id": "etapa4-assoc-247a78faaa",
+    "source_mode": "video",
+    "run_id": "e582adc7-4760-4c40-9272-b454619512bb",
+    "created_at": "2026-11-30T19:49:44.320490Z",
+    "finished_at": null
+  },
+  "state_at_capture": "receiving",
+  "frame_id": 537,
+  "source_frame_index": 538,
+  "stable_observed_window_start_frame": 491,
+  "stable_observed_window_end_frame": 537,
+  "people": [
+    {
+      "visual": "A",
+      "track_id": 5,
+      "bbox": [
+        1005,
+        484,
+        1058,
+        658
+      ]
+    },
+    {
+      "visual": "B",
+      "track_id": 12,
+      "bbox": [
+        1135,
+        483,
+        1221,
+        652
+      ]
+    }
+  ],
+  "image": "reports\\etapa4-associacao\\run-247a78faaa\\associacao.png",
+  "confirmation": "PENDING",
+  "engine_command": [
+    "C:\\Users\\iath\\Downloads\\Hack.IA++\\Mandagasqueiros_VIGIA\\.venv-engine\\Scripts\\python.exe",
+    "demo_integrada_v3.py",
+    "--video",
+    "sintetico(1).mp4",
+    "--modelo",
+    "yolo26n.pt",
+    "--device",
+    "cuda",
+    "--reusar-calib",
+    "--headless",
+    "--largura-carga",
+    "0.6",
+    "--saida",
+    "reports\\etapa4-associacao\\run-247a78faaa",
+    "--dump",
+    "--api-url",
+    "http://127.0.0.1:8014",
+    "--camera-id",
+    "etapa4-assoc-247a78faaa"
+  ],
+  "kind": "recorded synthetic video; real YOLO CUDA; not live camera"
+}

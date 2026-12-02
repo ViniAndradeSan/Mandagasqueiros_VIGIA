@@ -1,0 +1,29 @@
+{
+  "kind": "synthetic automatic auth test; no per-run human confirmation",
+  "duration_s": 120,
+  "fps": 15,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "mapping": {
+    "worker-a": "blue rendered figure",
+    "worker-b": "red rendered figure"
+  },
+  "positions_m": {
+    "A": [
+      0.5,
+      4.3
+    ],
+    "B": [
+      3.5,
+      4.3
+    ]
+  },
+  "standing_figures": true,
+  "camera_and_load_generator_unchanged": true,
+  "engine_unchanged": true,
+  "tracking_not_guaranteed_before_real_run": true,
+  "credential_policy": "ephemeral child-process configuration; operational .env.local preserved",
+  "probe_ids_must_not_be_used_for_run_grants": true
+}

@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "provider": "Upstash-compatible",
+  "region": "not_obtained",
+  "checks": [
+    {
+      "name": "secret_scan_before",
+      "status": "PASS",
+      "detail": {
+        "files_scanned": 616,
+        "marker_hits": 0
+      }
+    },
+    {
+      "name": "REST_SET_GET_EXPIRE_TTL_DEL",
+      "status": "PASS",
+      "detail": {
+        "ttl_seconds": 60
+      }
+    },
+    {
+      "name": "EVAL_individual_window_900_limit_5",
+      "status": "PASS"
+    },
+    {
+      "name": "EVAL_global_window_900_limit_120",
+      "status": "PASS"
+    },
+    {
+      "name": "EVAL_concurrent_functional_atomicity",
+      "status": "PASS"
+    },
+    {
+      "name": "EVAL_sticky_binding_and_frame_regression",
+      "status": "PASS"
+    },
+    {
+      "name": "logout_revocation_TTL_3600_process_A_B_restart",
+      "status": "PASS",
+      "detail": {
+        "ttl_seconds": 3598
+      }
+    },
+    {
+      "name": "counter_process_A_B_restart",
+      "status": "PASS"
+    },
+    {
+      "name": "isolated_missing_credential_fail_closed",
+      "status": "PASS"
+    },
+    {
+      "name": "timeout_redirect_size_external_errors_fail_closed",
+      "status": "PASS"
+    }
+  ],
+  "cleanup": {
+    "pass": true,
+    "keys_registered": 132
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "failure": "Windows PowerShell 5 inherited incompatible PowerShell 7 module path; Microsoft.PowerShell.Security failed to load during private-file ACL setup",
+  "fix": "Use installed pwsh.exe with Stop on error; exact ACL probe without credentials passed",
+  "visual_window_started": false,
+  "production_auth_changes": false,
+  "retry_policy": "One new controlled run after diagnosed and tested harness correction; no automatic retry loop",
+  "integration_http_checks_passed": 37,
+  "same_run_reused": false
+}

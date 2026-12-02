@@ -1,0 +1,13 @@
+{
+  "observed_at_ms": 1796233621641,
+  "frame_id": 958,
+  "state": "receiving",
+  "people": [],
+  "track_ids": [
+    5
+  ],
+  "lost_since_sample": [],
+  "loss_or_change_since_capture": true,
+  "stable_start_frame": 958,
+  "consecutive_samples": 1
+}

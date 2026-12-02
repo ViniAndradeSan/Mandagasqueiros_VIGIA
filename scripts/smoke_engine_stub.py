@@ -1,4 +1,4 @@
-"""Teste controlado do motor com vídeo real e detecções simuladas (não é teste de YOLO).
+"""Teste controlado 2D com vídeo gravado e detecções simuladas (não é teste de YOLO/3D).
 Execute no ambiente do motor, com API local iniciada: python scripts/smoke_engine_stub.py
 """
 import json
@@ -51,7 +51,7 @@ def main():
         out = Path(directory)
         (out/'ine_calib.json').write_bytes((ROOT/'saida/ine_calib.json').read_bytes())
         sys.argv = ['smoke_engine_stub', '--video', 'ine.mp4', '--device', 'cpu', '--saida', directory,
-                    '--reusar-calib', '--headless', '--max-frames', '38', '--dump', '--ja-icada',
+                    '--reusar-calib', '--headless', '--max-frames', '38', '--dump', '--ja-icada', '--sem-3d',
                     '--api-url', url, '--camera-id', 'smoke-stub']
         pipeline.main()
     def get(path):

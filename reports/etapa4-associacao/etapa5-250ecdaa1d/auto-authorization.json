@@ -1,0 +1,13 @@
+{
+  "scope": "synthetic_test_only",
+  "no_per_run_human_confirmation": true,
+  "authorization": "User: Sem confirmacao por run",
+  "mapping": {
+    "worker-a": "blue synthetic figure",
+    "worker-b": "red synthetic figure"
+  },
+  "no_automatic_retry": true,
+  "credentials": "ephemeral process environment only",
+  "redis": "real external Redis with isolated test namespace",
+  "human_confirmation": false
+}

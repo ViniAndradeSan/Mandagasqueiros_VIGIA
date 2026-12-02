@@ -1,0 +1,186 @@
+{
+  "files": [
+    {
+      "path": "auto-assignment.json",
+      "sha256": "2a9d9f308ca0541ef1bacdbafbebf21df242c03175ec0e234529d73c6efb82af"
+    },
+    {
+      "path": "auto-assignment.png",
+      "sha256": "07a85666c7d5e1832d0efe234e261191e305069ee87d126ea4a74cd13a7fa311"
+    },
+    {
+      "path": "auto-authorization.json",
+      "sha256": "5a521ab83c64ae6cfa895ceb21e3d17ebfdb162e2d3a7cd1651e391afe620cd5"
+    },
+    {
+      "path": "auto-invalidated.json",
+      "sha256": "a70f50d57da28e0e80d19c85486d98ab83b7e76e47a275ac00e860b383dab891"
+    },
+    {
+      "path": "auto-live.json",
+      "sha256": "32ce2267feccd18c733a65e0b65321dd2ba21622b0853a0fcc27032720827fdb"
+    },
+    {
+      "path": "auto-timeline.jsonl",
+      "sha256": "ccf5d983dded26832427069d67604f18d14efaf4c1dab177141e65ec5e6ccc05"
+    },
+    {
+      "path": "automatic-result.json",
+      "sha256": "f87abd994e850414dc4341233844036e867c5545d2065f4f558c5abd78ae31a6"
+    },
+    {
+      "path": "backend-tests.log",
+      "sha256": "31a0c6a8aa25ed40d0094d15a3c038094160fe322ce4889d23112039c2f66cc9"
+    },
+    {
+      "path": "build.log",
+      "sha256": "bc68031498618271489d15af090a9353b7e340fe2c260270b45419768774c04e"
+    },
+    {
+      "path": "cleanup.json",
+      "sha256": "52269346fd9338d3d35ac4309d744bba4669d4ec46c62719b1a9b99a60e62f95"
+    },
+    {
+      "path": "continuity-analysis.json",
+      "sha256": "a637075dbab56f5a8f1a77c7a3b2656e9c73dbc6523e8c631b7c5254eaf81c1b"
+    },
+    {
+      "path": "engine-command.json",
+      "sha256": "6059914eef6141cefe8e87c7bce701ce7ec786fee12ffe38f4fa9a948159dea2"
+    },
+    {
+      "path": "frontend-tests.log",
+      "sha256": "2c4b959bc7e81c4af4c11a7457da4e5249538fd93d818bb48ec3d6a0f86e52c2"
+    },
+    {
+      "path": "http-progress.json",
+      "sha256": "43e9196ed32a2b2c5172f425316468ae9f8370e70accab046bf89ccf194ccbf3"
+    },
+    {
+      "path": "http-result.json",
+      "sha256": "1f4d97cc8edf694d1f15b68b5c449541954b63eedda3caa0d5ef67042808e3bf"
+    },
+    {
+      "path": "next-auto-restarted.log",
+      "sha256": "2b3e26c35a4484409e562d08bb38f8bd0b9c2e30159d72b3a194778f08fa2697"
+    },
+    {
+      "path": "next-auto.log",
+      "sha256": "78525c34ae36dafa66a14e643410438c0c185d19a32bc951434f945446406341"
+    },
+    {
+      "path": "observer-final.json",
+      "sha256": "4d4e83857f7e400a4fa6b15183f5c4f6981b9db9e5bc5f8d8f49dbb1303644ae"
+    },
+    {
+      "path": "observer.log",
+      "sha256": "ad1d9afe8922df2c46191f191e570ff2bc3c47e817da3849778787f1cf09aeae"
+    },
+    {
+      "path": "preview-probe.json",
+      "sha256": "beb01112f34945bddd04adcfc9594a6eb21c57c93ad555039891bcacc0c97702"
+    },
+    {
+      "path": "render.log",
+      "sha256": "1b62b44a8491fc1c48964622aaa78f3dc9162c78087708af1159a21d87fa0ee2"
+    },
+    {
+      "path": "RESULTADO.md",
+      "sha256": "b8bd188ae26d8cf5dd2df30f700462dfecb64b68d54acc2395f2203d4f4db2c4"
+    },
+    {
+      "path": "run-metadata.json",
+      "sha256": "15a299f3e8ab0cff7dbccff10a7b3048817b677867090e371cefe3d43a97ca51"
+    },
+    {
+      "path": "scene-policy.json",
+      "sha256": "80873d797a279b0d58b3a2ccce361c64d6d13276731310c531f888e5c8710508"
+    },
+    {
+      "path": "scene-preview.png",
+      "sha256": "f23d49c5e2fbadd6a8cfefba5d4f17939b2e86721741a4d5a113c7e994915bfe"
+    },
+    {
+      "path": "scope-check.json",
+      "sha256": "92cb8b68dde3382c9f83246416e9d8f3272bb5a4b692aebc9f611af6fdf386b4"
+    },
+    {
+      "path": "secret-scan.json",
+      "sha256": "017a42a79670b7c85669f219c310cffec37d49129adec0a4afe398878032dddf"
+    },
+    {
+      "path": "source-before.json",
+      "sha256": "3095053c85749d291ab12ffc25af769bce43a0248d7455a178da9a682a7e1c58"
+    },
+    {
+      "path": "status-at-assignment.json",
+      "sha256": "b95c53cdac96b76edbb7fbeb6bde3bca9b25fe717e32b8d86a7d07f024bd9b55"
+    },
+    {
+      "path": "typecheck.log",
+      "sha256": "eca248be76edf1d86b495d05a11705c68d45e78ce3ac262225af52c31b37a558"
+    },
+    {
+      "path": "engine-output/alertas.json",
+      "sha256": "0d792ce567cd550b25af680dd6318c42db8d2fc226a748add4798db9ed0bca77"
+    },
+    {
+      "path": "engine-output/engine.log",
+      "sha256": "113eaac545d91d02ace71195c7bc23d03ec9a9ca8e06b48faceeeddc9683fe3f"
+    },
+    {
+      "path": "engine-output/frames.jsonl",
+      "sha256": "acea407dfb45fcb267c92f4ab29455687062f654f5e40401e967002d671862ab"
+    },
+    {
+      "path": "engine-output/resumo.json",
+      "sha256": "9538641d6f8ada0feee72c732e4fbe646c93e11576eb580341c07caeb8aa14c1"
+    },
+    {
+      "path": "engine-output/sintetico_calib.json",
+      "sha256": "e9248cbf5e937729d018fb39ecab7983dc3fdbc586a2e1cadc90fb786a3ac1da"
+    },
+    {
+      "path": "engine-output/clipes/alerta_01_t4.8s.mp4",
+      "sha256": "74f48e680148f3ca4bf4310bcc79f60ee8950800a57af97425c45cd69f8bfd06"
+    },
+    {
+      "path": "engine-output/clipes/alerta_02_t9.4s.mp4",
+      "sha256": "a6afd041437d48edbf2da8beda1c34c4b6587d2c9624aa68420d79c5e5ec6083"
+    },
+    {
+      "path": "engine-output/clipes/alerta_03_t25.3s.mp4",
+      "sha256": "fef4802379a5208ecdbf50d36d41316233373afcbbc6d5ea0b057d4f79ff09ff"
+    },
+    {
+      "path": "media/preview_01.0s.png",
+      "sha256": "e534e7b979afb5eb661b0f4cb84256ffa1136079894a51c923a7db272623a4db"
+    },
+    {
+      "path": "media/preview_09.0s.png",
+      "sha256": "347aafc16089b92fb9e1342c47e1eb930062195124e2d6b3cb7eb3d99857883a"
+    },
+    {
+      "path": "media/preview_16.5s.png",
+      "sha256": "97779151e78f717e6ae725ed5ffd962900e4b6dc6a5973f98a12bc6e7fc13e36"
+    },
+    {
+      "path": "media/preview_22.0s.png",
+      "sha256": "2cb57992b7268ff7cc78a007cd12a66fa330cb4e24f831f3c28e6eec6e22d621"
+    },
+    {
+      "path": "media/preview_30.5s.png",
+      "sha256": "e3cac9c598a14fa44b42c9b69478c93b5792371d8c5bfec80d1ac85b3db7daf7"
+    },
+    {
+      "path": "media/sintetico_gt.json",
+      "sha256": "383914e4eb9055492ddea644f1504e0e627be1e956ca7369f809fddd2b6db1db"
+    },
+    {
+      "path": "media/sintetico.mp4",
+      "sha256": "a0b2481e47d9fea6e99bdbe47f5c460462c22fbf2f7f46c775e6f4fea5444074"
+    }
+  ],
+  "scope": "public artifacts of this isolated test directory only",
+  "private_files_or_private_hashes": false
+}

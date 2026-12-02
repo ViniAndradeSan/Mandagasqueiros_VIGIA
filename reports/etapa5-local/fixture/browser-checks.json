@@ -1,0 +1,80 @@
+{
+  "kind": "SIMULATED deterministic backend and Redis; real compiled Next and normal browser forms",
+  "checks": [
+    {
+      "state": "waiting",
+      "expected": "Aguardando telemetria",
+      "verified": true
+    },
+    {
+      "state": "stale",
+      "expected": "Dados desatualizados",
+      "verified": true
+    },
+    {
+      "state": "indeterminate",
+      "expected": "Não é possível avaliar",
+      "verified": true
+    },
+    {
+      "state": "no-telemetry",
+      "expected": "Aguardando telemetria",
+      "verified": true
+    },
+    {
+      "state": "missing",
+      "expected": "Execução não encontrada",
+      "verified": true
+    },
+    {
+      "state": "error",
+      "expected": "Falha na consulta",
+      "verified": true
+    },
+    {
+      "state": "recovery",
+      "history_silent": true,
+      "new_event_visual_notification": true
+    },
+    {
+      "state": "clip-404",
+      "verified": true
+    },
+    {
+      "state": "finished",
+      "metrics": true,
+      "verified": true
+    },
+    {
+      "worker_metrics_absent": true,
+      "worker_clip_absent": true,
+      "worker_403_after_finish": true,
+      "normal_login_logout": true
+    },
+    {
+      "state": "offline",
+      "text": "Sem comunicação",
+      "verified": true
+    },
+    {
+      "state": "error",
+      "text": "Falha na consulta",
+      "verified": true
+    },
+    {
+      "run_switch_with_inflight_request": true,
+      "observed": {
+        "events": "120 carregados",
+        "frame": "30",
+        "notice": "Avisos visuais sempre ativos. Histórico não dispara notificações.",
+        "selected": "11111111-1111-4111-8111-111111111111"
+      }
+    },
+    {
+      "session_401_returns_login": true,
+      "keyboard_tab_password": true,
+      "sound_opt_in_control": true
+    }
+  ],
+  "https": false
+}

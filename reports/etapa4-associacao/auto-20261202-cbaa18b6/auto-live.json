@@ -1,0 +1,36 @@
+{
+  "observed_at_ms": 1796236771407,
+  "state": "finished",
+  "frame_id": 1799,
+  "track_ids": [
+    1,
+    2
+  ],
+  "people": [
+    {
+      "username": "worker-a",
+      "color": "azul",
+      "track_id": 1,
+      "bbox": [
+        712,
+        629,
+        793,
+        818
+      ]
+    },
+    {
+      "username": "worker-b",
+      "color": "vermelha",
+      "track_id": 2,
+      "bbox": [
+        1127,
+        628,
+        1209,
+        818
+      ]
+    }
+  ],
+  "stable_samples": 974,
+  "stable_start_frame": 8,
+  "loss_or_change_since_assignment": true
+}

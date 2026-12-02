@@ -1,0 +1,43 @@
+{
+  "run": {
+    "camera_id": "etapa4-assoc-e0328c7f2b",
+    "source_mode": "video",
+    "run_id": "faf0be97-fdea-4287-aaa1-f43a027e358b",
+    "created_at": "2026-12-01T17:54:54.857597Z",
+    "finished_at": null
+  },
+  "state": "receiving",
+  "telemetry_age_s": 0.01600000000325963,
+  "frame_id": 524,
+  "stability": {
+    "start_frame": 490,
+    "end_frame": 524,
+    "consecutive_samples": 15
+  },
+  "people": [
+    {
+      "username": "worker-a",
+      "color": "azul",
+      "track_id": 5,
+      "bbox": [
+        1005,
+        483,
+        1058,
+        657
+      ]
+    },
+    {
+      "username": "worker-b",
+      "color": "vermelha",
+      "track_id": 12,
+      "bbox": [
+        1139,
+        483,
+        1214,
+        618
+      ]
+    }
+  ],
+  "image": "C:\\Users\\iath\\Downloads\\Hack.IA++\\Mandagasqueiros_VIGIA\\reports\\etapa4-associacao\\nova-20261201-e1142aad\\associacao.png",
+  "confirmation": "PENDING"
+}

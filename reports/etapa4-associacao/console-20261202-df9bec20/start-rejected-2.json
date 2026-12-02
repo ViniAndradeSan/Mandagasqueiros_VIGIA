@@ -1,0 +1,9 @@
+{
+  "authorization": "INICIAR_RUN_AGORA",
+  "channel_id": "9dad5fb3-357d-4b61-bb0b-79b58112fec9",
+  "result": "REJECTED_BEFORE_ENGINE",
+  "reason": "host_process_exited_and_heartbeat_stale",
+  "motor_started": false,
+  "grants_created": false,
+  "recorded_at": "2026-12-02T17:38:55.3147431+00:00"
+}

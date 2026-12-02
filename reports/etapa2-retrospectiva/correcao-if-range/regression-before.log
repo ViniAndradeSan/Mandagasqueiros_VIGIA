@@ -1,0 +1,117 @@
+
+> vigia-server-layer@0.1.0 test
+> node --conditions=react-server --import tsx --test tests/*.test.ts
+
+✔ all routes require session before upstream (5.321ms)
+✔ forged/expired/duplicate cookies rejected (4.6151ms)
+✔ cookie adapter secure flags and no public issuer (0.3412ms)
+✔ deny unassigned run and worker metrics/clips before upstream (1.5872ms)
+✔ strict queries UUID duplicate keys injection and numbers (2.8604ms)
+✔ fixed method path cache redirect auth and no incoming auth forwarded (2.7279ms)
+✔ scoped runs, camera reassignment and empty grants (2.3731ms)
+✔ worker pagination advances by raw page not filtered count; no other IDs or paths (2.5242ms)
+✔ empty filtered full page keeps advancing (1.0478ms)
+✔ cross-run payload rejected rather than leaked (0.9888ms)
+✔ worker status omits global counters and metrics availability (1.4043ms)
+✔ worker telemetry projects self and stale/finished never imply safety (4.8962ms)
+✔ missing configuration and invalid assignments fail closed (0.7308ms)
+✔ reject unsafe base URL query/userinfo/path and HTTP without explicit local flag (1.4618ms)
+✔ timeout HTML invalid JSON bad schema and upstream errors controlled (2.6083ms)
+✔ oversized JSON body bounded (3.5986ms)
+✔ Range syntax rejects multi ranges overflow reversed zero suffix (0.5026ms)
+✔ clip scope event validation happens before binary request (1.7462ms)
+✔ clip streams 200 and validates 206 Range headers (7.8902ms)
+✔ clip transient 404 and 416 controlled (1.6584ms)
+✔ clip HTML missing length malformed or mismatched Content-Range rejected (2.3955ms)
+✔ normalize observed legacy Starlette 416 Content-Range safely (0.9267ms)
+✔ truncated clip errors the stream instead of completing successfully (0.9925ms)
+✔ If-Range absent keeps ordinary 206 without forwarding arbitrary headers (0.9327ms)
+✖ If-Range matching strong ETag preserves 206 and forwards only validated condition (3.0881ms)
+✖ If-Range matching IMF-fixdate preserves 206 (1.0074ms)
+✖ If-Range divergent ETag or date preserves complete 200 and body (1.2781ms)
+✖ invalid If-Range rejected before any upstream request (1.0054ms)
+✔ valid If-Range without Range is ignored and complete 200 preserved (0.9034ms)
+✔ real socket timeout covers headers and stalled JSON body; redirects never followed (8032.3688ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 26
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8454.9199
+
+✖ failing tests:
+
+test at tests\security.test.ts:1:15092
+✖ If-Range matching strong ETag preserves 206 and forwards only validated condition (3.0881ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - '"clip-v1"'
+  
+      at TestContext.<anonymous> (C:\Users\iath\Downloads\Hack.IA++\Mandagasqueiros_VIGIA\frontend\tests\security.test.ts:144:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '"clip-v1"',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\security.test.ts:1:15519
+✖ If-Range matching IMF-fixdate preserves 206 (1.0074ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'Sun, 29 Nov 2026 00:00:00 GMT'
+  
+      at TestContext.<anonymous> (C:\Users\iath\Downloads\Hack.IA++\Mandagasqueiros_VIGIA\frontend\tests\security.test.ts:151:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'Sun, 29 Nov 2026 00:00:00 GMT',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\security.test.ts:1:15917
+✖ If-Range divergent ETag or date preserves complete 200 and body (1.2781ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  206 !== 200
+  
+      at TestContext.<anonymous> (C:\Users\iath\Downloads\Hack.IA++\Mandagasqueiros_VIGIA\frontend\tests\security.test.ts:158:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 206,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\security.test.ts:1:16405
+✖ invalid If-Range rejected before any upstream request (1.0054ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  206 !== 400
+  
+      at error (C:\Users\iath\Downloads\Hack.IA++\Mandagasqueiros_VIGIA\frontend\tests\security.test.ts:33:60)
+      at TestContext.<anonymous> (C:\Users\iath\Downloads\Hack.IA++\Mandagasqueiros_VIGIA\frontend\tests\security.test.ts:165:11)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 206,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

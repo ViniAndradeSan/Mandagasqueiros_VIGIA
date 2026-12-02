@@ -1,0 +1,15 @@
+{
+  "baseline_files": 161,
+  "changed_files": [
+    "frontend/README.md",
+    "frontend/lib/clip.ts",
+    "frontend/lib/handlers.ts",
+    "frontend/lib/upstream.ts",
+    "frontend/tests/http-integration.ts",
+    "frontend/tests/security.test.ts",
+    "reports/etapa3-local/RESULTADO.md"
+  ],
+  "outside_authorized_scope": [],
+  "backend_modified": false,
+  "stage1_evidence_modified": false
+}

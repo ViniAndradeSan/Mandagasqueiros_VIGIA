@@ -1,0 +1,8 @@
+{
+  "reason": "lost_changed_ambiguous_or_stale",
+  "frame_id": 1799,
+  "observed_tracks": [
+    1,
+    2
+  ]
+}

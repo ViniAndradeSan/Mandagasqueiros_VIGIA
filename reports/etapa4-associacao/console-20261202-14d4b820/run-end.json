@@ -1,0 +1,28 @@
+{
+  "engine_exit": 0,
+  "wall_seconds": 157.51,
+  "run": {
+    "camera_id": "etapa4-assoc-e2ae6ce35f",
+    "source_mode": "video",
+    "run_id": "a8ecc609-b104-4374-a3eb-5bfaaf8748ea",
+    "created_at": "2026-12-02T18:02:09.664214Z",
+    "finished_at": null
+  },
+  "status": {
+    "run": {
+      "camera_id": "etapa4-assoc-e2ae6ce35f",
+      "source_mode": "video",
+      "run_id": "a8ecc609-b104-4374-a3eb-5bfaaf8748ea",
+      "created_at": "2026-12-02T18:02:09.664214Z",
+      "finished_at": "2026-12-02T18:04:22.209555Z"
+    },
+    "state": "finished",
+    "latest_frame_id": 959,
+    "last_telemetry_at": "2026-12-02T18:04:22.164544Z",
+    "telemetry_age_s": 1.077999999979511,
+    "stale_after_s": 5.0,
+    "alerts_count": 3,
+    "metrics_available": true
+  },
+  "loss_or_change_since_capture": true
+}

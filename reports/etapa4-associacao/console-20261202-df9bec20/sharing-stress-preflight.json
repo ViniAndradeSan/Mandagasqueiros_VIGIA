@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "transient_read_locks_exercised": 8,
+  "same_host_survived": true,
+  "heartbeat_advanced": true,
+  "visible": true,
+  "selection_flags": 0,
+  "helper_state": "AGUARDANDO_SOLICITACAO_DA_RUN",
+  "engine_started": false,
+  "grants_created": false
+}

@@ -1,0 +1,189 @@
+{
+  "checks": [
+    {
+      "name": "no session",
+      "status": 401,
+      "state": "receiving"
+    },
+    {
+      "name": "cross origin",
+      "status": 403,
+      "state": "receiving"
+    },
+    {
+      "name": "login supervisor-demo",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "session supervisor-demo",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "scoped runs supervisor-demo",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "login worker-a",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "session worker-a",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "scoped runs worker-a",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "login worker-b",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "session worker-b",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "scoped runs worker-b",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "supervisor telemetry",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "personal telemetry worker-a",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "deny metrics worker-a",
+      "status": 403,
+      "state": "receiving"
+    },
+    {
+      "name": "deny clips worker-a",
+      "status": 403,
+      "state": "receiving"
+    },
+    {
+      "name": "deny other run worker-a",
+      "status": 403,
+      "state": "receiving"
+    },
+    {
+      "name": "deny track_id worker-a",
+      "status": 400,
+      "state": "receiving"
+    },
+    {
+      "name": "deny camera_id worker-a",
+      "status": 400,
+      "state": "receiving"
+    },
+    {
+      "name": "deny role worker-a",
+      "status": 400,
+      "state": "receiving"
+    },
+    {
+      "name": "personal telemetry worker-b",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "deny metrics worker-b",
+      "status": 403,
+      "state": "receiving"
+    },
+    {
+      "name": "deny clips worker-b",
+      "status": 403,
+      "state": "receiving"
+    },
+    {
+      "name": "deny other run worker-b",
+      "status": 403,
+      "state": "receiving"
+    },
+    {
+      "name": "deny track_id worker-b",
+      "status": 400,
+      "state": "receiving"
+    },
+    {
+      "name": "deny camera_id worker-b",
+      "status": 400,
+      "state": "receiving"
+    },
+    {
+      "name": "deny role worker-b",
+      "status": 400,
+      "state": "receiving"
+    },
+    {
+      "name": "supervisor alerts",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "supervisor alerts",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "personal alerts worker-a",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "personal alerts worker-b",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "logout supervisor-demo",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "copied cookie revoked supervisor-demo",
+      "status": 401,
+      "state": "receiving"
+    },
+    {
+      "name": "logout worker-a",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "copied cookie revoked worker-a",
+      "status": 401,
+      "state": "receiving"
+    },
+    {
+      "name": "logout worker-b",
+      "status": 200,
+      "state": "receiving"
+    },
+    {
+      "name": "copied cookie revoked worker-b",
+      "status": 401,
+      "state": "receiving"
+    },
+    {
+      "name": "revocation survives Next restart",
+      "status": 401,
+      "state": "receiving"
+    }
+  ]
+}

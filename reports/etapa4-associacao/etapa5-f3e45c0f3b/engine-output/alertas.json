@@ -1,0 +1,59 @@
+[
+  {
+    "frame_id": 72,
+    "timestamp_ms": 4800,
+    "person_ids": [
+      1
+    ],
+    "level": "red",
+    "assessment": "geo3d_pendulum",
+    "approximate": false,
+    "scale": {
+      "person_height_px": 189.8,
+      "source": "homography_human_scale"
+    },
+    "swing_radius_m": 0.64,
+    "load_moving": true,
+    "unassessed_people": 0,
+    "signals": [],
+    "clip": "C:\\Users\\iath\\Downloads\\Hack.IA++\\Mandagasqueiros_VIGIA\\reports\\etapa4-associacao\\etapa5-f3e45c0f3b\\engine-output\\clipes\\alerta_01_t4.8s.mp4"
+  },
+  {
+    "frame_id": 141,
+    "timestamp_ms": 9400,
+    "person_ids": [
+      2
+    ],
+    "level": "red",
+    "assessment": "geo3d_pendulum",
+    "approximate": false,
+    "scale": {
+      "person_height_px": 189.9,
+      "source": "homography_human_scale"
+    },
+    "swing_radius_m": 0.67,
+    "load_moving": true,
+    "unassessed_people": 0,
+    "signals": [],
+    "clip": "C:\\Users\\iath\\Downloads\\Hack.IA++\\Mandagasqueiros_VIGIA\\reports\\etapa4-associacao\\etapa5-f3e45c0f3b\\engine-output\\clipes\\alerta_02_t9.4s.mp4"
+  },
+  {
+    "frame_id": 380,
+    "timestamp_ms": 25333,
+    "person_ids": [
+      1
+    ],
+    "level": "red",
+    "assessment": "geo3d_pendulum",
+    "approximate": false,
+    "scale": {
+      "person_height_px": 189.9,
+      "source": "homography_human_scale"
+    },
+    "swing_radius_m": 1.02,
+    "load_moving": false,
+    "unassessed_people": 0,
+    "signals": [],
+    "clip": "C:\\Users\\iath\\Downloads\\Hack.IA++\\Mandagasqueiros_VIGIA\\reports\\etapa4-associacao\\etapa5-f3e45c0f3b\\engine-output\\clipes\\alerta_03_t25.3s.mp4"
+  }
+]

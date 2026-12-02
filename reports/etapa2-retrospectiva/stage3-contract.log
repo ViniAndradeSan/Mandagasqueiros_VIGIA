@@ -1,0 +1,2 @@
+RANGE DIFFERENTIAL {"name":"conditional_range_real_backend_vs_adapter","request_headers":{"Range":"bytes=0-99","If-Range":"\"audit-obsolete-etag\""},"run_id":"e8e60c39-175a-4f2d-9c8f-b9cb69f93ebe","event_id":"530130c2-f47e-4f5a-ae77-bf4602ad3d1b","direct":{"status":200,"bytes":3613282,"content_range":null},"adapter":{"status":206,"bytes":100,"content_range":"bytes 0-99/3613282"},"material_conflict":true}
+CONTRACT CHECKS 24 material findings 1

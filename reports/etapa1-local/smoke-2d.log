@@ -1,0 +1,31 @@
+[calibracao] horizonte da homografia em y=106px (imagem 480px); prumo y=372px; conves y de 196 a 470
+[processamento] CPU (forcado)
+Rodando. Q sai | ESPACO pausa | R remarca | 1/2/3 altura da carga | G grade 2 m | H oculta/mostra info tecnica | F tela cheia
+[api] RUN_ID=c807d2eb-eceb-406c-bc2e-86ad5e017edd
+
+=== RESUMO ===
+{
+  "video": "ine.mp4",
+  "frames": 38,
+  "alertas_criticos": 1,
+  "fps_medio": 25.0,
+  "pct_indeterminado": 0.0,
+  "pct_aproximado": 0.0,
+  "angulo_max_observado_deg": 4.6,
+  "cobertura_balanco_pct": 100.0,
+  "escala_px_por_m": 50.3,
+  "escala_fonte": "homography_human_scale",
+  "modelo": "yolo26n.pt",
+  "imgsz": 928,
+  "largura_carga_m": 1.5,
+  "profundidade": {
+    "metodo": "sem_3d",
+    "pct_fusao_escala": 0.0,
+    "pct_prumo_congelado": 0.0,
+    "pct_escala_descartada": 0.0,
+    "erro_altura_admitido_m": 0.1,
+    "erro_altura_medio_m": 0.1
+  }
+}
+[api] alertas entregues=1; frames substituidos=0; erros=0
+SMOKE CONTROLADO OK: vídeo, alerta, métricas, clipe. Não valida YOLO.

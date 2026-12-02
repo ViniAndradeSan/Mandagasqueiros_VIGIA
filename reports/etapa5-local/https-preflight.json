@@ -1,0 +1,15 @@
+{
+  "chain_status": [
+    "UntrustedRoot"
+  ],
+  "trusted_chain": false,
+  "dns_names": [
+    "localhost",
+    "*.dev.localhost",
+    "*.dev.internal",
+    "host.docker.internal",
+    "host.containers.internal"
+  ],
+  "has_private_key": true,
+  "not_after": "2027-06-05T17:30:33.0000000Z"
+}

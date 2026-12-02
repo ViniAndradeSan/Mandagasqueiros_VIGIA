@@ -1,0 +1,210 @@
+[
+  {
+    "path": "frontend/.env.example",
+    "sha256": "12a03a04324e5b02cea0177edc5a5dd3f7c67faaa32cf93a33097928fb13d5c4"
+  },
+  {
+    "path": "frontend/.gitignore",
+    "sha256": "6fcd0acbc8f981e7a72cba3ce85bfc76f711a7028d11a73594d9b59152fec7e1"
+  },
+  {
+    "path": "frontend/app/api/auth/login/route.ts",
+    "sha256": "d85e448bb9412cfcc9f77b4b2aa805d7afeac4ae9059dd173d2576259bb15f0d"
+  },
+  {
+    "path": "frontend/app/api/auth/logout/route.ts",
+    "sha256": "b22a393d7c34041fdbb513e9b95a69e020f16803a1e002eb2ce3e438a4f0f4c5"
+  },
+  {
+    "path": "frontend/app/api/auth/session/route.ts",
+    "sha256": "8c98c325aaa49f7e6008a74b83c6619377c58878252a0bd9cd55c300b4abc898"
+  },
+  {
+    "path": "frontend/app/api/vigia/alerts/route.ts",
+    "sha256": "caa6235aeac82e26ee7a07ceb8820c4a18f54e77c8262679a4403bcc0b65f172"
+  },
+  {
+    "path": "frontend/app/api/vigia/clips/[eventId]/route.ts",
+    "sha256": "76abf6c1425532d83df03640411cf6e27ff7559a1e476ddb80b5b3d782b032f2"
+  },
+  {
+    "path": "frontend/app/api/vigia/metrics/route.ts",
+    "sha256": "83fdd590fe3fc1753644c1b641454606a07ade58992b524b1b9116c15ef28749"
+  },
+  {
+    "path": "frontend/app/api/vigia/runs/route.ts",
+    "sha256": "56aacd880f72894ce23ff353279b77241177519a03ec505464fb4407c44164b5"
+  },
+  {
+    "path": "frontend/app/api/vigia/status/route.ts",
+    "sha256": "a3c846edea449c00a12dc12b529a0ecee5350286e837908245a558b20ee4630f"
+  },
+  {
+    "path": "frontend/app/api/vigia/telemetry/route.ts",
+    "sha256": "e51ce149e434d274a45428405b18a5da459af362363c99fa1cad55d2a2fafcec"
+  },
+  {
+    "path": "frontend/app/layout.tsx",
+    "sha256": "38e9ae5dc6c42dc9bfa979e3d07ba80e24cfc1619d78d72a0555b6115579d4b7"
+  },
+  {
+    "path": "frontend/app/page.tsx",
+    "sha256": "97d5f4b232c88980ae2f478fe1f0ff90f8d36eeb55afbfc7fbc591139676ddd2"
+  },
+  {
+    "path": "frontend/app/session-check.tsx",
+    "sha256": "78957b5a4e2b8148eefdc715ecf640b6696fec9d1c66581b5f08f36c3efc8414"
+  },
+  {
+    "path": "frontend/ETAPA4.md",
+    "sha256": "21c9b21c8b694a5c8564a08a9d7a576f3ba79966c45c400b887ca460df9dfa6c"
+  },
+  {
+    "path": "frontend/lib/association.ts",
+    "sha256": "bd54f0d6e52550f12f4dc8ac2f249a34110df15d1f4990b67130fdf7573ffd65"
+  },
+  {
+    "path": "frontend/lib/auth-store.ts",
+    "sha256": "5a4f19961c039d41357565a4de5bfc512fc9caeabb6cdd087adf280529908ed5"
+  },
+  {
+    "path": "frontend/lib/auth.ts",
+    "sha256": "ab67d9382913a8bbf1fb954f1bd2342bc521fdbbcb8ce057c7a733af393c5b92"
+  },
+  {
+    "path": "frontend/lib/clip.ts",
+    "sha256": "29df8fdd2dbda3cf11289807e06bac6d68da2b47510d47e82a8ce32ce157893e"
+  },
+  {
+    "path": "frontend/lib/contracts.ts",
+    "sha256": "bf00cfe53f2b284d09035faff68cc22da97826a8952b444c520802363de4da51"
+  },
+  {
+    "path": "frontend/lib/errors.ts",
+    "sha256": "034e39511f25527eab87c9b91f7c411f0efde933c477f48a0a19075a54331db8"
+  },
+  {
+    "path": "frontend/lib/handlers.ts",
+    "sha256": "500cf467ada1e9d57b438b96d1695b25a1a22c703776da4a1b33a4a03fed2078"
+  },
+  {
+    "path": "frontend/lib/login.ts",
+    "sha256": "79aa52a62d46e8196aabefb2be1b5523b3f629465e12a4a5f3df37a458f6cae5"
+  },
+  {
+    "path": "frontend/lib/passwords.ts",
+    "sha256": "634e76056e8bd84c8cdcf9935ab274a7325b55ddf5ce02f9104f9db3f89d377d"
+  },
+  {
+    "path": "frontend/lib/upstream.ts",
+    "sha256": "5151600f96478dda7d268d90b7bf03a3e42241ed04d87a4e6515ac9c5d5ad46b"
+  },
+  {
+    "path": "frontend/next-env.d.ts",
+    "sha256": "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b"
+  },
+  {
+    "path": "frontend/next.config.ts",
+    "sha256": "d8287e22b98c6a8e3f72989bbe0c909d16ec5e709675d9fbf460921593351b55"
+  },
+  {
+    "path": "frontend/package-lock.json",
+    "sha256": "b331b11ef213d40b6ba22660e6e3c8148e5f2a5198c7488010ffbdec83b78cd2"
+  },
+  {
+    "path": "frontend/package.json",
+    "sha256": "164e29b0f0c6ce14121b53835622d96199228f93c9f42104885630a135696909"
+  },
+  {
+    "path": "frontend/README.md",
+    "sha256": "e7e41ceef8ff5394aaa0820a2613b25b4fcb30608de82330b4646e17f185354b"
+  },
+  {
+    "path": "frontend/scripts/create-demo-accounts.ts",
+    "sha256": "dec411d78097044bdd8181ec15937ff636f2f49c90fafc9a52254a3720b471e3"
+  },
+  {
+    "path": "frontend/tests/auth-http-integration.ts",
+    "sha256": "3c8237f345a312d0deffed705d3a11f848454c8c3be529c7ed229d50c0611cdc"
+  },
+  {
+    "path": "frontend/tests/auth.test.ts",
+    "sha256": "719abf1cf6c924914c60aafb7231d878b31941b17d73213a62eed15d4a7fbaf4"
+  },
+  {
+    "path": "frontend/tests/demo-fixture.ts",
+    "sha256": "ec84e8810dd2e20230606f8bf2d5793cd128597fa6daadd9983527a0827126de"
+  },
+  {
+    "path": "frontend/tests/http-integration.ts",
+    "sha256": "c09bd35b5af1a4dec81efeab1445e44e0be63c5d1e31a3012672ae5938db9124"
+  },
+  {
+    "path": "frontend/tests/provisioning.test.ts",
+    "sha256": "bc6ede59e2aca2d6dc921f22a2ff83cc1e696de86a60cf45d7ee7345824f4615"
+  },
+  {
+    "path": "frontend/tests/security.test.ts",
+    "sha256": "0b4d34bdbe5a5b5b71b8603b51b6fe832b4894576ea8a943c2485ef2b2b5486f"
+  },
+  {
+    "path": "frontend/tsconfig.json",
+    "sha256": "6d5d2c00de2d7f7548eeb79aaf0714fabecb6d8bf80df8791bd9d806640a9d5c"
+  },
+  {
+    "path": "reports/etapa4-local/backend-tests.log",
+    "sha256": "3c3a07bb8a3dbe649f2486407ac9d0bc59332f28ed71d73158c497e1c5fe6da2"
+  },
+  {
+    "path": "reports/etapa4-local/baseline-tests.log",
+    "sha256": "ace5c13516e471090183e94779d85c4013fe81f69c844aeff5337c0f5bfcca61"
+  },
+  {
+    "path": "reports/etapa4-local/before.json",
+    "sha256": "f979a9e1b503e57ccc77006f8ed13b07bcb3c6da5e4ab37142a287f48929ebb8"
+  },
+  {
+    "path": "reports/etapa4-local/build.log",
+    "sha256": "c75c1751b5c57b25131c9b38014edbd880be84eaa1bf2cf49bfa396b0f398982"
+  },
+  {
+    "path": "reports/etapa4-local/http-auth.log",
+    "sha256": "ead18e7cc0572d4e26e345dc68a4618f251bd35ea749b8e394d520e4fcae1725"
+  },
+  {
+    "path": "reports/etapa4-local/http-auth/http-integration.json",
+    "sha256": "0bde1849a8197d6928f9c0eee8a86899ee6cf224f54605705177a3cbfb774bbc"
+  },
+  {
+    "path": "reports/etapa4-local/http-auth/next-http.log",
+    "sha256": "734772aba7bce24192baf7eb9e2798c8a2d9bc8a030106a0d153c026f7a25082"
+  },
+  {
+    "path": "reports/etapa4-local/http-backend.log",
+    "sha256": "d6e4b12da59a20e0c67b11cf75e5b7c506ed83c44965e186f917b90e2959907f"
+  },
+  {
+    "path": "reports/etapa4-local/http-backend/http-integration.json",
+    "sha256": "4e422546e34b8cf3b78799da3c4c16b8b2812da877b4620bc2dd4a2f82dc08f9"
+  },
+  {
+    "path": "reports/etapa4-local/http-backend/next-http.log",
+    "sha256": "13189a3e0e5b4b38c196e091a92f92c66e4387760e36df48279db5dd81adfe8f"
+  },
+  {
+    "path": "reports/etapa4-local/integrity-check.json",
+    "sha256": "3d1b32e1ebd78d3b9dd47663857b4e12796643eb85ded7c606121798c4516e1e"
+  },
+  {
+    "path": "reports/etapa4-local/RESULTADO.md",
+    "sha256": "1fa1b4b93329802d821e367f2ed7e2d2edc7b90fa6acf3329ce80a9317ae6a7e"
+  },
+  {
+    "path": "reports/etapa4-local/tests.log",
+    "sha256": "4a412c6a844afcd0adc21c393b42b616bbb16d6409bc366a6f8a6d8398ae637f"
+  },
+  {
+    "path": "reports/etapa4-local/typecheck.log",
+    "sha256": "eca248be76edf1d86b495d05a11705c68d45e78ce3ac262225af52c31b37a558"
+  }
+]

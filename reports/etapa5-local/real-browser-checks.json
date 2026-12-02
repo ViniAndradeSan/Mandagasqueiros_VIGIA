@@ -1,0 +1,25 @@
+{
+  "kind": "REAL FastAPI + YOLO CUDA on recorded synthetic input + external Redis + compiled Next; normal browser forms on HTTP localhost",
+  "supervisor_login_logout": true,
+  "supervisor_clip_blob_loaded": true,
+  "worker_a": {
+    "events": "2 carregados",
+    "metrics_absent": true,
+    "clips_absent": true
+  },
+  "worker_b": {
+    "events": "1 carregado",
+    "metrics_absent": true,
+    "clips_absent": true,
+    "personal_track": "2"
+  },
+  "clip_media": {
+    "error": null,
+    "height": 0,
+    "paused": true,
+    "readyState": 0,
+    "width": 0
+  },
+  "final_logout": "not confirmed before automatic 100 s window closed; test server/accounts terminated by harness",
+  "https": false
+}

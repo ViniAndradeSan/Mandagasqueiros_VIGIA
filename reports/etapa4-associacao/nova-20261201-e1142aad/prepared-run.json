@@ -1,0 +1,29 @@
+{
+  "camera_id": "etapa4-assoc-e0328c7f2b",
+  "output": "C:\\Users\\iath\\Downloads\\Hack.IA++\\Mandagasqueiros_VIGIA\\reports\\etapa4-associacao\\nova-20261201-e1142aad\\engine-output",
+  "command": [
+    "C:\\Users\\iath\\Downloads\\Hack.IA++\\Mandagasqueiros_VIGIA\\.venv-engine\\Scripts\\python.exe",
+    "demo_integrada_v3.py",
+    "--video",
+    "sintetico(1).mp4",
+    "--modelo",
+    "yolo26n.pt",
+    "--device",
+    "cuda",
+    "--reusar-calib",
+    "--headless",
+    "--largura-carga",
+    "0.6",
+    "--saida",
+    "reports\\etapa4-associacao\\nova-20261201-e1142aad\\engine-output",
+    "--dump",
+    "--api-url",
+    "http://127.0.0.1:8014",
+    "--camera-id",
+    "etapa4-assoc-e0328c7f2b"
+  ],
+  "cuda": true,
+  "gpu": "NVIDIA GeForce RTX 5050",
+  "kind": "recorded synthetic video; real YOLO CUDA; not live camera",
+  "provision_template": "RUN CAMERA CREATED_AT worker-a BLUE_TRACK worker-b RED_TRACK; dry-run then real only after exact confirmation"
+}

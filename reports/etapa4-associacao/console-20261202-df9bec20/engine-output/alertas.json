@@ -1,0 +1,61 @@
+[
+  {
+    "frame_id": 423,
+    "timestamp_ms": 14100,
+    "person_ids": [
+      5
+    ],
+    "level": "red",
+    "assessment": "geo3d_pendulum",
+    "approximate": false,
+    "scale": {
+      "person_height_px": 200.0,
+      "source": "homography_local_scale"
+    },
+    "swing_radius_m": 0.65,
+    "load_moving": true,
+    "unassessed_people": 0,
+    "signals": [],
+    "clip": "reports\\etapa4-associacao\\console-20261202-df9bec20\\engine-output\\clipes\\alerta_01_t14.1s.mp4"
+  },
+  {
+    "frame_id": 519,
+    "timestamp_ms": 17300,
+    "person_ids": [
+      12
+    ],
+    "level": "red",
+    "assessment": "geo3d_pendulum",
+    "approximate": false,
+    "scale": {
+      "person_height_px": 199.7,
+      "source": "homography_local_scale"
+    },
+    "swing_radius_m": 0.62,
+    "load_moving": false,
+    "unassessed_people": 0,
+    "signals": [
+      "people_grouped"
+    ],
+    "clip": "reports\\etapa4-associacao\\console-20261202-df9bec20\\engine-output\\clipes\\alerta_02_t17.3s.mp4"
+  },
+  {
+    "frame_id": 877,
+    "timestamp_ms": 29233,
+    "person_ids": [
+      5
+    ],
+    "level": "red",
+    "assessment": "geo3d_pendulum",
+    "approximate": false,
+    "scale": {
+      "person_height_px": 214.8,
+      "source": "homography_local_scale"
+    },
+    "swing_radius_m": 0.59,
+    "load_moving": false,
+    "unassessed_people": 0,
+    "signals": [],
+    "clip": "reports\\etapa4-associacao\\console-20261202-df9bec20\\engine-output\\clipes\\alerta_03_t29.2s.mp4"
+  }
+]

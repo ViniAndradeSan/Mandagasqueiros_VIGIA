@@ -1,0 +1,6 @@
+Torch 2.11.0+cu128 CUDA 12.8
+Available True
+GPU NVIDIA GeForce RTX 5050
+Tensor tensor([1.], device='cuda:0')
+OpenCV 5.1.0 CSRT True
+Ultralytics 8.4.221

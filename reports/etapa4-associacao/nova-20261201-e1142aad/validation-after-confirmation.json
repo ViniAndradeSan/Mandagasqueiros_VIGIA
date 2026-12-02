@@ -1,0 +1,19 @@
+{
+  "verdict": "ASSOCIACAO_REQUER_NOVA_RUN",
+  "confirmation_values_match": false,
+  "state": "finished",
+  "telemetry_age_s": 91.14100000000326,
+  "stale": true,
+  "run_finished": true,
+  "frame": 959,
+  "current_tracks": [
+    5
+  ],
+  "loss_or_change_since_capture": true,
+  "provisioner_executed": false,
+  "grants_created": false,
+  "credentials_created": false,
+  "private_env_unchanged": true,
+  "quick_tests_executed": false,
+  "full_tests_not_executed_reason": "Phase D rejected; phase E/F/G not started"
+}

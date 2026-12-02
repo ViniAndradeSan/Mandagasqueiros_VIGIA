@@ -1,0 +1,18 @@
+{
+  "generated_current": {
+    "canonical_sha256": "3b4a54b7acc46fc8f714e62a8317b67517c3604071662b0cfe96550dc00b5fb6",
+    "differences_vs_current": []
+  },
+  "docs": {
+    "canonical_sha256": "3b4a54b7acc46fc8f714e62a8317b67517c3604071662b0cfe96550dc00b5fb6",
+    "differences_vs_current": []
+  },
+  "stage1": {
+    "canonical_sha256": "3b4a54b7acc46fc8f714e62a8317b67517c3604071662b0cfe96550dc00b5fb6",
+    "differences_vs_current": []
+  },
+  "live": {
+    "canonical_sha256": "3b4a54b7acc46fc8f714e62a8317b67517c3604071662b0cfe96550dc00b5fb6",
+    "differences_vs_current": []
+  }
+}

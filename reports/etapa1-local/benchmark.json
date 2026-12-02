@@ -1,0 +1,9 @@
+{
+  "run_id": "38163ba9-58d4-4eed-bdb0-928ecd42cab7",
+  "samples": 30,
+  "measurement": "HTTP POST alert round-trip, simulated payload; includes client serialization, server handling and response",
+  "median_ms": 1.533,
+  "p95_ms": 1.727,
+  "min_ms": 1.414,
+  "max_ms": 1.846
+}

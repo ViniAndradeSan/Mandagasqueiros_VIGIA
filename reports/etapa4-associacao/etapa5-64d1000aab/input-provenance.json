@@ -1,0 +1,8 @@
+{
+  "duration_s": 120,
+  "reused_authorized_finite_synthetic_input": true,
+  "new_run_camera_and_bindings_required": true,
+  "fps": 15,
+  "no_loop": true,
+  "frames": 1800
+}

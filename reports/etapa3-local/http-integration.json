@@ -1,0 +1,105 @@
+{
+  "backend": "local FastAPI",
+  "run_id": "e8e60c39-175a-4f2d-9c8f-b9cb69f93ebe",
+  "checks": [
+    {
+      "name": "no cookie",
+      "status": 401
+    },
+    {
+      "name": "forged cookie",
+      "status": 401
+    },
+    {
+      "name": "authorized scoped runs",
+      "status": 200
+    },
+    {
+      "name": "real status",
+      "status": 200
+    },
+    {
+      "name": "real telemetry",
+      "status": 200
+    },
+    {
+      "name": "real alerts",
+      "status": 200
+    },
+    {
+      "name": "real metrics",
+      "status": 200
+    },
+    {
+      "name": "worker scoped status",
+      "status": 200
+    },
+    {
+      "name": "worker finished not evaluable",
+      "status": 200
+    },
+    {
+      "name": "worker filtered alerts",
+      "status": 200
+    },
+    {
+      "name": "worker metrics denied",
+      "status": 403
+    },
+    {
+      "name": "worker clip denied",
+      "status": 403
+    },
+    {
+      "name": "unassigned run denied",
+      "status": 403
+    },
+    {
+      "name": "query manipulation denied",
+      "status": 400
+    },
+    {
+      "name": "duplicate UUID denied",
+      "status": 400
+    },
+    {
+      "name": "post rejected",
+      "status": 405
+    },
+    {
+      "name": "head rejected",
+      "status": 405
+    },
+    {
+      "name": "no catch-all proxy",
+      "status": 404
+    },
+    {
+      "name": "full clip",
+      "status": 200
+    },
+    {
+      "name": "bounded range",
+      "status": 206
+    },
+    {
+      "name": "suffix range",
+      "status": 206
+    },
+    {
+      "name": "open range",
+      "status": 206
+    },
+    {
+      "name": "unsatisfiable range",
+      "status": 416
+    },
+    {
+      "name": "multi range denied",
+      "status": 400
+    }
+  ],
+  "static_files_scanned": 26,
+  "secret_markers_found": 0,
+  "clip_sha256": "a6c78f6e8a9e7b3b3e62be22e64947bd52bd6569db5ce5db6a77bf048ecba09f"
+}

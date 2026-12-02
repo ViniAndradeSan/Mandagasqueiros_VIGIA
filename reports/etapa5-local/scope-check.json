@@ -1,0 +1,12 @@
+{
+  "compared_existing_files": 87,
+  "changed_existing_files": [
+    "frontend/app/layout.tsx",
+    "frontend/app/page.tsx"
+  ],
+  "expected_changes": [
+    "frontend/app/page.tsx",
+    "frontend/app/layout.tsx"
+  ],
+  "protected_existing_changes": []
+}

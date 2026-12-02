@@ -1,0 +1,78 @@
+[
+  {
+    "path": "frontend/ETAPA4.md",
+    "sha256": "cb2f30496298c288761db81bb0ed538af9af1b9f9db758a1c812da7d34d08539"
+  },
+  {
+    "path": "frontend/lib/auth-store.ts",
+    "sha256": "5a4f19961c039d41357565a4de5bfc512fc9caeabb6cdd087adf280529908ed5"
+  },
+  {
+    "path": "frontend/README.md",
+    "sha256": "7d260aa63fa5242f1fc0c1afe8b6908ac9a1eca3c3fa4e35275f58b3585bb0da"
+  },
+  {
+    "path": "frontend/tests/redis-real-integration.ts",
+    "sha256": "6deff21c36f82f91375966157f90a19db8ee833cadb53d94014c277710a96054"
+  },
+  {
+    "path": "reports/etapa4-redis-real/audit.json",
+    "sha256": "9d20c03ff0ab766f16e4374356817b467ffb39f10e9938bf96b3cf46fe5af5ad"
+  },
+  {
+    "path": "reports/etapa4-redis-real/backend-tests.log",
+    "sha256": "cfe9254762f3f76f8ba1af05444c2a27d8d2842c953f8049df2fba80409fad9c"
+  },
+  {
+    "path": "reports/etapa4-redis-real/before.json",
+    "sha256": "1845cb06b9900160e5c029d6cf8585fa8bdf0bc1af81c7c45a9ee4af252a32ad"
+  },
+  {
+    "path": "reports/etapa4-redis-real/build.log",
+    "sha256": "bb7449d1a3063760fea43c331bf6ea6fcb657b178de668bcab8dbc0507cbcca3"
+  },
+  {
+    "path": "reports/etapa4-redis-real/integrity-check.json",
+    "sha256": "b27bfbf49f9991c476650db0ecd652657f819acbd6a16f76c1bf6ab03f5be641"
+  },
+  {
+    "path": "reports/etapa4-redis-real/preflight.log",
+    "sha256": "6d0fd875cd2354d3546745921b9b8bd3c9ee16d11be08fa130ec7d085e5efaeb"
+  },
+  {
+    "path": "reports/etapa4-redis-real/redis-integration.log",
+    "sha256": "1c291aa69b4d3bed1791337c4112e61859dfdb68f81b77a730b5ba1745c7a67b"
+  },
+  {
+    "path": "reports/etapa4-redis-real/redis-results.json",
+    "sha256": "cf963ba7af69ff7f3fb6635a0895bb92ef8a59c1c0937f515848357c45604de0"
+  },
+  {
+    "path": "reports/etapa4-redis-real/RESULTADO.md",
+    "sha256": "7e812ee28d690d8e517775d24769e6666fe919f207723526bbb725f9e326c827"
+  },
+  {
+    "path": "reports/etapa4-redis-real/secret-scan-final.json",
+    "sha256": "3a7302638f1f93a5a9b72d34323c167eb72647d0b860548bab9199ac0ef3d047"
+  },
+  {
+    "path": "reports/etapa4-redis-real/secret-scan.json",
+    "sha256": "be157d3582e7239ee2e0586c541778a5df7da975d8a1d2dc3e2242fc6d3891e9"
+  },
+  {
+    "path": "reports/etapa4-redis-real/security-final.log",
+    "sha256": "dfabf2da2b501d3ea1bc27bed8b21e712b57ed37030a1dd57aea3f611118db4a"
+  },
+  {
+    "path": "reports/etapa4-redis-real/TESTES_REDIS.md",
+    "sha256": "a4d1d252a305a7d4cefc188c0d3af51455e433b809355fd94b1ddd55b47d0e87"
+  },
+  {
+    "path": "reports/etapa4-redis-real/tests.log",
+    "sha256": "2b58a396bc5c4d02ab02992c6f0b8322ca866025333a3f5f7ee10484638fcdc0"
+  },
+  {
+    "path": "reports/etapa4-redis-real/typecheck.log",
+    "sha256": "eca248be76edf1d86b495d05a11705c68d45e78ce3ac262225af52c31b37a558"
+  }
+]

@@ -1,0 +1,26 @@
+Browser tab: 3, Title: "V.I.G.I.A. | Monitor", URL: "http://127.0.0.1:8000/".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 48, 53-54
++		48 text Fonte: video | 7b10cb8a-255a-48fd-9c8d-629e9caddac7
+~			49 text Execução encerrada
+~			50 text Não interpretar o último resultado como risco atual.
++			25 text Frame
++			27 text Pessoas
++			29 text Não avaliadas
++			53 text —
+~		31 heading Eventos críticos (3), Value: 2
+~			32 text Eventos críticos 
++			54 text (3)
++		55 text Consulta periódica REST. Eventos de vídeo são históricos ou demonstrativos.
++		56 container alerts
++			57 text CRÍTICO • frame 877
++			58 text IDs 5 | vídeo 29.23s
++			59 link Description: Abrir clipe (quando concluído), Value: 127.0.0.1:8000/api/v1/alerts/0c58ae2b-8834-4be0-8113-b82700131b64/clip?run_id=7b10cb8a-255a-48fd-9c8d-629e9caddac7
++			60 text CRÍTICO • frame 519
++			61 text IDs 12 | vídeo 17.30s
++			62 link Description: Abrir clipe (quando concluído), Value: 127.0.0.1:8000/api/v1/alerts/fd9880ac-68e3-4148-a54b-2ad5b74050fd/clip?run_id=7b10cb8a-255a-48fd-9c8d-629e9caddac7
++			63 text CRÍTICO • frame 423
++			64 text IDs 5 | vídeo 14.10s
++			65 link Description: Abrir clipe (quando concluído), Value: 127.0.0.1:8000/api/v1/alerts/ba38ffed-2b7b-44d9-829a-2f71c6caf057/clip?run_id=7b10cb8a-255a-48fd-9c8d-629e9caddac7
++		66 text 960 frames • 11 FPS • 3 alertas do motor
+The focused UI element is 0 AXWebArea V.I.G.I.A. | Monitor, URL: 127.0.0.1:8000/

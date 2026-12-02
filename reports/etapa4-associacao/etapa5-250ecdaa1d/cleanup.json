@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "registered": 9,
+  "deleted": 9,
+  "private_environment_unchanged": true,
+  "operational_credentials_file_absent": true
+}

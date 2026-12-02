@@ -1,0 +1,43 @@
+{
+  "scope": "synthetic_test_only",
+  "method": "preauthorized_synthetic_color_rule",
+  "human_confirmation": false,
+  "run": {
+    "camera_id": "etapa4-auto-3260f60129",
+    "source_mode": "video",
+    "run_id": "2db39673-b22d-4f52-a639-034031ec5828",
+    "created_at": "2026-12-02T21:34:25.833066Z",
+    "finished_at": null
+  },
+  "frame_id": 37,
+  "stability": {
+    "start": 7,
+    "end": 37,
+    "samples": 18
+  },
+  "people": [
+    {
+      "username": "worker-a",
+      "color": "azul",
+      "track_id": 1,
+      "bbox": [
+        711,
+        628,
+        793,
+        818
+      ]
+    },
+    {
+      "username": "worker-b",
+      "color": "vermelha",
+      "track_id": 2,
+      "bbox": [
+        1126,
+        627,
+        1209,
+        818
+      ]
+    }
+  ],
+  "assigned_at_ms": 1796247272940
+}
