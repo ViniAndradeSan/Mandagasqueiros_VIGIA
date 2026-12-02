@@ -7,3 +7,10 @@ __pycache__/
 .env
 /data/evidence/
 /saida/demo-api/
+
+# Web / Vercel (plano v2)
+node_modules/
+dist/
+.env*
+web_saida/
+.vercel

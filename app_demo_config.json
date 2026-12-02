@@ -1,9 +1,9 @@
 {
-  "video": "https://youtu.be/BSrQW8OUem0?si=Rg6JekwbitT23e6i",
+  "video": "C:/Users/vinic/Downloads/Mandagasqueiros_VIGIA/sintetico(1).mp4",
   "modelo": "yolo26n.pt",
   "imgsz": "480",
   "device": "auto",
-  "fonte_modo": "Câmera ou URL",
+  "fonte_modo": "Arquivo",
   "calib_nome": "",
   "resolucao": "",
   "fps_alvo": "",
