@@ -436,3 +436,28 @@ def abrir_fonte(valor: int | str, modo: str = "auto", **kwargs) -> Fonte:
     if modo == "camera":
         return FonteAoVivo(valor, **kwargs)
     return FonteArquivo(valor)
+
+
+def _slug(texto: str, limite: int = 40) -> str:
+    seguro = re.sub(r"[^A-Za-z0-9._-]+", "_", str(texto)).strip("._-")
+    return seguro[:limite] or "camera"
+
+
+def nome_calibracao(video: int | str, calib_nome: str | None = None,
+                    ao_vivo: bool = False) -> str:
+    """Nome base do arquivo `<nome>_calib.json`.
+
+    Mantem exatamente o stem do video no modo arquivo (compatibilidade com
+    calibracoes existentes). Para camera/URL gera um nome seguro, evitando
+    sobrescrever calibracoes e nomes invalidos como `0_calib.json`.
+    """
+    if calib_nome:
+        base = Path(str(calib_nome)).name
+        if base.lower().endswith(".json"):
+            base = base[:-5]
+        return _slug(base)
+    if not ao_vivo:
+        return Path(str(video)).stem
+    if isinstance(video, int):
+        return f"camera_{video}"
+    return "camera_" + _slug(str(video))

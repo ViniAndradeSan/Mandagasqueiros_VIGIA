@@ -11,6 +11,7 @@ from engine.source import (
     FonteArquivo,
     QuadroRecente,
     abrir_fonte,
+    nome_calibracao,
     normalizar_video,
 )
 
@@ -109,6 +110,15 @@ def test_fonte_ao_vivo_valida_resolucao_e_backend():
         FonteAoVivo(0, resolucao="720p")
     with pytest.raises(ValueError):
         FonteAoVivo(0, backend="inexistente")
+
+
+def test_nome_calibracao_preserva_video_e_gera_nome_seguro(tmp_path):
+    assert nome_calibracao("sintetico(1).mp4", ao_vivo=False) == "sintetico(1)"
+    assert nome_calibracao(0, ao_vivo=True) == "camera_0"
+    assert nome_calibracao("rtsp://192.168.0.20:8554/live", ao_vivo=True).startswith("camera_")
+    assert nome_calibracao(0, "celular-hotel", ao_vivo=True) == "celular-hotel"
+    assert nome_calibracao(0, "../segredo/celular-hotel.json", ao_vivo=True) == "celular-hotel"
+    assert nome_calibracao(1, "com espacos e barras/", ao_vivo=True) == "com_espacos_e_barras"
 
 
 # ---------------------------------------------------------------------------

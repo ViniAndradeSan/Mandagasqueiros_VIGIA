@@ -14,6 +14,14 @@ class GestorEvidencias:
         self.t_ult_evento = -999.0       # instante do ultimo alerta emitido (cooldown por EVENTO)
         self.on_clip_closed = None       # hook da integracao com a API (publisher.clip)
 
+    def ajustar_fps(self, fps):
+        """Atualiza o fps com a medicao ao vivo (buffer e novos clipes)."""
+        fps = max(1.0, min(60.0, float(fps)))
+        if abs(fps - self.fps) < 0.5:
+            return
+        self.fps = fps
+        self.buf = deque(self.buf, maxlen=max(1, int(CLIP_ANTES_S * fps)))
+
     @property
     def gravando(self):
         return self.writer is not None

@@ -72,15 +72,15 @@ Implementações:
 - [x] Teste unitário da conversão: `"0"` → `0`, `"ine.mp4"` → caminho, `"rtsp://..."` → URL, `"0"` com arquivo homônimo existente → arquivo.
 - [x] Testes unitários com fonte falsa: fila de 1 quadro, descarte de antigos, `t` monotônico, reconexão simulada.
 
-### Fase 2 — Integração no `pipeline.py` (1–2 dias)
-- [ ] Substituir `cap.read()`, `cap.get(FPS)`, `cap.set(POS_FRAMES, 0)` e `cap.release()` pela fonte.
-- [ ] Ajustar o tipo/validação de `--video` (hoje `str`) para a conversão de índice numérico.
-- [ ] Calibração ao vivo: calibrar no quadro atual e **não rebobinar**; iniciar rastreadores nesse mesmo quadro.
-- [ ] `t` vindo da fonte (arquivo: `frame_id/fps`; ao vivo: relógio real).
-- [ ] `--calib-nome` e nome seguro de arquivo quando `--video` não é caminho.
-- [ ] `GestorEvidencias` com fps medido no modo ao vivo.
-- [ ] Fim do loop: arquivo acaba; ao vivo só com `Q` ou Ctrl+C.
-- [ ] Estado `sem_imagem`: não calcular risco, não zerar alertas, registrar no log e na telemetria.
+### Fase 2 — Integração no `pipeline.py` (1–2 dias) — CONCLUÍDA
+- [x] Substituir `cap.read()`, `cap.get(FPS)`, `cap.set(POS_FRAMES, 0)` e `cap.release()` pela fonte.
+- [x] Ajustar o tipo/validação de `--video` (hoje `str`) para a conversão de índice numérico.
+- [x] Calibração ao vivo: calibrar no quadro atual e **não rebobinar**; iniciar rastreadores nesse mesmo quadro.
+- [x] `t` vindo da fonte (arquivo: `frame_id/fps`; ao vivo: relógio real).
+- [x] `--calib-nome` e nome seguro de arquivo quando `--video` não é caminho.
+- [x] `GestorEvidencias` com fps medido no modo ao vivo.
+- [x] Fim do loop: arquivo acaba; ao vivo só com `Q` ou Ctrl+C.
+- [x] Estado `sem_imagem`: não calcular risco, não zerar alertas, registrar no log e na telemetria. Evidência em `validacao_fase2/`.
 
 ### Fase 3 — API e dashboard (0,5 dia)
 - [ ] O schema já tem `SourceMode.CAMERA` (`app/schemas/runs.py`), então **não é preciso alterar o contrato**.

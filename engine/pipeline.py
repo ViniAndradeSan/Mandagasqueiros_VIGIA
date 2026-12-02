@@ -34,12 +34,27 @@ from .icada import Icada
 from .evidence import GestorEvidencias
 from .rendering import desenhar_zonas, desenhar_grade, desenhar_pessoa, desenhar_carga_cabo, desenhar_hud
 from . import geo3d
+from .source import ErroFonte, abrir_fonte, nome_calibracao
+from .telemetry import payload_sem_imagem
 from integration.publisher import Publisher
 
 
 def parse():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--video", default="ine.mp4")
+    ap.add_argument("--video", default="ine.mp4",
+                    help="arquivo de video, indice de camera (0, 1) ou URL (rtsp://, http://)")
+    ap.add_argument("--fonte", choices=("auto", "arquivo", "camera"), default="auto",
+                    help="origem dos quadros; auto decide pelo valor de --video")
+    ap.add_argument("--calib-nome", default=None,
+                    help="nome base do arquivo de calibracao (ex.: celular-hotel)")
+    ap.add_argument("--resolucao", default=None,
+                    help="resolucao pedida a camera ao vivo, no formato LxA (ex.: 1280x720)")
+    ap.add_argument("--fps-alvo", type=float, default=None,
+                    help="fps pedido a camera ao vivo (o fps real e medido em execucao)")
+    ap.add_argument("--timeout-sem-imagem", type=float, default=5.0,
+                    help="segundos sem quadro novo ate declarar sem_imagem (ao vivo)")
+    ap.add_argument("--backend-camera", choices=("auto", "dshow", "msmf", "v4l2"), default="auto",
+                    help="backend do OpenCV para camera local (dshow/msmf no Windows)")
     ap.add_argument("--api-url", default=os.getenv("VIGIA_API_URL"), help="URL base da API (opcional)")
     ap.add_argument("--camera-id", default=os.getenv("VIGIA_CAMERA_ID", "camera-01"))
     ap.add_argument("--headless", action="store_true", help="sem janela; exige calibracao salva")
@@ -89,20 +104,24 @@ def main():
     args = parse()
     out = Path(args.saida)
     (out / "clipes").mkdir(parents=True, exist_ok=True)
-    cap = cv2.VideoCapture(args.video)
-    ok, first = cap.read()
-    if not ok:
-        cap.release()
-        raise SystemExit(f"ERRO: nao consegui abrir '{args.video}'.")
+
+    fonte = abrir_fonte(
+        args.video, args.fonte,
+        resolucao=args.resolucao, fps_alvo=args.fps_alvo,
+        timeout_ler=0.25, backend=args.backend_camera,
+    )
+    calib_path = out / f"{nome_calibracao(args.video, args.calib_nome, fonte.ao_vivo)}_calib.json"
+    if args.headless and not (args.reusar_calib and calib_path.exists()):
+        raise SystemExit("--headless exige --reusar-calib e arquivo de calibracao existente")
+    try:
+        first = fonte.abrir()
+    except ErroFonte as exc:
+        raise SystemExit(f"ERRO: {exc}")
     H, W = first.shape[:2]
-    fps_video = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    fps_video = fonte.fps
 
     # ---- calibracao ----
     lente = None
-    calib_path = out / f"{Path(args.video).stem}_calib.json"
-    if args.headless and not (args.reusar_calib and calib_path.exists()):
-        cap.release()
-        raise SystemExit("--headless exige --reusar-calib e arquivo de calibracao existente")
     if args.reusar_calib and calib_path.exists():
         calib = json.loads(calib_path.read_text())
         if "ref_quad" not in calib["calibration"]:
@@ -174,7 +193,8 @@ def main():
         hx0, hy0 = c["hook_point"]
         gancho.iniciar(first, [hx0 - HOOK_BOX_PX / 2, hy0 - HOOK_BOX_PX / 2,
                                hx0 + HOOK_BOX_PX / 2, hy0 + HOOK_BOX_PX / 2])
-    cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+    if not fonte.ao_vivo:
+        fonte.rebobinar()                # ao vivo o primeiro quadro ja foi consumido
 
     bb0 = c["load_bbox"]
     c0 = ((bb0[0] + bb0[2]) / 2.0, (bb0[1] + bb0[3]) / 2.0)
@@ -294,19 +314,66 @@ def main():
     tecnico, tela_cheia = not args.cliente, False
     print("Rodando. Q sai | ESPACO pausa | R remarca | 1/2/3 altura da carga | G grade 2 m | H oculta/mostra info tecnica | F tela cheia")
 
-    publisher = Publisher(args.api_url, args.camera_id) if args.api_url else None
+    publisher = (Publisher(args.api_url, args.camera_id,
+                           source_mode="camera" if fonte.ao_vivo else "video")
+                 if args.api_url else None)
     if publisher:
         gestor.on_clip_closed = publisher.clip
+
+    # estado de perda de imagem (ao vivo): nunca vira "sem risco"
+    ultimo_frame_bom = None
+    ultimo_bbox = [int(v) for v in bb0]
+    ultimo_frame_mono = time.monotonic()
+    em_sem_imagem = False
+    ultimo_log_sem = -1e9
+    ultimo_envio_sem = -1e9
+
     try:
         while True:
             if args.max_frames is not None and frame_id >= args.max_frames:
                 break
-            ok, frame = cap.read()
+            ok, frame, t = fonte.ler()
             if not ok:
-                break
+                if not fonte.ao_vivo:
+                    break
+                agora = time.monotonic()
+                sem_ha = agora - ultimo_frame_mono
+                if sem_ha < args.timeout_sem_imagem:
+                    continue
+                em_sem_imagem = True
+                if agora - ultimo_log_sem >= 10.0:
+                    print(f"[fonte] SEM IMAGEM ha {sem_ha:.1f}s; tentando reconectar...", flush=True)
+                    ultimo_log_sem = agora
+                if not args.headless:
+                    base = ultimo_frame_bom if ultimo_frame_bom is not None else np.zeros((H, W, 3), np.uint8)
+                    tela = base.copy()
+                    cv2.rectangle(tela, (0, 0), (W - 1, H - 1), C_VERMELHO, 10)
+                    desenhar_hud(tela, "SEM IMAGEM", C_VERMELHO,
+                                 [f"Sem quadro novo ha {sem_ha:.1f} s",
+                                  "Verifique camera, cabo ou rede"],
+                                 [], fps_ema, False, len(gestor.alertas), tecnico)
+                    cv2.imshow(JANELA, tela)
+                    if (cv2.waitKey(1) & 0xFF) == ord("q"):
+                        break
+                if agora - ultimo_envio_sem >= 1.0:
+                    payload = payload_sem_imagem(
+                        frame_id, int(t * 1000), bbox_carga=ultimo_bbox,
+                        escala_px_por_m=ALTURA_PESSOA_M * plano.px_por_metro_em(prumo_px[1]),
+                        fonte_escala=plano.fonte, fov_info=fov_info)
+                    if dump:
+                        dump.write(json.dumps(payload) + "\n")
+                    if publisher:
+                        publisher.frame(payload)
+                    ultimo_envio_sem = agora
+                continue
+            if em_sem_imagem:
+                print(f"[fonte] imagem restabelecida apos {time.monotonic() - ultimo_frame_mono:.1f}s", flush=True)
+                em_sem_imagem = False
+                t_prev = time.time()
+            ultimo_frame_mono = time.monotonic()
             if lente is not None:
                 frame = lente.aplicar(frame)
-            t = frame_id / fps_video
+            ultimo_frame_bom = frame
 
             carga.atualizar(frame)
             gancho.atualizar(frame)
@@ -592,6 +659,8 @@ def main():
             desenhar_hud(frame, est_h, cor_h, info, sinais, fps_ema, gestor.gravando, len(gestor.alertas), tecnico,
                          aviso=(fov_info or {}).get("aviso_curto"))
 
+            if fonte.ao_vivo and frame_id and frame_id % 30 == 0:
+                gestor.ajustar_fps(fonte.fps)
             gestor.push(frame)
             if dump or publisher:
                 hp = None
@@ -687,7 +756,7 @@ def main():
             frame_id += 1
     finally:
         gestor.fechar()
-        cap.release()
+        fonte.fechar()
         if dump:
             dump.close()
         if not args.headless:
