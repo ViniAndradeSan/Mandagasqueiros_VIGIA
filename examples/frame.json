@@ -12,7 +12,9 @@
     "metodo": "geo3d_pendulum+scale",
     "gancho_m": 0.81,
     "divergencia_gancho_m": 0.02,
-    "fonte_altura": "prumo+gancho"
+    "fonte_altura": "prumo+gancho",
+    "gancho_rejeitado": false,
+    "S_gancho_m": 1.94
   },
   "vision": {
     "load": {
@@ -146,7 +148,8 @@
     "calibrado": false,
     "incerteza_graus": 1.5,
     "aviso": "FOV 86 graus fora da faixa tipica de celular (70-85). Delimitacao aproximada e conservadora: pode gerar alarmes adicionais e NAO garante cobertura integral da area de risco.",
-    "foco_diverge_pct": 5.4
+    "foco_diverge_pct": 5.4,
+    "nota": null
   },
   "margem_conservadora_m": 0.12
 }

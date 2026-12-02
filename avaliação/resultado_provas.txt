@@ -1,0 +1,52 @@
+=== 2.1 GUARDA DO GANCHO (falhas INJETADAS; gancho ativo = FOV confirmado) ===
+  gancho desliza 111 px no icamento e pisca | antes (sem guardas) : max |final-prumo|  1.89 m | maior salto  2.12 m | erro transporte 2.27 m
+  gancho desliza 111 px no icamento e pisca | depois (guardas)    : max |final-prumo|  0.59 m | maior salto  0.30 m | erro transporte 0.42 m
+PASS  2.1a falha detectavel (prumo valido): final a <= 1,0 m do prumo :: 0.59 m (antes 1.89 m)
+PASS  2.1a falha detectavel: nenhum salto > 1 m entre quadros :: 0.54 m (antes 2.17 m)
+LIMITE deriva lenta do rastreador DEPOIS do prumo congelar (antes): max |final-prumo| 1.89 m, erro transporte 2.10 m -> sem prumo valido nao ha juiz independente; so S plausivel/residuo/histerese/velocidade protegem
+LIMITE deriva lenta do rastreador DEPOIS do prumo congelar (depois): max |final-prumo| 1.47 m, erro transporte 2.19 m -> sem prumo valido nao ha juiz independente; so S plausivel/residuo/histerese/velocidade protegem
+PASS  2.1b S aparente de 6 m persistente (caso ine.mp4): gancho desligado, final a <= 0,5 m do prumo :: S ativo None, max |final-prumo| 0.33 m, maior salto 0.30 m
+FAIL  2.1b S da calibracao implausivel mas gancho depois consistente: recalibra (S ~ 1,95) e o erro fica <= 0,20 m :: S recalibrado 1.90 m, erro transporte 0.21 m
+PASS  2.1c histerese: medicao piscando (50% dos quadros) nao alterna a fonte nem salta :: 0 trocas de fonte, maior salto 0.30 m
+
+=== FOV: erro do prumo no chao no transporte (m). atual = so prumo (codigo antes das correcoes) ===
+  afasta_e_devolve  atual FOV75 0.28 | FOV86,6 0.14  ||  novo: FOV75 confirmado 0.14 | FOV86,6 GeoCalib 0.14 | FOV86,6 'confirmado' errado 1.41
+  aproxima          atual FOV75 0.33 | FOV86,6 0.67  ||  novo: FOV75 confirmado 0.14 | FOV86,6 GeoCalib 0.67 | FOV86,6 'confirmado' errado 1.03
+PASS  2.3 afasta_e_devolve: FOV 75 confirmado, erro <= 0,15 m :: 0.14 m (atual 0.28)
+PASS  2.1 afasta_e_devolve: FOV 86,6 nao confirmado, erro nao pior que o atual :: 0.14 m contra atual 0.14 m
+LIMITE afasta_e_devolve: se o operador CONFIRMA um FOV errado (86,6 em vez de 75), o erro sobe para 1.41 m (atual 0.14 m): --fov-confirmado e responsabilidade de quem usa
+PASS  2.3 aproxima: FOV 75 confirmado, erro <= 0,15 m :: 0.14 m (atual 0.33)
+PASS  2.1 aproxima: FOV 86,6 nao confirmado, erro nao pior que o atual :: 0.67 m contra atual 0.67 m
+LIMITE aproxima: se o operador CONFIRMA um FOV errado (86,6 em vez de 75), o erro sobe para 1.03 m (atual 0.67 m): --fov-confirmado e responsabilidade de quem usa
+  (histerese n_hist, FOV certo, aproxima): n=1: 0.139 m | n=3: 0.139 m | n=5: 0.139 m
+
+=== 2.2 RECALIBRAR S: cabo frouxo na calibracao (S medido 0,8 m, verdadeiro 1,95 m), FOV 75 confirmado ===
+PASS  2.2 FOV verdadeiro: recalibrar S conserta o cabo frouxo (<= 0,20 m e melhor que sem recalibrar) :: sem recal 0.33 m | com recal 0.16 m (S usado 1.90 m)
+FAIL  2.2 FOV errado (86.6, confirmado): recalibrar S nao piora :: sem recal 0.67 m | com recal 0.82 m
+
+=== 2.3 CONFIANCA NO FOV ===
+PASS  2.3 75 graus confirmado: sem aviso/banner, approximate=false, incerteza <= 2 :: confirmado +-2.0
+PASS  2.3 86,1 graus GeoCalib nao confirmado: banner e margem >= 0,9 m :: +-10.0, margem 1.00 m
+PASS  2.3 86,1 graus CONFIRMADO: so nota (fora da faixa), sem aviso, approximate=false :: nota: FOV 86 graus fora da faixa tipica de celular (70-85); confirmado informado, mantido
+PASS  2.3 75 graus manual NAO confirmado: aviso e incerteza 10 :: +-10.0
+PASS  2.3 lente de tabuleiro: calibrado, sem aviso :: tabuleiro +-1.5
+PASS  2.3 json de lente de origem nao comprovada: NAO e calibrado (10 graus) :: arquivo
+PASS  2.3 foco x homografia e so diagnostico (incerteza segue so a origem) :: diverge 0.0% / 21.7% sem alterar a incerteza
+
+=== 2.4 COOLDOWN e ICADA (alertas pelo GestorEvidencias real; pessoas do gabarito) ===
+  [FOV confirmado (gancho ativo)] afasta_e_devolve  evento real 14.0-19.5 s | alertas [(13.9, [1])]
+PASS  2.4 FOV confirmado (gancho ativo) / afasta_e_devolve: 1 alerta no evento, nenhum depois de 28 s :: no evento 1, depois de 28 s 0
+PASS  2.4 FOV confirmado (gancho ativo) / afasta_e_devolve: icada desliga ao apoiar e nao desliga em voo :: ligado apos 28,6 s: 0 quadros | em voo (4-24 s): 100.0%
+  [FOV confirmado (gancho ativo)] deposita_longe    evento real 14.0-19.5 s | alertas [(13.9, [1])]
+PASS  2.4 FOV confirmado (gancho ativo) / deposita_longe: 1 alerta no evento, nenhum depois de 28 s :: no evento 1, depois de 28 s 0
+PASS  2.4 FOV confirmado (gancho ativo) / deposita_longe: icada desliga ao apoiar e nao desliga em voo :: ligado apos 28,6 s: 0 quadros | em voo (4-24 s): 100.0%
+  [FOV NAO calibrado (gancho em sombra)] afasta_e_devolve  evento real 14.0-19.5 s | alertas [(13.9, [1])]
+PASS  2.4 FOV NAO calibrado (gancho em sombra) / afasta_e_devolve: 1 alerta no evento, nenhum depois de 28 s :: no evento 1, depois de 28 s 0
+PASS  2.4 FOV NAO calibrado (gancho em sombra) / afasta_e_devolve: icada desliga ao apoiar e nao desliga em voo :: ligado apos 28,6 s: 0 quadros | em voo (4-24 s): 100.0%
+  [FOV NAO calibrado (gancho em sombra)] deposita_longe    evento real 14.0-19.5 s | alertas [(13.9, [1]), (26.3, [2])]
+PASS  2.4 FOV NAO calibrado (gancho em sombra) / deposita_longe: 1 alerta no evento, nenhum depois de 28 s :: no evento 1, depois de 28 s 0
+PASS  2.4 FOV NAO calibrado (gancho em sombra) / deposita_longe: icada desliga ao apoiar e nao desliga em voo :: ligado apos 28,6 s: 0 quadros | em voo (4-24 s): 100.0%
+PASS  2.4 ID trocando no meio do evento (1 -> 101): continua 1 alerta :: alertas [(13.9, [1])]
+LIMITE deposita_longe SO COM PRUMO (sem gancho, nem em sombra): icada ligado apos 28,6 s em 33 quadros; alertas [(13.9, [1]), (26.3, [2])] -> o apoio precisa de uma altura (gancho ou cabo); so o prumo congela e a zona fantasma continua
+
+25 criterios passaram, 2 falharam

@@ -109,7 +109,11 @@ def preparar_lente(spec, frame):
     if not Path(spec).exists():
         raise SystemExit(f"Arquivo de lente nao encontrado: {spec}  (gere com calibrar_lente.py)")
     h, w = frame.shape[:2]
-    return lente_de_arquivo(spec).ajustar_para(w, h), {"fonte": f"arquivo {spec}"}
+    import json
+    d = json.loads(Path(spec).read_text(encoding="utf-8"))
+    # calibrar_lente.py (tabuleiro) grava rms_px/n_imagens; um json sem isso tem origem nao comprovada (ex.: salvo de um GeoCalib)
+    origem = "tabuleiro" if "rms_px" in d else "arquivo"
+    return lente_de_arquivo(spec).ajustar_para(w, h), {"fonte": f"{origem} {spec}", "rms_px": d.get("rms_px")}
 
 
 # ============================ CHAO (ArUco) ============================

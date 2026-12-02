@@ -1,0 +1,37 @@
+{
+  "video": "sintetico(1).mp4",
+  "frames": 960,
+  "alertas_criticos": 1,
+  "fps_medio": 5.2,
+  "pct_indeterminado": 0.0,
+  "pct_aproximado": 0.0,
+  "angulo_max_observado_deg": 8.2,
+  "cobertura_balanco_pct": 100.0,
+  "escala_px_por_m": 105.1,
+  "escala_fonte": "homography_local_scale",
+  "modelo": "yolo26n.pt",
+  "imgsz": 928,
+  "largura_carga_m": 0.6,
+  "profundidade": {
+    "metodo": "prumo+escala",
+    "pct_fusao_escala": 6.9,
+    "pct_prumo_congelado": 58.1,
+    "pct_escala_descartada": 32.4,
+    "erro_altura_admitido_m": 0.1,
+    "erro_altura_medio_m": 0.1,
+    "pct_altura_por_gancho": 76.1
+  },
+  "fov": {
+    "graus": 75.0,
+    "fonte": "confirmado",
+    "calibrado": true,
+    "incerteza_graus": 2.0,
+    "aviso": null,
+    "nota": null,
+    "foco_diverge_pct": 13.5
+  },
+  "zona_conservadora": {
+    "margem_media_m": 0.43,
+    "margem_max_m": 1.1
+  }
+}

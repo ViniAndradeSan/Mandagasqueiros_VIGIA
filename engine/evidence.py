@@ -1,7 +1,7 @@
 from pathlib import Path
 from collections import deque
 import cv2
-from .config import CLIP_ANTES_S, CLIP_DEPOIS_S, T_GRACA_S, T_ALERTA_S, T_COOLDOWN_S
+from .config import CLIP_ANTES_S, CLIP_DEPOIS_S, T_GRACA_S, T_ALERTA_S, T_COOLDOWN_S, T_COOLDOWN_EVENTO_S
 
 
 class GestorEvidencias:
@@ -10,6 +10,8 @@ class GestorEvidencias:
         self.buf = deque(maxlen=max(1, int(CLIP_ANTES_S * fps)))
         self.writer, self.restante, self.atual, self.alertas, self.exp = None, 0, None, [], {}
         self.n_clipes = 0
+        self.ult_alerta = {}             # ultimo alerta por ID: NAO e apagado quando a exposicao reinicia (liberada=False)
+        self.t_ult_evento = -999.0       # instante do ultimo alerta emitido (cooldown por EVENTO)
         self.on_clip_closed = None       # hook da integracao com a API (publisher.clip)
 
     @property
@@ -18,25 +20,37 @@ class GestorEvidencias:
 
     def exposicao(self, t, ids_vermelho, ids_fora=(), liberada=True):
         """ids_vermelho: pessoas COM ID na zona vermelha. ids_fora: pessoas com ID detectadas FORA dela
-        (saiu da zona: reinicia a contagem). Pessoa nao detectada no quadro so segue pela graca."""
+        (saiu da zona: reinicia a contagem). Pessoa nao detectada no quadro so segue pela graca.
+        Cooldown em DOIS niveis: por ID (T_COOLDOWN_S) e por EVENTO (T_COOLDOWN_EVENTO_S). O ultimo alerta de cada ID sobrevive ao
+        reinicio da exposicao, e um ID novo na borda (troca de ID do rastreador, pessoa que sai e entra) dentro de um evento ja
+        alertado NAO gera segundo alerta: e acrescentado a person_ids do evento atual."""
         ativos, novos, dur = set(), [], {}
         for pid in ids_fora:
             if pid in self.exp:
-                self.exp[pid]["ult"] = -999.0   # reinicia a permanencia, mas lembra o ultimo alerta
+                self.exp[pid]["ult"] = -999.0   # reinicia a permanencia
         if not liberada:
-            self.exp.clear()
+            self.exp.clear()                    # (ult_alerta e t_ult_evento persistem)
             return ativos, novos, dur
+        candidatos = []
         for pid in ids_vermelho:
-            e = self.exp.setdefault(pid, {"ini": t, "ult": t, "ultimo_alerta": -999.0})
+            e = self.exp.setdefault(pid, {"ini": t, "ult": t})
             if t - e["ult"] > T_GRACA_S:
                 e["ini"] = t
             e["ult"] = t
             dur[pid] = t - e["ini"]
             if dur[pid] >= T_ALERTA_S:
                 ativos.add(pid)
-                if (t - e["ultimo_alerta"]) >= T_COOLDOWN_S:
-                    e["ultimo_alerta"] = t
-                    novos.append(pid)
+                if (t - self.ult_alerta.get(pid, -999.0)) >= T_COOLDOWN_S:
+                    candidatos.append(pid)
+        if candidatos:
+            for pid in candidatos:
+                self.ult_alerta[pid] = t        # nao volta a candidatar este ID ate o cooldown vencer
+            if (t - self.t_ult_evento) < T_COOLDOWN_EVENTO_S:
+                if self.atual is not None:      # mesmo evento: so registra quem entrou
+                    self.atual["person_ids"] = sorted(set(self.atual["person_ids"]) | set(candidatos))
+            else:
+                novos = candidatos
+                self.t_ult_evento = t
         return ativos, novos, dur
 
     def disparar(self, alerta):

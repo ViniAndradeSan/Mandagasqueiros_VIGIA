@@ -1,0 +1,6 @@
+T0 numerico do texto: z_prumo=1.0, z_gancho=2.1, prumo_ok -> z=1.00 div=1.10 fonte=prumo rejeitado=True
+T1 quatro quadros validos continuam no prumo; no quinto o gancho pode ser usado -> ['prumo', 'prumo', 'prumo', 'prumo', 'prumo+gancho'] OK
+T2 apos 5 validos, divergencia 1,1 m -> retorno IMEDIATO ao prumo, divergencia registrada: z=1.00 div=1.10 fonte=prumo rejeitado=True OK
+T3 apos a rejeicao, UM quadro valido isolado nao reativa o gancho: fonte=prumo OK
+T4 S fora dos limites -> gancho rejeitado: [False, True, True, False, False] (esperado F,T,T,F,F)
+T5 prumo indisponivel (congelado): comparacao NAO e juiz; fonte=gancho(prumo congelado) rejeitado=False divergencia=1.10 (informativa; prumo_ok=False vai no JSON)

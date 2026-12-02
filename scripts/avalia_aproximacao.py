@@ -21,7 +21,8 @@ sys.path.insert(0, str(RAIZ))
 from engine import geo3d, fov as fovmod                      # noqa: E402
 from engine.risk import calcular_zonas, margem_conservadora_m  # noqa: E402
 from engine.config import (RAIO_PESSOA_M, TAU_DECAI_R_S, LIM_DIVERGENCIA_ALTURA_M,  # noqa: E402
-                           V_ICAMENTO_MAX_MS, TAU_ALTURA_GANCHO_S, GANCHO_RESIDUO_MAX_PX, ALTURA_MAX_GANCHO_M)
+                           V_ICAMENTO_MAX_MS, TAU_ALTURA_GANCHO_S, GANCHO_RESIDUO_MAX_PX, ALTURA_MAX_GANCHO_M,
+                           GANCHO_DIVERGENCIA_REJEITA_M, GANCHO_HISTERESE_N, V_SAIDA_ALTURA_MS)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--sementes", type=int, default=2)
@@ -94,7 +95,8 @@ def rodar(fr, metodo, fov_graus, seed):
     alt = geo3d.AlturaCarga(g, Z0)
     altg = geo3d.AlturaGancho(g, pend.S, Z0, hmax=ALTURA_MAX_GANCHO_M, tau=TAU_ALTURA_GANCHO_S, vmax=V_ICAMENTO_MAX_MS,
                               resid_max=GANCHO_RESIDUO_MAX_PX) if pend.S else None
-    fi = fovmod.avaliar_fov(g, QUAD, (4.0, 6.0), W, None, False)          # FOV informado a mao: 'manual'
+    fi = fovmod.avaliar_fov(g, QUAD, (4.0, 6.0), W, None, False)          # FOV informado a mao: 'manual' (incerteza 10 graus)
+    fus = geo3d.FusaoAltura(LIM_DIVERGENCIA_ALTURA_M, GANCHO_DIVERGENCIA_REJEITA_M, PESO, GANCHO_HISTERESE_N, V_SAIDA_ALTURA_MS)
     c0 = ((b0[0] + b0[2]) / 2, (b0[1] + b0[3]) / 2)
     prumo, lw0 = fr[0]["base"], b0[2] - b0[0]
     hist, Rm, tp, rows, custo = collections.deque(), 0.0, None, [], []
@@ -115,11 +117,12 @@ def rodar(fr, metodo, fov_graus, seed):
                 if metodo == "novo" and altg is not None:
                     if not icada:
                         altg.reset()
+                        fus.reset()
                     else:
                         t0 = time.perf_counter()
-                        zg, gok, _ = altg.atualizar(q["t"], cx, cy, hk, icada)
+                        zg, gok, _ = altg.atualizar(q["t"], cx, cy, hk, icada, z, alt.ok)
                         custo.append(time.perf_counter() - t0)
-                        z, div, _f = geo3d.fundir_altura(z, alt.ok, zg if gok else None, gok, LIM_DIVERGENCIA_ALTURA_M, PESO)
+                        z, div, _f, _r = fus.atualizar(q["t"], z, alt.ok, zg if gok else None, gok, altg.versao)
             zc = g.zc_por_altura(cx, cy, z)
             X, Y, _ = g.ponto(cx, cy, zc)
         err = math.hypot(X - q["x"], Y - q["y"])

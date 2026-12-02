@@ -241,26 +241,81 @@ class AlturaCarga:
         return self.z
 
 
-class AlturaGancho:
-    """Altura do centro da carga pelo GANCHO. O gancho pende S acima do centro da carga (S medido na calibracao). Para cada altura
-    candidata z, o pixel da carga da o ponto do chao; o gancho previsto fica S acima dele; vence o z em que o gancho previsto cai
-    no pixel do gancho observado. Diferente do prumo fixo, aproximar da camera NAO e confundido com descer.
-    Limites: o balanco em profundidade desloca o gancho (~ruido de 0,1 m em z) e um FOV errado enviesa (ver FOV_M_POR_GRAU)."""
+def s_plausivel(S, altura_ponte=None, z_cg0=0.0, s_min=0.3, s_max=4.0, folga=0.3):
+    """S = gancho acima do CENTRO da carga. Sem altura da ponte: s_min <= S <= s_max. Com ela: S <= ponte - z_cg0 - folga."""
+    if S is None or not math.isfinite(S) or S < s_min:
+        return False
+    return S <= (altura_ponte - z_cg0 - folga if altura_ponte else s_max)
 
-    def __init__(self, g3, S, z0, hmax=8.0, passo=0.02, tau=0.4, vmax=1.0, resid_max=25.0, sigma_px=3.0):
-        self.g3, self.S, self.z0, self.vmax, self.tau, self.resid_max, self.sigma_px = g3, float(S), float(z0), vmax, tau, resid_max, sigma_px
+
+class AlturaGancho:
+    """Altura do centro da carga pelo GANCHO. O gancho pende S acima do centro da carga. Para cada altura candidata z, o pixel da carga
+    da o ponto do chao; o gancho previsto fica S acima dele; vence o z em que ele cai no pixel do gancho observado. Diferente do prumo
+    fixo, aproximar da camera NAO e confundido com descer.
+
+    S (comprimento do cabo) vem de DOIS lugares:
+      - S0, medido com a carga parada na calibracao (so vale se plausivel: o cabo pode estar frouxo ou o rastreador no lugar errado);
+      - recalibracao no INICIO do icamento (cabo esticado, prumo valido, z baixo): S_i = altura do gancho - altura do prumo; aceita a
+        mediana se estavel e plausivel, e congela ate a carga pousar.
+    Sem S plausivel o gancho fica DESLIGADO (ok=False) e vale o prumo.
+    Limites: o balanco desloca o gancho na horizontal (~100 px) sem enviesar z; um FOV errado enviesa (ver FOV_M_POR_GRAU)."""
+
+    def __init__(self, g3, S0, z0, altura_ponte=None, hmax=8.0, passo=0.02, tau=0.4, vmax=1.0, resid_max=80.0, sigma_px=3.0,
+                 s_min=0.3, s_max=4.0, folga_ponte=0.3, recal=True, recal_z_extra=0.5, recal_desvio=0.1, recal_min=3, recal_tol=0.3):
+        self.g3, self.z0, self.vmax, self.tau, self.resid_max, self.sigma_px = g3, float(z0), vmax, tau, resid_max, sigma_px
+        self.Hp, self.s_lim, self.folga, self.recal = altura_ponte, (s_min, s_max), folga_ponte, recal
+        self.recal_z, self.recal_dev, self.recal_n, self.recal_tol = recal_z_extra, recal_desvio, recal_min, recal_tol
+        self.versao = 0                                       # sobe quando S muda (a fusao solta a trava de 'suspeito')
+        self.S0 = float(S0) if S0 is not None else None
         self.hs = np.arange(z0, hmax, passo)
         self.passo = passo
         self.reset()
 
-    def reset(self):
-        self.z, self.vz, self.ok, self.sig, self.t_prev = self.z0, 0.0, True, 0.0, None
+    def plausivel(self, S):
+        return s_plausivel(S, self.Hp, self.z0, self.s_lim[0], self.s_lim[1], self.folga)
 
-    def atualizar(self, t, cx, cy, hook_px, icada):
-        """Retorna (z, ok, incerteza_m). ok=False: sem medida valida neste quadro (mantem a ultima altura)."""
+    def reset(self):
+        """Carga apoiada: volta ao S da calibracao (se plausivel) e libera nova recalibracao no proximo icamento."""
+        self.z, self.vz, self.ok, self.sig, self.t_prev = self.z0, 0.0, True, 0.0, None
+        self.S = self.S0 if self.plausivel(self.S0) else None
+        self.S_origem = "calibracao" if self.S is not None else None
+        self.travado, self._amostras = False, []
+
+    def _recalibrar(self, cx, cy, hook_px, z_prumo, prumo_ok):
+        """S_i = altura do gancho - altura do CENTRO DA CARGA, as duas pelo mesmo prumo e SEM filtro: o atraso do z_prumo suavizado
+        (que enviesava S durante o icamento) some. So vale com o prumo valido (carga nao andou de lado) e o cabo vertical."""
+        if self.travado or not self.recal or not prumo_ok or z_prumo is None:
+            return
+        if z_prumo > self.z0 + self.recal_z:                 # passou do inicio do icamento sem aceitar: mantem o que tem
+            self._amostras = []
+            self.travado = True
+            return
+        tol = 0.04 * max(self.g3.W, self.g3.H)
+        hh, res_h = self.g3.altura_no_prumo(hook_px[0], hook_px[1])
+        hl, res_l = self.g3.altura_no_prumo(cx, cy)
+        if res_h > tol or res_l > tol:                       # gancho/carga fora do prumo (cabo inclinado, rastreador longe): amostra ruim
+            return
+        self._amostras.append(hh - hl)
+        a = np.array(self._amostras[-12:])
+        if len(a) >= self.recal_n and float(a.std()) < self.recal_dev:
+            S = float(np.median(a))
+            if self.plausivel(S):
+                self.travado = True
+                # S medido em repouso e mais exato com o cabo vertical; so troca se ele esta comprovadamente errado (ausente, implausivel
+                # ou diferente > recal_tol: cabo frouxo na calibracao). Trocar sempre piorou o caso de FOV certo (0,16 -> 0,21 m).
+                if self.S is None or abs(S - self.S) > self.recal_tol:
+                    self.S, self.S_origem = S, "icamento"
+                    self.versao += 1
+
+    def atualizar(self, t, cx, cy, hook_px, icada, z_prumo=None, prumo_ok=False):
+        """Retorna (z, ok, incerteza_m). ok=False: sem medida valida neste quadro (gancho desligado ou residuo alto)."""
         if not icada:
             self.reset()
             return self.z, True, 0.0
+        self._recalibrar(cx, cy, hook_px, z_prumo, prumo_ok)
+        if self.S is None:
+            self.ok = False
+            return self.z, False, 0.0
         g3, hs = self.g3, self.hs
         X, Y, zc = g3.pontos_em_alturas(cx, cy, hs)
         u, v = g3.proj_hs(X, Y, hs + self.S)
@@ -296,16 +351,70 @@ class AlturaGancho:
         return self.z, True, self.sig
 
 
-def fundir_altura(z_prumo, prumo_ok, z_gancho, gancho_ok, lim_div=0.30, peso_gancho=0.5):
-    """Funde as duas alturas. Retorna (z, divergencia_m, fonte).
-    Sem gancho: so o prumo. Concordam (<= lim_div) e o prumo nao congelou: media ponderada (peso_gancho). Discordam, ou o prumo congelou: confia no GANCHO
-    (e ele que nao se confunde com a aproximacao da camera) e devolve a divergencia, que alarga a zona CONSERVADORA (nao a vermelha)."""
-    if not gancho_ok or z_gancho is None:
-        return z_prumo, 0.0, "prumo"
-    div = abs(z_gancho - z_prumo)
-    if prumo_ok and div <= lim_div:
-        return (1.0 - peso_gancho) * z_prumo + peso_gancho * z_gancho, div, "prumo+gancho"
-    return z_gancho, div, "gancho"
+class FusaoAltura:
+    """Funde a altura do prumo (AlturaCarga) com a do gancho (AlturaGancho). Estado: histerese e limite de variacao.
+    Retorna (z, divergencia_m, fonte, gancho_rejeitado).
+      - com o prumo valido, gancho que discorda > lim_rejeita e REJEITADO (rastreador/geometria falhando, nao 'o prumo errou'):
+        volta ao prumo IMEDIATAMENTE, exige n_hist quadros validos para voltar e devolve a divergencia (que alarga a zona conservadora).
+        Medicao que apenas PISCA (ausente/residuo alto) segue a histerese de n_hist invalidos, que segura o ultimo valor sem saltar;
+      - TRAVA: rejeitado em n_suspeito quadros seguidos, o gancho fica 'suspeito' ate reset() (carga pousar). Sem isso, quando o
+        prumo congela (carga andou de lado) o gancho defeituoso voltava a parecer valido e a altura saltava;
+      - so passa a usar o gancho apos n_hist quadros validos seguidos e so larga apos n_hist invalidos seguidos (medicao que pisca
+        nao causa saltos);
+      - com o prumo congelado (carga andou de lado) nao ha como julgar o gancho contra ele; valem S plausivel, residuo, velocidade
+        maxima do filtro e esta histerese;
+      - a altura fundida nunca varia mais que vmax_saida m/s."""
+
+    def __init__(self, lim_consenso=0.30, lim_rejeita=1.0, peso_gancho=0.5, n_hist=5, vmax_saida=1.5, n_suspeito=3):
+        self.lim_consenso, self.lim_rejeita, self.peso, self.n_hist, self.vmax = lim_consenso, lim_rejeita, peso_gancho, n_hist, vmax_saida
+        self.n_suspeito = n_suspeito
+        self.reset()
+
+    def reset(self):
+        self.usando, self.n_val, self.n_inv, self.z_prev, self.t_prev = False, 0, 0, None, None
+        self.n_rej, self.suspeito, self.versao_S = 0, False, 0
+
+    def atualizar(self, t, z_prumo, prumo_ok, z_gancho, gancho_ok, versao_S=0):
+        if versao_S != self.versao_S:                          # S foi recalibrado: a hipotese que causou a rejeicao mudou
+            self.versao_S, self.n_rej, self.suspeito = versao_S, 0, False
+        div, rejeitado, valido = 0.0, False, False
+        if gancho_ok and z_gancho is not None:
+            div = abs(z_gancho - z_prumo)
+            if prumo_ok and div > self.lim_rejeita:
+                rejeitado = True
+                self.usando, self.n_val = False, 0   # divergencia extrema com o prumo valido: volta ao prumo NA HORA e exige n_hist validos
+                self.n_rej += 1
+                if self.n_rej >= self.n_suspeito:
+                    self.suspeito = True        # discordou do prumo VALIDO em quadros seguidos: nao confia mais ate a carga pousar
+            else:
+                self.n_rej = 0
+                valido = not self.suspeito
+        if self.suspeito:
+            rejeitado, div = True, (div if (gancho_ok and z_gancho is not None) else 0.0)
+        if valido:
+            self.n_val, self.n_inv = self.n_val + 1, 0
+        else:
+            self.n_val, self.n_inv = 0, self.n_inv + 1
+        if not self.usando and self.n_val >= self.n_hist:
+            self.usando = True
+        elif self.usando and self.n_inv >= self.n_hist:
+            self.usando = False
+        if self.usando and valido:
+            if prumo_ok and div <= self.lim_consenso:
+                z, fonte = (1.0 - self.peso) * z_prumo + self.peso * z_gancho, "prumo+gancho"
+            elif prumo_ok:
+                z, fonte = z_gancho, "gancho"
+            else:                                              # prumo congelado: a divergencia e so informativa (nao ha juiz)
+                z, fonte = z_gancho, "gancho(prumo congelado)"
+        elif self.usando:                                      # medicao piscou dentro da histerese: segura o ultimo valor
+            z, fonte = (self.z_prev if self.z_prev is not None else z_prumo), "gancho(retido)"
+        else:
+            z, fonte = z_prumo, "prumo"
+        dt = 0.0 if (self.t_prev is None) else max(t - self.t_prev, 0.0)
+        if self.z_prev is not None and dt > 0:
+            z = min(max(z, self.z_prev - self.vmax * dt), self.z_prev + self.vmax * dt)
+        self.z_prev, self.t_prev = z, t
+        return z, (div if (rejeitado or (self.usando and valido)) else 0.0), fonte, rejeitado
 
 
 class Pendulo3D:

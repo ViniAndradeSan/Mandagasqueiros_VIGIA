@@ -73,7 +73,9 @@ class Depth(Contract):
     metodo: Assessment
     gancho_m: float | None = None             # altura pelo gancho (cabo de comprimento conhecido)
     divergencia_gancho_m: NonNegativeFloat | None = None
-    fonte_altura: str | None = None           # prumo | gancho | prumo+gancho
+    fonte_altura: str | None = None           # prumo | gancho | prumo+gancho | gancho(retido)
+    gancho_rejeitado: bool | None = None      # gancho descartado por discordar > 1 m do prumo valido
+    S_gancho_m: PositiveFloat | None = None   # gancho acima do centro da carga em uso (calibracao ou recalibrado no icamento)
 
 
 class DepthSummary(Contract):
@@ -94,6 +96,7 @@ class FovInfo(Contract):
     calibrado: bool
     incerteza_graus: NonNegativeFloat
     aviso: str | None = None
+    nota: str | None = None                   # ex.: FOV confirmado/tabuleiro fora da faixa tipica (nao e aviso)
     foco_diverge_pct: NonNegativeFloat | None = None
 
 

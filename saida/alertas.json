@@ -1,0 +1,21 @@
+[
+  {
+    "frame_id": 372,
+    "timestamp_ms": 12400,
+    "person_ids": [
+      1
+    ],
+    "level": "red",
+    "assessment": "geo3d_pendulum",
+    "approximate": true,
+    "scale": {
+      "person_height_px": 173.8,
+      "source": "homography_local_scale"
+    },
+    "swing_radius_m": 0.27,
+    "load_moving": false,
+    "unassessed_people": 0,
+    "signals": [],
+    "clip": "C:\\Users\\vinic\\Downloads\\Mandagasqueiros_VIGIA\\saida\\clipes\\alerta_01_t12.4s.mp4"
+  }
+]
