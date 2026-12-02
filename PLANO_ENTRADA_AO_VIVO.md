@@ -60,17 +60,17 @@ Implementações:
 
 ## 4. Fases
 
-### Fase 0 — Preparação (0,5 dia)
-- [ ] Criar branch `feat/entrada-ao-vivo`.
-- [ ] Rodar a suíte atual e guardar uma **linha de base** com `ine.mp4` e `sintetico(1).mp4` (`resumo.json`, `frames.jsonl`) para comparar depois.
-- [ ] Confirmar que `pytest` passa (instalar `requirements-api-dev.txt`).
-- [ ] `relatorio.md` aparece como **deletado** na working tree (`git status`: ` D relatorio.md`). Restaurar com `git restore relatorio.md` (ele é o modelo do relatório de validação da Fase 5) ou definir outro modelo.
+### Fase 0 — Preparação (0,5 dia) — CONCLUÍDA
+- [x] Criar branch `feat/entrada-ao-vivo`.
+- [x] Rodar a suíte atual e guardar uma **linha de base** com `ine.mp4` e `sintetico(1).mp4` (`resumo.json`, `frames.jsonl`) para comparar depois. Artefatos em `baseline_fase0/`; `frames.jsonl` byte a byte idêntico à referência.
+- [x] Confirmar que `pytest` passa (instalar `requirements-api-dev.txt`). Resultado: 33 passed.
+- [x] `relatorio.md` aparece como **deletado** na working tree (`git status`: ` D relatorio.md`). Restaurar com `git restore relatorio.md` (ele é o modelo do relatório de validação da Fase 5) ou definir outro modelo.
 
-### Fase 1 — Camada de fonte (1 dia)
-- [ ] Criar `engine/source.py` com `FonteArquivo` e `FonteAoVivo`.
-- [ ] Função `abrir_fonte(valor, modo)` com a lógica de `auto` e a **conversão de `"0"`/`"1"` para `int`**.
-- [ ] Teste unitário da conversão: `"0"` → `0`, `"ine.mp4"` → caminho, `"rtsp://..."` → URL, `"0"` com arquivo homônimo existente → arquivo.
-- [ ] Testes unitários com fonte falsa: fila de 1 quadro, descarte de antigos, `t` monotônico, reconexão simulada.
+### Fase 1 — Camada de fonte (1 dia) — CONCLUÍDA
+- [x] Criar `engine/source.py` com `FonteArquivo` e `FonteAoVivo`.
+- [x] Função `abrir_fonte(valor, modo)` com a lógica de `auto` e a **conversão de `"0"`/`"1"` para `int`**.
+- [x] Teste unitário da conversão: `"0"` → `0`, `"ine.mp4"` → caminho, `"rtsp://..."` → URL, `"0"` com arquivo homônimo existente → arquivo.
+- [x] Testes unitários com fonte falsa: fila de 1 quadro, descarte de antigos, `t` monotônico, reconexão simulada.
 
 ### Fase 2 — Integração no `pipeline.py` (1–2 dias)
 - [ ] Substituir `cap.read()`, `cap.get(FPS)`, `cap.set(POS_FRAMES, 0)` e `cap.release()` pela fonte.
