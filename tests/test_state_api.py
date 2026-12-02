@@ -78,6 +78,23 @@ def test_stale_and_retry_does_not_refresh(env):
     assert get(c,"status",rid).json()["state"] == "receiving"
 
 
+def test_camera_run_accepts_source_mode_and_goes_stale(env):
+    """Fase 3: camera e um SourceMode valido e o estado stale e o cenario real dela."""
+    c, clock = env
+    r = c.post(P+"runs", json={"camera_id": "celular-01", "source_mode": "camera"})
+    assert r.status_code == 201, r.text
+    assert r.json()["source_mode"] == "camera"
+    rid = r.json()["run_id"]
+    assert get(c, "status", rid).json()["state"] == "waiting"
+    assert post_frame(c, rid).status_code == 200
+    assert get(c, "status", rid).json()["state"] == "receiving"
+    clock[0] += 5.0
+    status = get(c, "status", rid).json()
+    assert status["state"] == "stale"
+    assert status["run"]["source_mode"] == "camera"
+    assert get(c, "telemetry/latest", rid).json()["stale"] is True
+
+
 def test_out_of_order_and_conflicting_frames(env):
     c, _ = env
     rid = new_run(c); assert post_frame(c,rid).status_code == 200

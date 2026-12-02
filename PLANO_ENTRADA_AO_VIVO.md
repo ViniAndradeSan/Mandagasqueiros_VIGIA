@@ -82,12 +82,12 @@ Implementações:
 - [x] Fim do loop: arquivo acaba; ao vivo só com `Q` ou Ctrl+C.
 - [x] Estado `sem_imagem`: não calcular risco, não zerar alertas, registrar no log e na telemetria. Evidência em `validacao_fase2/`.
 
-### Fase 3 — API e dashboard (0,5 dia)
-- [ ] O schema já tem `SourceMode.CAMERA` (`app/schemas/runs.py`), então **não é preciso alterar o contrato**.
-- [ ] `engine/pipeline.py` cria `Publisher(args.api_url, args.camera_id)` sem `source_mode` (default `"video"`, então nada muda para quem não usa câmera). Passar `source_mode="camera" if fonte.ao_vivo else "video"`.
-- [ ] O `source_mode` deve ser **derivado da fonte real (`fonte.ao_vivo`)**, e não de `--fonte`: no modo `auto` a decisão vem do valor de `--video`, e usar só a flag registraria a execução com o modo errado.
-- [ ] Verificar no dashboard o comportamento do estado `stale` (5 s) com câmera, que é o cenário real dele.
-- [ ] Rodar `tests/` e `scripts/simulate_api.py` para confirmar que nada quebrou.
+### Fase 3 — API e dashboard (0,5 dia) — CONCLUÍDA
+- [x] O schema já tem `SourceMode.CAMERA` (`app/schemas/runs.py`), então **não é preciso alterar o contrato**.
+- [x] `engine/pipeline.py` cria `Publisher(args.api_url, args.camera_id)` sem `source_mode` (default `"video"`, então nada muda para quem não usa câmera). Passar `source_mode="camera" if fonte.ao_vivo else "video"`.
+- [x] O `source_mode` deve ser **derivado da fonte real (`fonte.ao_vivo`)**, e não de `--fonte`: no modo `auto` a decisão vem do valor de `--video`, e usar só a flag registraria a execução com o modo errado.
+- [x] Verificar no dashboard o comportamento do estado `stale` (5 s) com câmera, que é o cenário real dele.
+- [x] Rodar `tests/` e `scripts/simulate_api.py` para confirmar que nada quebrou. Evidência em `validacao_fase3/`.
 
 ### Fase 4 — Launcher e documentação (0,5 dia)
 - [ ] `app_demo.py`: seletor "Arquivo / Câmera ou URL" e campo para índice/URL.
