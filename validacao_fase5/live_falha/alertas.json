@@ -1,0 +1,21 @@
+[
+  {
+    "frame_id": 101,
+    "timestamp_ms": 35309,
+    "person_ids": [
+      4
+    ],
+    "level": "red",
+    "assessment": "geo3d_pendulum+scale",
+    "approximate": true,
+    "scale": {
+      "person_height_px": 200.9,
+      "source": "homography_local_scale"
+    },
+    "swing_radius_m": 0.3,
+    "load_moving": true,
+    "unassessed_people": 0,
+    "signals": [],
+    "clip": "validacao_fase5\\live_falha\\clipes\\alerta_01_t35.3s.mp4"
+  }
+]

@@ -330,7 +330,7 @@ def main():
 
     try:
         while True:
-            if args.max_frames is not None and frame_id >= args.max_frames:
+            if args.max_frames is not None and m["frames"] >= args.max_frames:
                 break
             ok, frame, t = fonte.ler()
             if not ok:
@@ -360,6 +360,7 @@ def main():
                         frame_id, int(t * 1000), bbox_carga=ultimo_bbox,
                         escala_px_por_m=ALTURA_PESSOA_M * plano.px_por_metro_em(prumo_px[1]),
                         fonte_escala=plano.fonte, fov_info=fov_info)
+                    frame_id += 1       # telemetria sem_imagem consome um id (API exige ids crescentes)
                     if dump:
                         dump.write(json.dumps(payload) + "\n")
                     if publisher:
