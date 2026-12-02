@@ -17,6 +17,8 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 import threading
 
+from engine.source import nome_calibracao
+
 try:  # tema moderno, opcional
     import sv_ttk
 except ImportError:
@@ -26,6 +28,8 @@ AQUI = Path(__file__).resolve().parent
 SCRIPT = AQUI / "demo_integrada_v3.py"
 SAIDA = AQUI / "saida"
 CONFIG = AQUI / "app_demo_config.json"
+
+FONTES = ("Arquivo", "Câmera ou URL")
 
 # Paleta
 COR_OK = "#4ade80"
@@ -107,6 +111,11 @@ class App(tk.Tk):
 
         cfg = self.carregar_config()
         self.video = tk.StringVar(value=cfg.get("video", ""))
+        self.fonte_modo = tk.StringVar(value=cfg.get("fonte_modo", FONTES[0]))
+        self.calib_nome = tk.StringVar(value=cfg.get("calib_nome", ""))
+        self.resolucao = tk.StringVar(value=cfg.get("resolucao", ""))
+        self.fps_alvo = tk.StringVar(value=cfg.get("fps_alvo", ""))
+        self.backend_camera = tk.StringVar(value=cfg.get("backend_camera", "auto"))
         self.modelo = tk.StringVar(value=cfg.get("modelo", "yolo26n.pt"))
         self.imgsz = tk.StringVar(value=cfg.get("imgsz", "640"))
         self.device = tk.StringVar(value=cfg.get("device", "auto"))
@@ -184,25 +193,51 @@ class App(tk.Tk):
         ttk.Label(cab, text="Hack IA++ · Desafio 06 · Detecção de pessoas sob carga suspensa",
                   style="Sub.TLabel").pack(anchor="w")
 
-        f = ttk.LabelFrame(principal, text="Vídeo e execução", padding=10)
+        f = ttk.LabelFrame(principal, text="Vídeo, câmera e execução", padding=10)
         f.grid(row=1, column=0, sticky="ew", pady=4)
         f.columnconfigure(1, weight=1)
-        ttk.Label(f, text="Vídeo").grid(row=0, column=0, sticky="e", padx=(0, 8), pady=4)
-        ttk.Entry(f, textvariable=self.video).grid(row=0, column=1, columnspan=3, sticky="ew", pady=4)
-        ttk.Button(f, text="Escolher…", command=self.escolher).grid(row=0, column=4, padx=(8, 0), pady=4)
+        f.columnconfigure(3, weight=2)
 
-        ttk.Label(f, text="Modelo").grid(row=1, column=0, sticky="e", padx=(0, 8), pady=4)
+        ttk.Label(f, text="Fonte").grid(row=0, column=0, sticky="e", padx=(0, 8), pady=4)
+        cb_fonte = ttk.Combobox(f, textvariable=self.fonte_modo, width=16, state="readonly",
+                                values=list(FONTES))
+        cb_fonte.grid(row=0, column=1, sticky="w", pady=4)
+        ttk.Label(f, text="Vídeo / índice / URL").grid(row=0, column=2, sticky="e", padx=(16, 8), pady=4)
+        ttk.Entry(f, textvariable=self.video).grid(row=0, column=3, sticky="ew", pady=4)
+        ttk.Button(f, text="Escolher…", command=self.escolher).grid(row=0, column=4, padx=(8, 0), pady=4)
+        Tooltip(cb_fonte, "Arquivo mantém o modo de vídeo atual. Câmera ou URL lê ao vivo: índice 0/1, rtsp://... ou http://...")
+
+        ttk.Label(f, text="Calibração").grid(row=1, column=0, sticky="e", padx=(0, 8), pady=4)
+        e_calib = ttk.Entry(f, textvariable=self.calib_nome)
+        e_calib.grid(row=1, column=1, sticky="ew", pady=4)
+        Tooltip(e_calib, "Nome base do arquivo <nome>_calib.json. Em câmera evita 0_calib.json; ex.: celular-hotel.")
+        ttk.Label(f, text="Resolução").grid(row=1, column=2, sticky="e", padx=(16, 8), pady=4)
+        e_res = ttk.Entry(f, textvariable=self.resolucao, width=12)
+        e_res.grid(row=1, column=3, sticky="w", pady=4)
+        Tooltip(e_res, "Opcional, só câmera: LxA, ex.: 1280x720. Vazio mantém o padrão do dispositivo.")
+
+        ttk.Label(f, text="fps alvo").grid(row=2, column=0, sticky="e", padx=(0, 8), pady=4)
+        e_fps = ttk.Entry(f, textvariable=self.fps_alvo, width=8)
+        e_fps.grid(row=2, column=1, sticky="w", pady=4)
+        Tooltip(e_fps, "Opcional, só câmera: fps pedido ao dispositivo. O fps real é medido em execução.")
+        ttk.Label(f, text="Backend").grid(row=2, column=2, sticky="e", padx=(16, 8), pady=4)
+        cb_backend = ttk.Combobox(f, textvariable=self.backend_camera, width=10, state="readonly",
+                                  values=["auto", "dshow", "msmf", "v4l2"])
+        cb_backend.grid(row=2, column=3, sticky="w", pady=4)
+        Tooltip(cb_backend, "Backend do OpenCV para câmera local. No Windows, dshow costuma ser mais estável; v4l2 no Linux.")
+
+        ttk.Label(f, text="Modelo").grid(row=3, column=0, sticky="e", padx=(0, 8), pady=4)
         ttk.Combobox(f, textvariable=self.modelo, width=16, state="readonly",
                      values=["yolo26n.pt", "yolo26s.pt", "yolo26m.pt", "yolo26x.pt"]
-                     ).grid(row=1, column=1, sticky="w", pady=4)
-        ttk.Label(f, text="imgsz").grid(row=1, column=2, sticky="e", padx=(16, 8), pady=4)
+                     ).grid(row=3, column=1, sticky="w", pady=4)
+        ttk.Label(f, text="imgsz").grid(row=3, column=2, sticky="e", padx=(16, 8), pady=4)
         ttk.Combobox(f, textvariable=self.imgsz, width=8, state="readonly",
-                     values=["480", "640", "928"]).grid(row=1, column=3, sticky="w", pady=4)
-        ttk.Label(f, text="Processamento").grid(row=2, column=0, sticky="e", padx=(0, 8), pady=4)
+                     values=["480", "640", "928"]).grid(row=3, column=3, sticky="w", pady=4)
+        ttk.Label(f, text="Processamento").grid(row=4, column=0, sticky="e", padx=(0, 8), pady=4)
         ttk.Combobox(f, textvariable=self.device, width=16, state="readonly",
-                     values=["auto", "cuda", "cpu"]).grid(row=2, column=1, sticky="w", pady=4)
+                     values=["auto", "cuda", "cpu"]).grid(row=4, column=1, sticky="w", pady=4)
         ttk.Label(f, text="auto = GPU NVIDIA se houver, senão CPU",
-                  style="Sub.TLabel").grid(row=2, column=2, columnspan=3, sticky="w", padx=(16, 0), pady=4)
+                  style="Sub.TLabel").grid(row=4, column=2, columnspan=3, sticky="w", padx=(16, 0), pady=4)
 
         b = ttk.Frame(principal)
         b.grid(row=2, column=0, sticky="ew", pady=(10, 6))
@@ -337,8 +372,10 @@ class App(tk.Tk):
         """Executa GeoCalib uma vez no primeiro quadro e salva a lente para uso posterior."""
         if getattr(self, "calibrando", False):
             return
-        if not Path(self.video.get()).is_file():
-            messagebox.showwarning("Vídeo", "Escolha o vídeo antes de calibrar a câmera.")
+        if self.fonte_modo.get() != FONTES[0] or not Path(self.video.get()).is_file():
+            messagebox.showwarning(
+                "Vídeo",
+                "GeoCalib no launcher usa um arquivo de vídeo. Em câmera, o motor calibra no primeiro quadro ao iniciar.")
             return
 
         self.calibrando = True
@@ -403,6 +440,9 @@ class App(tk.Tk):
             lente_val = self.lente_arquivo.get().strip() or "nenhuma"
         cfg = {"video": self.video.get(), "modelo": self.modelo.get(), "imgsz": self.imgsz.get(),
                "device": self.device.get(),
+               "fonte_modo": self.fonte_modo.get(), "calib_nome": self.calib_nome.get(),
+               "resolucao": self.resolucao.get(), "fps_alvo": self.fps_alvo.get(),
+               "backend_camera": self.backend_camera.get(),
                "ref_w": self.ref_w.get(), "ref_h": self.ref_h.get(), "larg": self.larg.get(),
                "aruco_lado": self.aruco_lado.get(), "lente": lente_val, "altura_ponte": self.altura_ponte.get(),
                "reusar_calib_cena": self.reusar_calib_cena.get(),
@@ -413,9 +453,10 @@ class App(tk.Tk):
             pass
 
     def preset_sintetico(self):
+        self.fonte_modo.set(FONTES[0])
         self.lente_modo.set("nenhuma")
         self.reusar_calib_cena.set(False)
-        self.escreve("[preset] Sintético: lente=nenhuma, reusar calib cena=OFF (ajuste --fov no CLI se precisar, padrão 70°).\n")
+        self.escreve("[preset] Sintético: fonte=arquivo, lente=nenhuma, reusar calib cena=OFF (ajuste --fov no CLI se precisar, padrão 70°).\n")
 
     def preset_camera_real(self):
         lente_salva = AQUI / "lente_camera.json"
@@ -433,6 +474,7 @@ class App(tk.Tk):
             filetypes=[("Vídeos", "*.mp4 *.avi *.mov *.mkv"), ("Todos", "*.*")])
         if p:
             self.video.set(p)
+            self.fonte_modo.set(FONTES[0])
 
     def escolher_lente(self):
         p = filedialog.askopenfilename(
@@ -446,7 +488,12 @@ class App(tk.Tk):
         if not SCRIPT.exists():
             messagebox.showerror("Faltando", f"Não achei {SCRIPT.name} nesta pasta.")
             return None
-        if not Path(self.video.get()).is_file():
+        camera = self.fonte_modo.get() == FONTES[1]
+        if camera:
+            if not self.video.get().strip():
+                messagebox.showerror("Câmera", "Informe o índice (ex.: 0) ou a URL (ex.: rtsp://192.168.0.20:8554/live).")
+                return None
+        elif not Path(self.video.get()).is_file():
             messagebox.showerror("Vídeo", "Escolha um vídeo (botão 'Escolher…').")
             return None
         try:
@@ -458,21 +505,38 @@ class App(tk.Tk):
         except ValueError:
             messagebox.showerror("Calibração", "As medidas devem ser números positivos (ex.: 4.0 ou 4,0).")
             return None
-        return medidas
+        return medidas, ("camera" if camera else "arquivo")
 
     def iniciar(self):
         if self.em_execucao():
             return messagebox.showinfo("Em execução", "A demo já está rodando.")
-        medidas = self.validar()
-        if medidas is None:
+        dados = self.validar()
+        if dados is None:
             return
-        ref_w, ref_h, larg = medidas
+        (ref_w, ref_h, larg), fonte = dados
+        camera = fonte == "camera"
         self.salvar_config()
 
         cmd = [sys.executable, "-u", str(SCRIPT), "--video", self.video.get(),
+               "--fonte", fonte,
                "--modelo", self.modelo.get(), "--imgsz", self.imgsz.get(),
                "--device", self.device.get(),
                "--saida", str(SAIDA), "--largura-carga", str(larg)]
+        if camera:
+            nome = self.calib_nome.get().strip()
+            if nome:
+                cmd += ["--calib-nome", nome]
+            if self.resolucao.get().strip():
+                cmd += ["--resolucao", self.resolucao.get().strip()]
+            if self.fps_alvo.get().strip():
+                try:
+                    fps = para_float(self.fps_alvo.get())
+                except ValueError:
+                    fps = 0.0
+                if fps > 0:
+                    cmd += ["--fps-alvo", str(fps)]
+            if self.backend_camera.get() != "auto":
+                cmd += ["--backend-camera", self.backend_camera.get()]
         try:
             hp = para_float(self.altura_ponte.get()) if self.altura_ponte.get().strip() else 0.0
         except ValueError:
@@ -494,13 +558,27 @@ class App(tk.Tk):
                 cmd += ["--lente", lente]
         # aviso sintético + lente (passo 5)
         nome_vid = Path(self.video.get()).name.lower()
-        if self.lente_modo.get() == "arquivo" and ("sintetico" in nome_vid or "synthetic" in nome_vid):
+        if (not camera and self.lente_modo.get() == "arquivo"
+                and ("sintetico" in nome_vid or "synthetic" in nome_vid)):
             if not messagebox.askyesno("Aviso (vídeo sintético)", "Vídeo parece sintético e lente está ativa. Em sintéticos sem distorção, isso costuma piorar 3D. Continuar assim?"):
                 return
 
         self.log.delete("1.0", "end")
         self.escreve("[início] Siga as janelas de calibração: carga > gancho > prumo > "
                      + ("convés (o chão vem dos marcadores ArUco).\n" if usa_aruco else "4 cantos > convés.\n"))
+        self.escreve(f"[config] fonte = {'câmera/URL' if camera else 'arquivo'}\n")
+        if camera:
+            extras = []
+            if self.calib_nome.get().strip():
+                extras.append(f"calibração = {self.calib_nome.get().strip()}")
+            if self.resolucao.get().strip():
+                extras.append(f"resolução = {self.resolucao.get().strip()}")
+            if self.fps_alvo.get().strip():
+                extras.append(f"fps alvo = {self.fps_alvo.get().strip()}")
+            if self.backend_camera.get() != "auto":
+                extras.append(f"backend = {self.backend_camera.get()}")
+            if extras:
+                self.escreve("[config] " + " | ".join(extras) + "\n")
         if self.lente_modo.get() == "arquivo":
             self.escreve(f"[config] lente = {self.lente_arquivo.get()}\n")
         else:
@@ -518,7 +596,9 @@ class App(tk.Tk):
             self.definir_status("Falha ao iniciar", COR_ERRO)
             return
 
-        calib = SAIDA / f"{Path(self.video.get()).stem}_calib.json"
+        nome_calib = nome_calibracao(self.video.get(), self.calib_nome.get().strip() or None,
+                                     ao_vivo=camera)
+        calib = SAIDA / f"{nome_calib}_calib.json"
         calibrando = not (self.reusar_calib_cena.get() and calib.exists())
         if calibrando and not usa_aruco:
             try:

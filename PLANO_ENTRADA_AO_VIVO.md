@@ -89,9 +89,9 @@ Implementações:
 - [x] Verificar no dashboard o comportamento do estado `stale` (5 s) com câmera, que é o cenário real dele.
 - [x] Rodar `tests/` e `scripts/simulate_api.py` para confirmar que nada quebrou. Evidência em `validacao_fase3/`.
 
-### Fase 4 — Launcher e documentação (0,5 dia)
-- [ ] `app_demo.py`: seletor "Arquivo / Câmera ou URL" e campo para índice/URL.
-- [ ] Atualizar `README-API.md`, `iniciar-demo-api.bat` (exemplo com câmera) e `VALIDACAO.md`.
+### Fase 4 — Launcher e documentação (0,5 dia) — CONCLUÍDA
+- [x] `app_demo.py`: seletor "Arquivo / Câmera ou URL" e campo para índice/URL; também calibração, resolução, fps alvo e backend. `iniciar-demo-api.bat <índice|URL> [calib]` atalha o modo câmera.
+- [x] Atualizar `README-API.md`, `iniciar-demo-api.bat` (exemplo com câmera) e `VALIDACAO.md`. Evidência em `validacao_fase4/`.
 
 ### Fase 5 — Validação (1–2 dias)
 Ver seção 5.
