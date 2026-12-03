@@ -15,6 +15,8 @@ if "%VIGIA_INGEST_TOKEN%"=="" (
 )
 
 set "DEPLOY_URL=%~1"
+for /f "tokens=1 delims=#" %%U in ("%DEPLOY_URL%") do set "DEPLOY_URL=%%~U"
+if "%DEPLOY_URL:~-1%"=="/" set "DEPLOY_URL=%DEPLOY_URL:~0,-1%"
 set "VIGIA_INGEST_URL=%DEPLOY_URL%/api/ingest"
 set "VIGIA_CLIP_URL=%DEPLOY_URL%/api/clip"
 set "VIGIA_SNAPSHOT_URL=%DEPLOY_URL%/api/snapshot"

@@ -1,4 +1,4 @@
-import { redis, autorizado } from './_redis';
+import { redis, autorizado } from './_redis.ts';
 
 interface CorpoIngest {
   run_id?: unknown;

@@ -1,5 +1,5 @@
 import { put } from '@vercel/blob';
-import { redis, autorizado } from './_redis';
+import { redis, autorizado } from './_redis.ts';
 
 export async function POST(req: Request): Promise<Response> {
   if (!autorizado(req)) return new Response('forbidden', { status: 403 });

@@ -1,5 +1,5 @@
 import { put } from '@vercel/blob';
-import { redis, autorizado } from './_redis';
+import { redis, autorizado } from './_redis.ts';
 
 /**
  * Upload de clipe pelo PC da mesa (mesmo Bearer do ingest). O Blob é público

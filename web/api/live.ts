@@ -1,4 +1,4 @@
-import { redis } from './_redis';
+import { redis } from './_redis.ts';
 
 interface FrameSalvo {
   recebido_ms?: number;

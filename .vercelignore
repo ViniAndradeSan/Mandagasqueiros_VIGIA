@@ -1,0 +1,13 @@
+*
+!web/
+!web/**
+.venv-api/
+.venv/
+saida/
+saida_*/
+__pycache__/
+*.py
+*.pt
+*.mp4
+node_modules/
+.git/

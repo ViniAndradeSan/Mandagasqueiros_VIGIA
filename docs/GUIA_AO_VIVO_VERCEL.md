@@ -143,191 +143,191 @@ GET /api/v1/snapshot?run_id=RUN_ID
 
 O cartão local atualiza a imagem e mantém as caixas, zonas e telemetria desenhadas sobre ela.
 
-## Método 2 — Ao vivo via Vercel
+    ## Método 2 — Ao vivo via Vercel
 
-Use este método para permitir que celulares ou computadores externos vejam o estado ao vivo sem instalar o motor no servidor.
+    Use este método para permitir que celulares ou computadores externos vejam o estado ao vivo sem instalar o motor no servidor.
 
-O VIGIA roda no notebook da câmera e envia apenas:
+    O VIGIA roda no notebook da câmera e envia apenas:
 
-- telemetria compacta;
-- caixas e zonas;
-- pessoas detectadas;
-- alertas;
-- snapshots JPEG periódicos;
-- clipes curtos de alertas.
+    - telemetria compacta;
+    - caixas e zonas;
+    - pessoas detectadas;
+    - alertas;
+    - snapshots JPEG periódicos;
+    - clipes curtos de alertas.
 
-A URL privada da câmera não é enviada à internet.
+    A URL privada da câmera não é enviada à internet.
 
-### 1. Criar/configurar o projeto Vercel
+    ### 1. Criar/configurar o projeto Vercel
 
-Na raiz do projeto:
+    Na raiz do projeto:
 
-```text
-Framework Preset: Vite
-Root Directory: web
-Build Command: npm run build
-Output Directory: dist
-```
+    ```text
+    Framework Preset: Vite
+    Root Directory: web
+    Build Command: npm run build
+    Output Directory: dist
+    ```
 
-### 2. Configurar variáveis de ambiente na Vercel
+    ### 2. Configurar variáveis de ambiente na Vercel
 
-Na aba **Environment Variables**, configure:
+    Na aba **Environment Variables**, configure:
 
-| Variável | Obrigatória | Função |
-|---|---:|---|
-| `UPSTASH_REDIS_REST_URL` | Sim | Armazena o último frame e alertas |
-| `UPSTASH_REDIS_REST_TOKEN` | Sim | Credencial do Upstash Redis |
-| `INGEST_TOKEN` | Sim | Autoriza a ponte a enviar dados |
-| `BLOB_READ_WRITE_TOKEN` | Sim para snapshots/clipes públicos | Hospeda imagens e vídeos no Vercel Blob |
+    | Variável | Obrigatória | Função |
+    |---|---:|---|
+    | `UPSTASH_REDIS_REST_URL` | Sim | Armazena o último frame e alertas |
+    | `UPSTASH_REDIS_REST_TOKEN` | Sim | Credencial do Upstash Redis |
+    | `INGEST_TOKEN` | Sim | Autoriza a ponte a enviar dados |
+    | `BLOB_READ_WRITE_TOKEN` | Sim para snapshots/clipes públicos | Hospeda imagens e vídeos no Vercel Blob |
 
-Depois do deploy, anote a URL do site, por exemplo:
+    Depois do deploy, anote a URL do site, por exemplo:
 
-```text
-https://SEU-SITE.vercel.app
-```
+    ```text
+    https://SEU-SITE.vercel.app
+    ```
 
-### 3. Configurar o token no Windows
+    ### 3. Configurar o token no Windows
 
-Abra um PowerShell e execute:
+    Abra um PowerShell e execute:
 
-```powershell
-[Environment]::SetEnvironmentVariable("VIGIA_INGEST_TOKEN", "seu-token-longo", "User")
-```
+    ```powershell
+    [Environment]::SetEnvironmentVariable("VIGIA_INGEST_TOKEN", "seu-token-longo", "User")
+    ```
 
-Feche todos os terminais anteriores e abra um novo terminal para carregar o valor.
+    Feche todos os terminais anteriores e abra um novo terminal para carregar o valor.
 
-Opcionalmente, para testar no mesmo terminal:
+    Opcionalmente, para testar no mesmo terminal:
 
-```powershell
-$env:VIGIA_INGEST_TOKEN="seu-token-longo"
-```
+    ```powershell
+    $env:VIGIA_INGEST_TOKEN="seu-token-longo"
+    ```
 
-### 4. Iniciar o motor local
+    ### 4. Iniciar o motor local
 
-Execute o método local normalmente:
+    Execute o método local normalmente:
 
-```bat
-iniciar-ao-vivo.bat http://192.168.1.12:8080/video celular-hotel
-```
+    ```bat
+    .\iniciar-ao-vivo.bat http://192.168.1.12:8080/video celular-hotel
+    ```
 
-Ou execute o motor manualmente e mantenha-o aberto.
+    Ou execute o motor manualmente e mantenha-o aberto.
 
-### 5. Iniciar a ponte para a Vercel
+    ### 5. Iniciar a ponte para a Vercel
 
-```bat
-iniciar-ponte-vercel.bat https://SEU-SITE.vercel.app
-```
+    ```bat
+    .\iniciar-ponte-vercel.bat https://SEU-SITE.vercel.app
+    ```
 
-O launcher da ponte deve enviar:
+    O launcher da ponte deve enviar:
 
-```text
-POST /api/ingest
-POST /api/snapshot?id=live-RUN_ID
-POST /api/clip?id=EVENT_ID
-```
+    ```text
+    POST /api/ingest
+    POST /api/snapshot?id=live-RUN_ID
+    POST /api/clip?id=EVENT_ID
+    ```
 
-O fluxo público esperado é:
+    O fluxo público esperado é:
 
-```text
-motor local -> API local -> ponte Python -> Redis/Blob -> site Vercel
-```
+    ```text
+    motor local -> API local -> ponte Python -> Redis/Blob -> site Vercel
+    ```
 
-### 6. Validar os endpoints
+    ### 6. Validar os endpoints
 
-Confira no navegador:
+    Confira no navegador:
 
-```text
-https://SEU-SITE.vercel.app/api/live
-```
+    ```text
+    https://SEU-SITE.vercel.app/api/live
+    ```
 
-Uma resposta ativa deverá conter um objeto `frame` e, quando houver imagem, `snapshot_url`.
+    Uma resposta ativa deverá conter um objeto `frame` e, quando houver imagem, `snapshot_url`.
 
-Abra o cartão **Mesa ao vivo** no site público.
+    Abra o cartão **Mesa ao vivo** no site público.
 
-### 7. Ajustar o relógio e o timeout
+    ### 7. Ajustar o relógio e o timeout
 
-Por padrão:
+    Por padrão:
 
-- snapshots são enviados a cada 6 frames;
-- telemetria é enviada a cada 0,5 segundos;
-- Redis mantém o frame por 15 segundos;
-- a interface pública entra em `SEM IMAGEM` após 5,2 segundos sem quadro novo.
+    - snapshots são enviados a cada 6 frames;
+    - telemetria é enviada a cada 0,5 segundos;
+    - Redis mantém o frame por 15 segundos;
+    - a interface pública entra em `SEM IMAGEM` após 5,2 segundos sem quadro novo.
 
-## Endpoints usados
+    ## Endpoints usados
 
-### Local
+    ### Local
 
-| Método | Endpoint | Função |
-|---|---|---|
-| POST | `/api/v1/runs` | Criar execução |
-| POST | `/api/v1/telemetry/frame` | Enviar telemetria |
-| POST | `/api/v1/snapshot?run_id=...` | Enviar snapshot JPEG |
-| GET | `/api/v1/snapshot?run_id=...` | Ler snapshot JPEG |
-| GET | `/api/v1/telemetry/latest?run_id=...` | Ler última telemetria |
+    | Método | Endpoint | Função |
+    |---|---|---|
+    | POST | `/api/v1/runs` | Criar execução |
+    | POST | `/api/v1/telemetry/frame` | Enviar telemetria |
+    | POST | `/api/v1/snapshot?run_id=...` | Enviar snapshot JPEG |
+    | GET | `/api/v1/snapshot?run_id=...` | Ler snapshot JPEG |
+    | GET | `/api/v1/telemetry/latest?run_id=...` | Ler última telemetria |
 
-### Vercel
+    ### Vercel
 
-| Método | Endpoint | Função |
-|---|---|---|
-| POST | `/api/ingest` | Receber telemetria e alertas |
-| POST | `/api/snapshot?id=...` | Receber e publicar snapshot |
-| POST | `/api/clip?id=...` | Receber clipe público |
-| GET | `/api/live` | Entregar estado ao vivo ao navegador |
+    | Método | Endpoint | Função |
+    |---|---|---|
+    | POST | `/api/ingest` | Receber telemetria e alertas |
+    | POST | `/api/snapshot?id=...` | Receber e publicar snapshot |
+    | POST | `/api/clip?id=...` | Receber clipe público |
+    | GET | `/api/live` | Entregar estado ao vivo ao navegador |
 
-## Teste rápido dos dois métodos
+    ## Teste rápido dos dois métodos
 
-1. Abra `http://127.0.0.1:4173`.
-2. Confirme que o cartão **Mesa ao vivo** mostra a imagem da câmera.
-3. Confirme que pessoas, carga, zonas e alertas aparecem sobre a imagem.
-4. Abra `http://127.0.0.1:8000/docs` e confirme os endpoints.
-5. Configure as variáveis da Vercel.
-6. Inicie `iniciar-ponte-vercel.bat https://SEU-SITE.vercel.app`.
-7. Abra `/api/live` no deploy.
-8. Abra o cartão público **Mesa ao vivo**.
+    1. Abra `http://127.0.0.1:4173`.
+    2. Confirme que o cartão **Mesa ao vivo** mostra a imagem da câmera.
+    3. Confirme que pessoas, carga, zonas e alertas aparecem sobre a imagem.
+    4. Abra `http://127.0.0.1:8000/docs` e confirme os endpoints.
+    5. Configure as variáveis da Vercel.
+    6. Inicie `iniciar-ponte-vercel.bat https://SEU-SITE.vercel.app`.
+    7. Abra `/api/live` no deploy.
+    8. Abra o cartão público **Mesa ao vivo**.
 
-## Solução de problemas
+    ## Solução de problemas
 
-### O local não mostra imagem
+    ### O local não mostra imagem
 
-- Confirme que o motor está processando frames.
-- Confirme que existe um run ativo em `/api/v1/runs`.
-- Abra diretamente `/api/v1/snapshot?run_id=RUN_ID`.
-- Para RTSP, confira se o codec e a rede permitem acesso com FFmpeg.
-- Use uma URL MJPEG no celular para validar o caminho mais simples.
+    - Confirme que o motor está processando frames.
+    - Confirme que existe um run ativo em `/api/v1/runs`.
+    - Abra diretamente `/api/v1/snapshot?run_id=RUN_ID`.
+    - Para RTSP, confira se o codec e a rede permitem acesso com FFmpeg.
+    - Use uma URL MJPEG no celular para validar o caminho mais simples.
 
-### O preview não abre
+    ### O preview não abre
 
-```powershell
-cd web
-npm run build
-npm run preview -- --host 127.0.0.1 --port 4173 --bypass-lock
-```
+    ```powershell
+    cd web
+    npm run build
+    npm run preview -- --host 127.0.0.1 --port 4173 --bypass-lock
+    ```
 
-### A Vercel não mostra snapshot
+    ### A Vercel não mostra snapshot
 
-- Confira `BLOB_READ_WRITE_TOKEN`.
-- Confira `INGEST_TOKEN` nos dois lados.
-- Confira `VIGIA_SNAPSHOT_URL` ou execute o launcher atualizado da ponte.
-- Abra `/api/live` e procure `snapshot_url` dentro do objeto `frame`.
+    - Confira `BLOB_READ_WRITE_TOKEN`.
+    - Confira `INGEST_TOKEN` nos dois lados.
+    - Confira `VIGIA_SNAPSHOT_URL` ou execute o launcher atualizado da ponte.
+    - Abra `/api/live` e procure `snapshot_url` dentro do objeto `frame`.
 
-### A Vercel mostra telemetria, mas não imagem
+    ### A Vercel mostra telemetria, mas não imagem
 
-- Confirme que a ponte local está enviando snapshots.
-- Confira o terminal da ponte por erros `snapshot`.
-- Confirme que o `/api/snapshot` está autorizado pelo mesmo token.
+    - Confirme que a ponte local está enviando snapshots.
+    - Confira o terminal da ponte por erros `snapshot`.
+    - Confirme que o `/api/snapshot` está autorizado pelo mesmo token.
 
-### O endereço do celular não abre
+    ### O endereço do celular não abre
 
-- Notebook e celular devem estar na mesma rede.
-- Confirme o IP pelo aplicativo da câmera.
-- Teste a URL no navegador antes de iniciar o motor.
-- Não exponha a câmera diretamente à internet sem autenticação e VPN.
+    - Notebook e celular devem estar na mesma rede.
+    - Confirme o IP pelo aplicativo da câmera.
+    - Teste a URL no navegador antes de iniciar o motor.
+    - Não exponha a câmera diretamente à internet sem autenticação e VPN.
 
-## Limites
+    ## Limites
 
-- O RTSP normalmente precisa de proxy/transcodificação para navegador.
-- A Vercel não processa o vídeo bruto; o processamento ocorre no notebook.
-- Os snapshots são atualizados periodicamente e não são vídeo contínuo.
-- A imagem pública depende da configuração correta do Vercel Blob.
-- Sem quadro novo, o sistema entra em estado cinza `SEM IMAGEM`.
-- Não use qualquer estado visual como substituto de responsável técnico, procedimento ou certificado de segurança.
+    - O RTSP normalmente precisa de proxy/transcodificação para navegador.
+    - A Vercel não processa o vídeo bruto; o processamento ocorre no notebook.
+    - Os snapshots são atualizados periodicamente e não são vídeo contínuo.
+    - A imagem pública depende da configuração correta do Vercel Blob.
+    - Sem quadro novo, o sistema entra em estado cinza `SEM IMAGEM`.
+    - Não use qualquer estado visual como substituto de responsável técnico, procedimento ou certificado de segurança.
