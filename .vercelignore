@@ -1,11 +1,9 @@
 *
-!web/
-!web/**
 !.vercelignore
+/__pycache__/
+integration/__pycache__/
+bridge/__pycache__/
+tests/__pycache__/
 .venv-api/
-.venv/
-saida/
-saida*/
-__pycache__/
-node_modules/
-.git/
+*.py
+*.pt
