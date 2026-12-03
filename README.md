@@ -11,7 +11,7 @@ processadas e cartão ao vivo alimentado pela ponte PC → Vercel.
 
 ## URL de produção
 
-- _[(site)](https://vigia-jade-nine.vercel.app/_
+- (https://vigia-jade-nine.vercel.app/_
 
 ## Organização do projeto
 
