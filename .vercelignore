@@ -1,4 +1,6 @@
 *
+!web/
+!web/**
 !.vercelignore
 /__pycache__/
 integration/__pycache__/
