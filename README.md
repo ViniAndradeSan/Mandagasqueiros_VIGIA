@@ -1,4 +1,4 @@
-# V.I.G.I.A. — site da demo
+# V.I.G.I.A.
 
 Front público (Vite + TypeScript) servido na Vercel, com replay das câmeras
 processadas e cartão ao vivo alimentado pela ponte PC → Vercel.
