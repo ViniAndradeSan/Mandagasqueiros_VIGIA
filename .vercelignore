@@ -1,13 +1,11 @@
 *
 !web/
 !web/**
+!.vercelignore
 .venv-api/
 .venv/
 saida/
-saida_*/
+saida*/
 __pycache__/
-*.py
-*.pt
-*.mp4
 node_modules/
 .git/
