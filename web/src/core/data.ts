@@ -8,7 +8,7 @@ function url(path: string): string {
 
 async function json<T>(path: string, semCache = false): Promise<T> {
   if (!semCache && cache.has(path)) return cache.get(path) as Promise<T>;
-  const p = fetch(url(path), semCache ? { cache: 'no-store' } : undefined).then(
+  const p = fetch(url(path), { cache: semCache ? 'no-store' : 'no-cache' }).then(
     async (r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status} em ${path}`);
       return (await r.json()) as T;
