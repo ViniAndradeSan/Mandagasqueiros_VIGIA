@@ -20,3 +20,6 @@ Consulte `ESTRUTURA.md` para ver a divisão atual das pastas. Guias operacionais
 - Início rápido da API: `iniciar-api.bat`
 - Demo com vídeo/câmera: `iniciar-demo-api.bat`
 - Aplicativo desktop: `iniciar.bat`
+- Fluxo ao vivo completo local: `iniciar-ao-vivo.bat 0 celular-hotel`
+- Ponte para Vercel: `iniciar-ponte-vercel.bat https://SEU-SITE.vercel.app`
+- Guia completo: `docs/GUIA_AO_VIVO_VERCEL.md`

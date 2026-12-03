@@ -4,17 +4,29 @@ export function montarSobre(raiz: HTMLElement): () => void {
   raiz.innerHTML = `
     <section class="pagina-titulo shell">
       <div class="eyebrow">Sobre</div>
-      <h1>Geometria, não adivinhação.</h1>
-      <p>
-        O V.I.G.I.A. transforma um vídeo fixo em uma estimativa conservadora do volume de
-        risco no chão. O motor é determinístico: as mesmas leituras produzem o mesmo alerta.
-      </p>
+      <h1>O V.I.G.I.A.</h1>
     </section>
+        <section class="shell" aria-labelledby="titulo-privacidade">
+      <div class="secao-head">
+        <h2 id="titulo-privacidade">Nós</h2>
+      </div>
+      <div class="painel">
+        <div class="painel-body" style="color:var(--mut);font-size:21px;line-height:1.7">
+          <p>
+             Somos <strong style="color:var(--tx-soft)">V.I.G.I.A.</strong> é um sistema de visão computacional que ajuda a proteger quem trabalha
+             perto de cargas suspensas. <br> Nossa equipe está sempre unida para acompanhar a perigo
+             e garantir a sua segurança <br> Criado no Hack IA++, mas pronto para o mundo, <strong style="color:var(--tx-soft)">V.I.G.I.A.</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+
 
     <section class="shell" aria-labelledby="titulo-pipe">
       <div class="secao-head">
         <h2 id="titulo-pipe">Pipeline</h2>
-        <span>do pixel ao celular</span>
       </div>
       <div class="pipeline">
         <div class="pipe-step"><b>01</b><strong>Câmera fixa</strong><small>Um enquadramento calibrado; sem PTZ e sem movimento de câmera.</small></div>
@@ -22,36 +34,7 @@ export function montarSobre(raiz: HTMLElement): () => void {
         <div class="pipe-step"><b>03</b><strong>Homografia e 3D</strong><small>O plano do chão é mapeado; a altura da carga é estimada por gancho, prumo e sombra.</small></div>
         <div class="pipe-step"><b>04</b><strong>Zona conservadora</strong><small>O raio de queda é projetado no chão e alargado pela incerteza de altura.</small></div>
         <div class="pipe-step"><b>05</b><strong>Alerta + clipe</strong><small>Intrusão confirmada gera evento, clipe curto e telemetria.</small></div>
-        <div class="pipe-step"><b>06</b><strong>API → celular</strong><small>O site lê replay ou telemetria; sem login e sem instalar aplicativo.</small></div>
-      </div>
-    </section>
-
-    <section class="shell" aria-labelledby="titulo-limites">
-      <div class="secao-head">
-        <h2 id="titulo-limites">Limites, sem letra miúda</h2>
-        <span>honestidade técnica</span>
-      </div>
-      <div class="limites">
-        <div class="bom">
-          <h2>O que ele faz</h2>
-          <ul>
-            <li>Mostra pessoas, carga, gancho e zonas em tempo real ou replay.</li>
-            <li>Fica cinza quando não tem quadro novo ou não consegue avaliar o risco.</li>
-            <li>Marca o alerta com horário, sinais e clipe curto para revisão.</li>
-            <li>Funciona em celular comum, sem app e sem login.</li>
-            <li>Expõe as leituras do motor no modo técnico.</li>
-          </ul>
-        </div>
-        <div>
-          <h2>O que ele não faz</h2>
-          <ul>
-            <li>Não certifica segurança nem substitui procedimento, inspeção ou responsável técnico.</li>
-            <li>Não promete precisão em qualquer câmera, lente, clima ou iluminação.</li>
-            <li>Não usa LLM para decidir risco: a regra é geométrica e determinística.</li>
-            <li>Não publica vídeo ao vivo na internet; o ao vivo é telemetria sobre fundo escuro.</li>
-            <li>Não inventa número: o que não foi medido aparece como não avaliado.</li>
-          </ul>
-        </div>
+        <div class="pipe-step"><b>06</b><strong>API → ALERTA</strong><small>O sistema avisa a equipe técnica</small></div>
       </div>
     </section>
 
@@ -111,5 +94,5 @@ export function montarSobre(raiz: HTMLElement): () => void {
       </div>
     </section>
   `;
-  return () => {};
+  return () => { };
 }

@@ -200,10 +200,23 @@ def main():
     c0 = ((bb0[0] + bb0[2]) / 2.0, (bb0[1] + bb0[3]) / 2.0)
     tem_prumo = bool(c.get("plumb_point"))                       # sem clique: so da p/ detectar por deslocamento
     prumo_px = c.get("plumb_point") or [c0[0], float(bb0[3])]   # sem clique: carga apoiada no chao
+    if tem_prumo:
+        print(f"[calibracao] PRUMO MANUAL recebido: x={prumo_px[0]:.1f}px y={prumo_px[1]:.1f}px")
+    else:
+        print("[calibracao] PRUMO nao clicado: usando a base da carga como fallback")
 
-    def no_chao(px):
-        """Posicao no chao (m) de um ponto a x=px: linha do prumo (profundidade travada) + deslocamento lateral."""
-        return plano.chao(prumo_px[0] + (px - c0[0]), prumo_px[1])
+    def prumo_m_no_piso(g3_, px=None, py=None):
+        """Ponto real do prumo no chão usando o raio 3D da câmera."""
+        if g3_ is None:
+            return None
+        px = prumo_px[0] if px is None else px
+        py = prumo_px[1] if py is None else py
+        zc = g3_.zc_por_altura(float(px), float(py), 0.0)
+        if zc is not None and zc > 0.3:
+            X, Y, _ = g3_.ponto(float(px), float(py), zc)
+            if np.isfinite(X) and np.isfinite(Y):
+                return (float(X), float(Y))
+        return plano.chao(float(px), float(py))
 
     args.device, desc_dev = resolver_dispositivo(args.device)
     fov_explicito = args.fov is not None
@@ -234,7 +247,7 @@ def main():
             if args.ja_icada and args.altura_carga is None:
                 print("[3D] --ja-icada sem --altura-carga: sem carga apoiada para ancorar o prumo. 3D desligado.")
                 g3 = None
-            elif not g3.definir_prumo(bb0, 0.5 * largura_m):
+            elif not g3.definir_prumo(bb0, 0.5 * largura_m, F=(prumo_m_no_piso(g3) if tem_prumo else None)):
                 print("[3D] nao consegui ancorar a carga no chao calibrado (base fora do chao). 3D desligado.")
                 g3 = None
             tam_ok = False
@@ -245,7 +258,8 @@ def main():
                     tam_ok = False
                 pend = geo3d.Pendulo3D(g3, bb0, c.get("hook_point"), 0.5 * largura_m, altura_ponte=args.altura_ponte,
                                        erro_altura=args.erro_altura, theta_max_deg=ANGULO_MAX_GRAUS,
-                                       theta_piso_deg=THETA_PISO_GRAUS)
+                                       theta_piso_deg=THETA_PISO_GRAUS,
+                                       prumo_m=(prumo_m_no_piso(g3) if tem_prumo else None))
                 alt3 = geo3d.AlturaCarga(g3, 0.5 * largura_m)
                 if args.altura_carga is None:                        # altura pelo gancho (cabo de comprimento conhecido)
                     alt_g, fusao = criar_gancho(g3, pend, largura_m)
@@ -282,11 +296,11 @@ def main():
             gancho_ativo = False
 
     def no_chao3(px, py, zc):
-        """Ponto do chao (m) embaixo do pixel (px, py) de um objeto a profundidade zc; sem 3D, o calculo antigo."""
+        """Ponto do chao (m) embaixo do pixel (px, py) de um objeto a profundidade zc; sem 3D, usa homografia."""
         if g3 is not None and zc is not None:
             X, Y, _ = g3.ponto(px, py, zc)
             return (X, Y)
-        return no_chao(px)
+        return plano.chao(px, py)
 
     model = YOLO(args.modelo)
     if args.half:                                    # aquecimento: a 1a inferencia na GPU e lenta
@@ -493,7 +507,10 @@ def main():
                 ref_dt = t - ref[0]
                 if ref_dt > 1e-3:
                     g_ref = no_chao3(ref[1], ref[2], zc3)
-                    vg = ((load_g[0] - g_ref[0]) / ref_dt, (load_g[1] - g_ref[1]) / ref_dt)
+                    load_g_h = g3_para_homografia(g3, plano, load_g) if g3 is not None else load_g
+                    g_ref_h = g3_para_homografia(g3, plano, g_ref) if g3 is not None else g_ref
+                    vg = ((load_g_h[0] - g_ref_h[0]) / ref_dt,
+                          (load_g_h[1] - g_ref_h[1]) / ref_dt)
                     vel_g = (0.7 * vel_g[0] + 0.3 * vg[0], 0.7 * vel_g[1] + 0.3 * vg[1])
                 carga_movendo = (math.hypot(*vel_g) > VEL_MIN_MOVIMENTO_MS                # lateral, no chao
                                  or abs(vel_ms[1]) > VEL_MIN_MOVIMENTO_MS)                # subida/descida (vertical)
@@ -501,14 +518,24 @@ def main():
                 # A altura do apoio usa a medida do gancho mesmo em modo sombra (FOV nao calibrado): so decide "esta no chao?".
                 z_apoio = z_sombra if z_sombra is not None else z_cg
                 icada, reanc = ic.atualizar(t, cx, cy, by2, lh, z_apoio if g3 is not None else None,
-                                            load_g if g3 is not None else None)
+                                            g3_para_homografia(g3, plano, load_g) if g3 is not None else load_g)
                 prumo_px, c0 = ic.prumo_px, ic.c0
+                if tem_prumo and g3 is not None and not icada:
+                    load_g = (g3.F[0], g3.F[1])
+
                 elev, desloc = prumo_px[1] - by2, math.hypot(cx - c0[0], cy - c0[1])      # so para o painel tecnico
                 if reanc:                                                    # depositada: novo ponto de repouso para o proximo icamento
                     if g3 is not None:
                         try:
-                            g3.definir_prumo(carga.box, 0.5 * largura_m)
+                            g3.definir_prumo(carga.box, 0.5 * largura_m, F=(prumo_m_no_piso(g3) if tem_prumo else None))
+                            g3.calibrar_tamanho(carga.box)                  # recalibra a escala com a carga reapoiada
+                            pend = geo3d.Pendulo3D(g3, carga.box, None, 0.5 * largura_m, altura_ponte=args.altura_ponte,
+                                                   erro_altura=args.erro_altura, theta_max_deg=ANGULO_MAX_GRAUS,
+                                                   theta_piso_deg=THETA_PISO_GRAUS,
+                                                   prumo_m=(prumo_m_no_piso(g3) if tem_prumo else None))
                             alt3 = geo3d.AlturaCarga(g3, 0.5 * largura_m)
+                            if args.altura_carga is None:
+                                alt_g, fusao = criar_gancho(g3, pend, largura_m)
                         except Exception as e:                               # noqa: BLE001
                             print(f"[3D] reancoragem apos apoiar falhou: {e}")
                     if alt_g is not None:
@@ -549,7 +576,9 @@ def main():
                 R_atual = R_alvo if R_alvo > R_atual else R_alvo + (R_atual - R_alvo) * math.exp(-dt_R / TAU_DECAI_R_S)
 
                 meia_carga = 0.5 * math.hypot(largura_m, largura_m)
-                chao_px = plano.pixel(*load_g)
+                load_g_h = g3_para_homografia(g3, plano, load_g) if g3 is not None else load_g
+                pivo_h = g3_para_homografia(g3, plano, pivo) if g3 is not None else pivo
+                chao_px = plano.pixel(*load_g_h)
 
                 if icada:
                     if conf_esc > 0:
@@ -562,7 +591,7 @@ def main():
                         marg_cons = margem_conservadora_m(fov_info["incerteza_graus"], div_h,
                                                           g3.elevacao_tan(load_g[0], load_g[1], z_cg))
                         m["marg"].append(marg_cons)
-                    vermelha, amarela = calcular_zonas(deck_w, pivo, load_g, R_atual, meia_carga, vel_g, ext_zona, marg_cons)
+                    vermelha, amarela = calcular_zonas(deck_w, pivo_h, load_g_h, R_atual, meia_carga, vel_g, ext_zona, marg_cons)
                     verm_px, amar_px = projetar(plano, vermelha), projetar(plano, amarela)
                     for p in pessoas:
                         niveis[id(p)] = nivel_pessoa(plano, p, vermelha, amarela, deck_ok)
@@ -606,7 +635,7 @@ def main():
                 if icada:
                     desenhar_zonas(frame, verm_px, amar_px)
                 desenhar_carga_cabo(frame, carga.box, hook_pt if com_gancho else None, angulo, aprox,
-                                    list(trilha), chao_px, tecnico)
+                                    list(trilha), chao_px, tecnico, prumo_px=prumo_px)
                 for p in pessoas:
                     desenhar_pessoa(frame, p, niveis.get(id(p), "green"), dur.get(p["id"], 0.0), tecnico)
 
@@ -617,7 +646,8 @@ def main():
                            else "Profundidade: homografia 2d (3D desligado)")
                 info = [f"Carga: {'SUSPENSA' if icada else 'APOIADA'} | gancho: {'ok' if com_gancho else 'FORA/aprox.'}"
                         f" | elev {elev / max(lh, 1):+.2f}h desl {desloc / max(lh, 1):.2f}h"
-                        f"{'' if tem_prumo else ' (sem prumo)'}",
+                        f" | prumo: {prumo_px[0]:.0f},{prumo_px[1]:.0f}px"
+                        f"{'' if tem_prumo else ' (sem clique)'}",
                         f"Cabo L: {L_ema:.1f} m | raio de balanco R: {R_atual:.1f} m" if L_ema is not None
                         else f"Cabo L: n/d | raio de balanco R: {R_atual:.1f} m (aprox.)",
                         f"Angulo observado: {angulo:.1f} deg (max {ANGULO_MAX_GRAUS:.0f})" if angulo is not None
@@ -663,6 +693,15 @@ def main():
             if fonte.ao_vivo and frame_id and frame_id % 30 == 0:
                 gestor.ajustar_fps(fonte.fps)
             gestor.push(frame)
+            if publisher and frame_id % 6 == 0:
+                h, w = frame.shape[:2]
+                if w > 960:
+                    snap = cv2.resize(frame, (960, int(h * 960 / w)), interpolation=cv2.INTER_AREA)
+                else:
+                    snap = frame
+                ok_jpg, jpg = cv2.imencode(".jpg", snap, [cv2.IMWRITE_JPEG_QUALITY, 72])
+                if ok_jpg:
+                    publisher.snapshot(jpg.tobytes())
             if dump or publisher:
                 hp = None
                 if gancho.box is not None:
@@ -729,17 +768,36 @@ def main():
                 c0 = ((bb[0] + bb[2]) / 2.0, (bb[1] + bb[3]) / 2.0)
                 tem_prumo = bool(pp)
                 prumo_px = pp or [c0[0], float(bb[3])]
+                # R precisa atualizar a calibracao salva: antes disso era um ajuste apenas da sessao.
+                c["load_bbox"] = [float(v) for v in bb]
+                c["hook_point"] = [float(v) for v in hk] if hk else None
+                c["load_width_m"] = float(largura_m)
+                if pp:
+                    c["plumb_point"] = [float(pp[0]), float(pp[1])]
+                else:
+                    c.pop("plumb_point", None)
+                try:
+                    calib_path.write_text(json.dumps(calib, indent=2), encoding="utf-8")
+                    if pp:
+                        print(f"[calibracao] PRUMO REMARCADO e salvo em {calib_path}: x={pp[0]:.1f}px y={pp[1]:.1f}px")
+                    else:
+                        print(f"[calibracao] PRUMO removido/ESC salvo em {calib_path}")
+                except Exception as exc:
+                    print(f"[calibracao] nao consegui salvar remarcacao em {calib_path}: {exc}")
                 if g3 is not None:
-                    try:                                         # reancora o prumo/gancho (assume carga apoiada e cabo vertical)
-                        g3.definir_prumo(bb, 0.5 * largura_m)
-                        g3.calibrar_tamanho(bb)                  # recalibra a escala com a carga reapoiada
-                        pend = geo3d.Pendulo3D(g3, bb, hk or None, 0.5 * largura_m, altura_ponte=args.altura_ponte,
-                                               erro_altura=args.erro_altura, theta_max_deg=ANGULO_MAX_GRAUS,
-                                               theta_piso_deg=THETA_PISO_GRAUS)
+                    try:
+                        g3.definir_prumo(bb, 0.5 * largura_m, F=(prumo_m_no_piso(g3) if tem_prumo else None))
+                        g3.calibrar_tamanho(bb)
+                        pend = geo3d.Pendulo3D(g3, bb, hk or None, 0.5 * largura_m,
+                                               altura_ponte=args.altura_ponte,
+                                               erro_altura=args.erro_altura,
+                                               theta_max_deg=ANGULO_MAX_GRAUS,
+                                               theta_piso_deg=THETA_PISO_GRAUS,
+                                               prumo_m=(prumo_m_no_piso(g3) if tem_prumo else None))
                         alt3 = geo3d.AlturaCarga(g3, 0.5 * largura_m)
                         if args.altura_carga is None:
                             alt_g, fusao = criar_gancho(g3, pend, largura_m)
-                    except Exception as e:                       # noqa: BLE001
+                    except Exception as e:
                         print(f"[3D] reancoragem falhou: {e}")
                         pend, alt3, alt_g, fusao = None, None, None, None
                 hist.clear()
@@ -747,9 +805,10 @@ def main():
                 L_ema = None
                 off_cabo = None
                 vel_g = (0.0, 0.0)
-                if not hk:                                   # sem gancho novo: descarta o rastreador antigo
+                if not hk:
                     gancho.tracker, gancho.box = None, None
-                ic = Icada(prumo_px, c0, bb[3], largura_m, tem_prumo=tem_prumo, ja_icada=args.ja_icada)
+                ic = Icada(prumo_px, c0, bb[3], largura_m,
+                           tem_prumo=tem_prumo, ja_icada=args.ja_icada)
                 icada = ic.on
                 R_atual = 0.0
                 t_R = 0.0
@@ -791,3 +850,10 @@ def main():
         print(json.dumps(resumo, indent=2, ensure_ascii=False))
         if publisher and not publisher.close(resumo):
             print("[api] AVISO: entrega incompleta; confira alertas.json e logs locais.", flush=True)
+
+def g3_para_homografia(g3_, plano_, ponto_m):
+        """Converte (X,Y) do quadro 3D para coordenadas da homografia sem misturar dois sistemas."""
+        if g3_ is None or ponto_m is None:
+            return ponto_m
+        px, py = g3_.proj_h(float(ponto_m[0]), float(ponto_m[1]), 0.0)
+        return plano_.chao(px, py)

@@ -68,6 +68,9 @@ class Publisher:
                 raise RuntimeError(f'{path}: {failure}')
             time.sleep(0.15 * (2 ** i))
 
+    def snapshot(self, data: bytes):
+        return self._enqueue('snapshot', data)
+
     def frame(self, payload):
         with self.cv:
             if self.closing:
@@ -106,6 +109,16 @@ class Publisher:
             return False
         return self.finished and self.errors == 0
 
+    def _send_snapshot(self, data):
+        req = Request(
+            self.base_url + '/api/v1/snapshot?run_id=' + str(self.run_id),
+            data=data,
+            headers={'Content-Type': 'image/jpeg'},
+            method='POST',
+        )
+        with urlopen(req, timeout=self.timeout) as response:
+            return response.status
+
     def _copy_clip(self, path):
         source = Path(path)
         target = self.root / self.run_id / source.name
@@ -143,6 +156,8 @@ class Publisher:
             try:
                 if kind == 'clip':
                     self._copy_clip(payload)
+                elif kind == 'snapshot':
+                    self._send_snapshot(payload)
                 else:
                     key = 'event' if kind == 'alerts' else 'frame'
                     self._send(kind, {'run_id': self.run_id, key: payload}, attempts=1 if kind == 'telemetry' else None)

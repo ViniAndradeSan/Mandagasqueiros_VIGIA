@@ -271,3 +271,28 @@ def test_ao_vivo_timeout_de_abertura():
     with pytest.raises(ErroFonte):
         fonte.abrir()
     fonte.fechar()
+
+
+def test_stream_url_ignora_backend_dshow(monkeypatch):
+    chamada = {}
+
+    class CapturaURL:
+        def isOpened(self):
+            return True
+
+        def set(self, *_):
+            return True
+
+        def release(self):
+            pass
+
+    def fake_video_capture(valor, *args):
+        chamada["valor"] = valor
+        chamada["args"] = args
+        return CapturaURL()
+
+    monkeypatch.setattr("engine.source.cv2.VideoCapture", fake_video_capture)
+    fonte = FonteAoVivo("http://192.168.1.12:8080/video", backend="dshow")
+
+    assert fonte._nova_captura().isOpened()
+    assert chamada == {"valor": "http://192.168.1.12:8080/video", "args": ()}

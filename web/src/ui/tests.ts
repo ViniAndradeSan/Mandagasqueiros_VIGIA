@@ -19,7 +19,7 @@ const TEXTOS: Record<
     titulo: 'Carga perdida',
     curto: 'Sem altura, sem verde',
     explicacao:
-      'Se a carga sai do quadro ou o rastreador perde o objeto, não há altura confiável. O sistema assume “risco não avaliado” e nunca mostra verde.',
+      'Se a carga sai do quadro ou o rastreador perde o objeto, não há altura confiável. O sistema assume “risco não avaliado” e nunca mostra verde, e o clipe é gravado.',
   },
   fov: {
     titulo: 'Sem FOV calibrado',
@@ -74,7 +74,7 @@ function cenarioView(c: Cenario, t: number): FrameView {
       ...base,
       zonas: [],
       pessoas: [],
-      carga: null,
+      carga: [580, 110, 710, 235] as [number, number, number, number] | null,
       gancho: null,
       estado: 'indeterminate',
       nivel: 'none',
@@ -167,9 +167,9 @@ export async function montarTestes(raiz: HTMLElement): Promise<() => void> {
   raiz.innerHTML = `
     <section class="pagina-titulo shell">
       <div class="eyebrow">Testes</div>
-      <h1>O que foi medido — e o que não foi.</h1>
+      <h1>Regras e Métricas</h1>
       <p>
-        A seção A é uma <strong>simulação controlada</strong> para mostrar as regras do sistema.
+        A seção A é uma <strong>simulação controlada</strong> para mostrar as regras do sistema.<br> 
         A seção B traz os números dos relatórios reais, sem arredondar promessas.
       </p>
       <div class="aviso-sim"><span class="ponto grey"></span>Seção A · simulação controlada</div>
@@ -264,7 +264,7 @@ export async function montarTestes(raiz: HTMLElement): Promise<() => void> {
     if (f.estado === 'indeterminate' || f.nivel === 'none') {
       faixa.className = 'faixa grey';
       faixaTitulo.textContent = 'RISCO NÃO AVALIADO';
-      faixaSub.textContent = 'Carga perdida: sem altura confiável, não há verde.';
+      faixaSub.textContent = 'Carga perdida: sem altura confiável, clipe seria gravado. ';
       chave = 'grey';
     } else if (f.nivel === 'red') {
       faixa.className = 'faixa danger';

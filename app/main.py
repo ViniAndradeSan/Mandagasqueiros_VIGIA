@@ -2,7 +2,7 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, FileResponse
 from pathlib import Path
-from app.api.routes import health, runs, telemetry, alerts, metrics, evidence
+from app.api.routes import health, runs, telemetry, alerts, metrics, evidence, snapshot
 from app.services.state import StateService, NotFound, Conflict, CapacityExceeded
 
 
@@ -11,7 +11,7 @@ def create_app(store: StateService | None = None) -> FastAPI:
         description="Camada REST de comunicação do V.I.G.I.A. — MVP local",
         version="0.4.0")
     application.state.store = store if store is not None else StateService()
-    for module in (health, runs, telemetry, alerts, metrics, evidence):
+    for module in (health, runs, telemetry, alerts, metrics, evidence, snapshot):
         application.include_router(module.router, prefix="/api/v1")
 
     @application.exception_handler(NotFound)

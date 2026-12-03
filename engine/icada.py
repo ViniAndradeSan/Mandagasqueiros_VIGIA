@@ -26,7 +26,7 @@ class Icada:
         if len(self.hist) < 6 or t - self.hist[0][0] < APOIO_TEMPO_S:
             return None
         h = np.array(self.hist)
-        a, b = h[:3, 1:].mean(0), h[-3:, 1:].mean(0)
+        a, b = h[:3, 1:3].mean(0), h[-3:, 1:3].mean(0)
         dt = h[-3:, 0].mean() - h[:3, 0].mean()
         return float(np.linalg.norm(b - a) / max(dt, 1e-6))
 
@@ -50,7 +50,9 @@ class Icada:
         v3 = self._janela(t, pos_chao, z_cg)
         if v3 is not None and v3 < APOIO_VEL_MS and z_cg < APOIO_Z_EXTRA_M + 0.5 * self.largura_m:
             self.on, self.hist = False, []                      # a janela ja garante APOIO_TEMPO_S de carga parada e baixa
-            self.c0 = (cx, cy)                                  # novo ponto de repouso
-            self.prumo_px = [cx, by2 + self.off_y]
+            self.c0 = (cx, cy)                                  # novo ponto de repouso lateral
+            if not self.tem_prumo:
+                self.prumo_px = [cx, by2 + self.off_y]          # fallback antigo: sem clique, acompanha a carga
+            # Com clique manual, prumo_px/F permanecem fixos em [x, y] e nao mudam ao apoiar a carga.
             return False, True
         return self.on, False

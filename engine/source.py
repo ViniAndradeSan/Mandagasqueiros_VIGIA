@@ -281,7 +281,11 @@ class FonteAoVivo(Fonte):
         if self._capture_factory is not None:
             cap = self._capture_factory()
         else:
-            api = _BACKENDS[self._backend]
+            # DSHOW/MSMF/V4L2 são backends de dispositivos locais. Uma URL HTTP/RTSP
+            # precisa de CAP_ANY (FFmpeg/GStreamer); forçar DSHOW tenta interpretar
+            # a URL como nome de dispositivo e falha antes de conectar ao stream.
+            valor_url = isinstance(self.valor, str) and bool(_URL_RE.match(self.valor))
+            api = cv2.CAP_ANY if valor_url else _BACKENDS[self._backend]
             cap = (cv2.VideoCapture(self.valor) if api == cv2.CAP_ANY
                    else cv2.VideoCapture(self.valor, api))
         if not cap.isOpened():

@@ -66,8 +66,8 @@ export function montarCamera(
           <div class="stage" id="stage" style="aspect-ratio:${replayMode ? `${dados!.meta.w} / ${dados!.meta.h}` : `${cam.live_w ?? 640} / ${cam.live_h ?? 480}`}">
             ${
               replayMode
-                ? '<video id="video" muted playsinline autoplay preload="auto" aria-label="Vídeo da câmera"></video>'
-                : '<div class="live-bg" aria-hidden="true"></div>'
+                ? '<video id="video" muted playsinline autoplay controls preload="auto" aria-label="Vídeo da câmera"></video>'
+                : '<div class="live-bg"><img id="live-snapshot" alt="Vídeo ao vivo" /><div class="live-bg-grid"></div></div>'
             }
             <canvas id="canvas" aria-label="Sobreposição de zonas e pessoas"></canvas>
             ${
@@ -79,7 +79,6 @@ export function montarCamera(
             <div class="stage-msg" id="stage-msg" hidden>
               <div class="titulo" id="msg-titulo"></div>
               <p id="msg-texto"></p>
-              <button class="btn primario" id="btn-iniciar" hidden>Iniciar</button>
               <div class="dica" id="msg-dica"></div>
             </div>
           </div>
@@ -146,6 +145,7 @@ export function montarCamera(
   const canvas = q<HTMLCanvasElement>('#canvas', raiz);
   const ctx = canvas.getContext('2d');
   const video = raiz.querySelector<HTMLVideoElement>('#video');
+  const liveSnapshot = raiz.querySelector<HTMLImageElement>('#live-snapshot');
   const faixa = q<HTMLDivElement>('#faixa', raiz);
   const faixaTitulo = q<HTMLElement>('#faixa-titulo', raiz);
   const faixaSub = q<HTMLElement>('#faixa-sub', raiz);
@@ -155,7 +155,6 @@ export function montarCamera(
   const msgTitulo = q<HTMLElement>('#msg-titulo', raiz);
   const msgTexto = q<HTMLElement>('#msg-texto', raiz);
   const msgDica = q<HTMLElement>('#msg-dica', raiz);
-  const btnIniciar = q<HTMLButtonElement>('#btn-iniciar', raiz);
   const bannerFov = q<HTMLElement>('#banner-fov', raiz);
   const fovTxt = q<HTMLElement>('#fov-txt', raiz);
   const cBessoas = q<HTMLElement>('#c-pessoas', raiz);
@@ -208,18 +207,15 @@ export function montarCamera(
     titulo: string,
     texto: string,
     dica = '',
-    comBotao = false,
   ): void {
     msg.hidden = false;
     msgTitulo.textContent = titulo;
     msgTexto.textContent = texto;
     msgDica.textContent = dica;
-    btnIniciar.hidden = !comBotao;
   }
 
   function esconderMsg(): void {
     msg.hidden = true;
-    btnIniciar.hidden = true;
   }
 
   function atualizarFov(f: FrameView | null): void {
@@ -438,7 +434,6 @@ export function montarCamera(
 
     const eventos = {
       onFrame(view: FrameView, tms: number) {
-        esconderMsg();
         pintar(view, tms);
         checarAlertasReplay(tms);
       },
@@ -447,17 +442,13 @@ export function montarCamera(
       },
       onBloqueado(bloqueado: boolean) {
         if (bloqueado) {
-          mostrarMsg(
-            'PRONTO PARA REPRODUZIR',
-            'O navegador bloqueou o autoplay. Toque para começar a reprodução.',
-            'O vídeo continua sem áudio e sem sair do site.',
-            true,
-          );
+          esconderMsg();
         } else {
           esconderMsg();
         }
       },
       onPlaying(playing: boolean) {
+        if (playing) esconderMsg();
         if (tech && frameAtual) tech.atualizar(frameAtual, tAtual, playing);
       },
       onErro(mensagem: string) {
@@ -499,18 +490,6 @@ export function montarCamera(
       if (frameAtual) desenhar(ctx!, frameAtual, tecnico);
     });
 
-    btnIniciar.addEventListener('click', () => {
-      pausadoManual = false;
-      void replay?.play();
-    });
-
-    const observador = new ResizeObserver(() => {
-      if (frameAtual) {
-        ajustarCanvas(canvas, frameAtual);
-        desenhar(ctx!, frameAtual, tecnico);
-      }
-    });
-    observador.observe(stage);
     reiniciarAlertasReplay(inicioS * 1000);
     void replay.start();
 
@@ -530,13 +509,14 @@ export function montarCamera(
 
     return () => {
       document.removeEventListener('visibilitychange', aoVisibilidade);
-      observador.disconnect();
       replay?.destroy();
     };
   }
 
   // ---------------- ao vivo ----------------
   if (liveMode) {
+    let snapshotTimer = 0;
+
     const eventos: LiveEventos = {
       onFrame(view, info) {
         if (!view) {
@@ -563,6 +543,11 @@ export function montarCamera(
           return;
         }
         esconderMsg();
+        if (view.snapshot_url && liveSnapshot) {
+          liveSnapshot.onload = () => { canvas.style.opacity = '0'; };
+          liveSnapshot.onerror = () => { canvas.style.opacity = '1'; };
+          liveSnapshot.src = `${view.snapshot_url}${view.snapshot_url.includes('?') ? '&' : '?'}t=${Date.now()}`;
+        }
         if (view.w && view.h) {
           stage.style.aspectRatio = `${view.w} / ${view.h}`;
           stage.classList.toggle('retrato', view.h > view.w);
@@ -592,6 +577,21 @@ export function montarCamera(
         eventos,
       );
       void (live as LocalLiveSource).start();
+      snapshotTimer = window.setInterval(async () => {
+        if (!liveSnapshot) return;
+        try {
+          const rr = await fetch('/api/v1/runs', { cache: 'no-store' });
+          if (!rr.ok) return;
+          const runs = await rr.json() as Array<{ camera_id: string; run_id: string; finished_at?: string | null }>;
+          const run = runs.find((r) => r.camera_id === (cam.camera_id ?? 'mesa-ao-vivo') && !r.finished_at);
+          if (!run) return;
+          liveSnapshot.onload = () => { canvas.style.opacity = '0'; };
+          liveSnapshot.onerror = () => { canvas.style.opacity = '1'; };
+          liveSnapshot.src = `/api/v1/snapshot?run_id=${encodeURIComponent(run.run_id)}&t=${Date.now()}`;
+        } catch {
+          canvas.style.opacity = '1';
+        }
+      }, 500);
     } else {
       live = new CloudLiveSource(eventos);
       (live as CloudLiveSource).start();
@@ -603,6 +603,7 @@ export function montarCamera(
       'O cartão só fica AO VIVO quando chega telemetria nova.',
     );
     return () => {
+      if (snapshotTimer) window.clearInterval(snapshotTimer);
       live?.destroy();
     };
   }

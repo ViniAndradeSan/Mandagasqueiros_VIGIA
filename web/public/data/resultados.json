@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-02T14:20:13+00:00",
+  "gerado_em": "2026-12-03T03:12:45+00:00",
   "itens": [
     {
       "rotulo": "Erro de altura no transporte",
@@ -20,9 +20,9 @@
       "aceito": true
     },
     {
-      "rotulo": "Offshore · falso positivo",
-      "valor": "0",
-      "detalhe": "Cena sem alerta, como esperado; 903 frames processados.",
+      "rotulo": "Offshore · corrida validada",
+      "valor": "0 alertas",
+      "detalhe": "1080 frames processados com prumo manual válido; nenhuma intrusão registrada.",
       "aceito": true
     },
     {

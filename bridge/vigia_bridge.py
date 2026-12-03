@@ -266,16 +266,50 @@ class Clipes:
             print("ponte: clipe indisponível após 10 tentativas:", event_id[:8])
 
 
+class Snapshots:
+    """Publica a imagem processada da execução local no Blob da Vercel."""
+
+    def __init__(self, token: str, snapshot_url: str):
+        self.token = token
+        self.snapshot_url = snapshot_url
+        self.url_publica: str | None = None
+        self.ultima = b""
+
+    def atualizar(self, run_id: str) -> str | None:
+        status, dados = get_bytes(
+            f"{API}/snapshot?" + urllib.parse.urlencode({"run_id": run_id}),
+        )
+        if status != 200 or not dados or dados == self.ultima:
+            return self.url_publica
+        self.ultima = dados
+        upload_id = f"live-{run_id[:12]}"
+        st, resp = post_bytes(
+            f"{self.snapshot_url}?id={urllib.parse.quote(upload_id)}",
+            self.token,
+            dados,
+        )
+        if st != 200:
+            print("ponte: snapshot", st, resp[:120])
+            return self.url_publica
+        try:
+            body = json.loads(resp)
+            self.url_publica = body.get("url")
+        except Exception:
+            self.url_publica = None
+        return self.url_publica
+
+
 def main() -> None:
+    global API
     ap = argparse.ArgumentParser()
     ap.add_argument("--cam", default="mesa-ao-vivo")
     ap.add_argument("--w", type=int, required=True)
     ap.add_argument("--h", type=int, required=True)
     ap.add_argument("--hz", type=float, default=2.0)
+    ap.add_argument("--snapshot-url", default=os.environ.get("VIGIA_SNAPSHOT_URL", ""))
     ap.add_argument("--api", default=API)
     a = ap.parse_args()
 
-    global API
     API = a.api.rstrip("/")
 
     url = os.environ.get("VIGIA_INGEST_URL", "").strip()
@@ -291,6 +325,9 @@ def main() -> None:
     if not clipes:
         print("ponte: sem URL de clipe; alertas ficam sem botão de clipe")
 
+    snap_url = a.snapshot_url.strip() or os.environ.get("VIGIA_SNAPSHOT_URL", "").strip()
+    snapshots = Snapshots(token, snap_url) if snap_url else None
+
     vistos: set[str] = set()
     run = None
     print(f"ponte: {API} -> {url} · cam={a.cam} · {a.w}x{a.h} · {a.hz} Hz")
@@ -302,11 +339,15 @@ def main() -> None:
             if run:
                 rid = run["run_id"]
                 lt = get_json("telemetry/latest", run_id=rid)
+                snapshot_url_publica = snapshots.atualizar(rid) if snapshots else None
                 corpo: dict = {"run_id": rid, "cam": a.cam, "alertas": []}
                 if not lt.get("stale") and not lt.get("run_finished"):
                     tele = lt.get("telemetry") or {}
                     if tele.get("frame"):
-                        corpo["frame"] = para_view(tele["frame"], a.w, a.h)
+                        view = para_view(tele["frame"], a.w, a.h)
+                        if snapshot_url_publica:
+                            view["snapshot_url"] = snapshot_url_publica
+                        corpo["frame"] = view
 
                 for rec in get_json("alerts", run_id=rid, limit=20):
                     eid = rec.get("event_id")
@@ -330,6 +371,9 @@ def main() -> None:
                     status, resp = post_json(url, token, corpo)
                     if status != 200:
                         print("ponte: ingest", status, resp[:160])
+
+                if snapshots and not lt.get("stale"):
+                    snapshots.atualizar(rid)
 
                 if lt.get("run_finished"):
                     run = None

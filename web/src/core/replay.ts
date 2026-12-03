@@ -100,14 +100,17 @@ export class ReplaySource {
     this.agendar();
   }
 
-  async play(): Promise<void> {
+  async play(): Promise<boolean> {
     try {
       await this.video.play();
       this.eventos.onBloqueado(false);
+      this.agendar();
+      return true;
     } catch {
       this.eventos.onBloqueado(true);
+      this.agendar();
+      return false;
     }
-    this.agendar();
   }
 
   pause(): void {

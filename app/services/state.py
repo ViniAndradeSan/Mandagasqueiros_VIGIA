@@ -31,6 +31,7 @@ def utc_now() -> datetime:
 class RunState:
     info: RunInfo
     latest: TelemetryRecord | None = None
+    latest_snapshot: bytes | None = None
     latest_monotonic: float | None = None
     alerts: dict[UUID, AlertRecord] = field(default_factory=dict)
     alert_by_frame: dict[int, UUID] = field(default_factory=dict)
@@ -115,6 +116,19 @@ class StateService:
             run.latest = record.model_copy(deep=True)
             run.latest_monotonic = self._clock()
             return record
+
+    def ingest_snapshot(self, run_id: UUID, data: bytes) -> None:
+        with self._lock:
+            run = self._get(run_id)
+            self._require_open(run)
+            run.latest_snapshot = data
+
+    def get_snapshot(self, run_id: UUID) -> bytes:
+        with self._lock:
+            run = self._get(run_id)
+            if not run.latest_snapshot:
+                raise NotFound("nenhum snapshot recebido")
+            return run.latest_snapshot
 
     def latest(self, run_id: UUID) -> LatestTelemetry:
         with self._lock:

@@ -1,6 +1,7 @@
 @echo off
 cd /d "%~dp0"
 set "VIGIA_API_URL=http://127.0.0.1:8000"
+set "VIGIA_CAMERA_ID=mesa-ao-vivo"
 if not exist "saida\demo-api" mkdir "saida\demo-api"
 
 rem Uso opcional com camera ao vivo:
@@ -12,7 +13,7 @@ if "%~1"=="" goto arquivo
 set "CALIB=celular-hotel"
 if not "%~2"=="" set "CALIB=%~2"
 echo [camera] fonte=%~1 calibracao=%CALIB%
-python demo_integrada_v3.py --video "%~1" --fonte camera --calib-nome "%CALIB%" --modelo yolo26n.pt --reusar-calib --largura-carga 0.6 --saida saida/demo-api --dump
+python demo_integrada_v3.py --video "%~1" --fonte camera --calib-nome "%CALIB%" --modelo yolo26n.pt --reusar-calib --largura-carga 0.6 --saida saida/demo-api --dump --api-url "http://127.0.0.1:8000" --camera-id mesa-ao-vivo
 goto :eof
 
 :arquivo

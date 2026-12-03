@@ -1,0 +1,37 @@
+{
+  "video": "cam-offshore.mp4",
+  "frames": 280,
+  "alertas_criticos": 0,
+  "fps_medio": 8.6,
+  "pct_indeterminado": 5.0,
+  "pct_aproximado": 0.0,
+  "angulo_max_observado_deg": 4.8,
+  "cobertura_balanco_pct": 100.0,
+  "escala_px_por_m": 40.4,
+  "escala_fonte": "homography_local_scale",
+  "modelo": "yolo26n.pt",
+  "imgsz": 928,
+  "largura_carga_m": 1.5,
+  "profundidade": {
+    "metodo": "prumo+escala",
+    "pct_fusao_escala": 0.0,
+    "pct_prumo_congelado": 0.0,
+    "pct_escala_descartada": 90.7,
+    "erro_altura_admitido_m": 0.1,
+    "erro_altura_medio_m": 0.1,
+    "pct_altura_por_gancho": 0.0
+  },
+  "fov": {
+    "graus": 70.0,
+    "fonte": "confirmado",
+    "calibrado": true,
+    "incerteza_graus": 2.0,
+    "aviso": null,
+    "nota": null,
+    "foco_diverge_pct": 25.1
+  },
+  "zona_conservadora": {
+    "margem_media_m": 0.2,
+    "margem_max_m": 0.2
+  }
+}

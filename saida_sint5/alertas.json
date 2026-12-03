@@ -1,0 +1,40 @@
+[
+  {
+    "frame_id": 279,
+    "timestamp_ms": 9300,
+    "person_ids": [
+      4
+    ],
+    "level": "red",
+    "assessment": "geo3d_pendulum",
+    "approximate": false,
+    "scale": {
+      "person_height_px": 151.0,
+      "source": "homography_local_scale"
+    },
+    "swing_radius_m": 0.13,
+    "load_moving": false,
+    "unassessed_people": 0,
+    "signals": [],
+    "clip": "saida_sint5\\clipes\\alerta_01_t9.3s.mp4"
+  },
+  {
+    "frame_id": 639,
+    "timestamp_ms": 21300,
+    "person_ids": [
+      10
+    ],
+    "level": "red",
+    "assessment": "geo3d_pendulum",
+    "approximate": false,
+    "scale": {
+      "person_height_px": 151.9,
+      "source": "homography_local_scale"
+    },
+    "swing_radius_m": 0.13,
+    "load_moving": false,
+    "unassessed_people": 0,
+    "signals": [],
+    "clip": "saida_sint5\\clipes\\alerta_02_t21.3s.mp4"
+  }
+]

@@ -105,10 +105,13 @@ export async function montarHub(raiz: HTMLElement): Promise<() => void> {
   raiz.innerHTML = `
     <section class="hero shell">
       <div class="eyebrow">V.I.G.I.A. · demonstração</div>
-      <h1>Segurança de içamento, <em>verificada a cada quadro.</em></h1>
+      <h1>Supervisionar<br>
+       Sinalizar<br>
+       Isolar<br>
+        <em>Demo Day 2026.</em></h1>
       <p class="lead">
         Visão computacional estima a altura da carga, reconstrói o volume de risco em 3D
-        e avisa quando alguém entra na zona de queda. <strong>Sem login, sem instalar nada.</strong>
+        e avisa quando alguém entra na zona de queda. 
       </p>
       <div class="legenda" aria-label="Legenda de estados">
         <span><i class="ponto green"></i>Monitorando</span>

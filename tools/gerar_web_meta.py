@@ -25,10 +25,10 @@ CAMERAS = [
     {
         "id": "cam-offshore",
         "nome": "Operação offshore",
-        "local": "Conves de carga · cena sintética",
+        "local": "Conves de carga · replay validado",
         "modo": "replay",
         "dados": "data/cam-offshore.json",
-        "startAt_s": 7,
+        "startAt_s": 6,
         "selo": "REPRODUÇÃO",
     },
     {
@@ -63,9 +63,9 @@ RESULTADOS = [
         "aceito": True,
     },
     {
-        "rotulo": "Offshore · falso positivo",
-        "valor": "0",
-        "detalhe": "Cena sem alerta, como esperado; 903 frames processados.",
+        "rotulo": "Offshore · corrida validada",
+        "valor": "0 alertas",
+        "detalhe": "1080 frames processados com prumo manual válido; nenhuma intrusão registrada.",
         "aceito": True,
     },
     {

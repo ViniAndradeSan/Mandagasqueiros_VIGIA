@@ -1,7 +1,7 @@
 {
-  "video": "C:/Users/vinic/Downloads/Mandagasqueiros_VIGIA/sintetico(1).mp4",
-  "modelo": "yolo26n.pt",
-  "imgsz": "480",
+  "video": "C:/Users/vinic/Downloads/Mandagasqueiros_VIGIA/web/public/media/cam-offshore.mp4",
+  "modelo": "yolo26s.pt",
+  "imgsz": "640",
   "device": "auto",
   "fonte_modo": "Arquivo",
   "calib_nome": "",
@@ -20,7 +20,7 @@
     "grade": false,
     "mov": false,
     "icada": false,
-    "dump": false,
+    "dump": true,
     "cliente": true
   }
 }

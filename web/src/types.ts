@@ -112,6 +112,7 @@ export interface FrameView {
   tec: TecLeituras;
   fov: FovInfo;
   semImagem: boolean;
+  snapshot_url?: string | null;
   idade_s?: number | null;
 }
 

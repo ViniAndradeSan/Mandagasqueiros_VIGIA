@@ -17,7 +17,7 @@ app.innerHTML = `
     <div class="shell topbar-in">
       <a class="brand" href="#/" aria-label="V.I.G.I.A. — início">
         <span class="marca" aria-hidden="true">◈</span>
-        <span>V.I.G.I.A.<small>VISÃO PARA IÇAMENTO</small></span>
+        <span>V.I.G.I.A.<small>Visão Inteligente para Gestão de Içamento e Alertas</small></span>
       </a>
       <nav class="nav" aria-label="Navegação principal">
         <a href="#/" data-nav="cams">Câmeras</a>

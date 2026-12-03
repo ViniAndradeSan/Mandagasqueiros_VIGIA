@@ -4,6 +4,7 @@ interface CorpoIngest {
   run_id?: unknown;
   cam?: unknown;
   frame?: Record<string, unknown> | null;
+  snapshot_url?: unknown;
   alertas?: unknown;
 }
 
@@ -33,9 +34,21 @@ export async function POST(req: Request): Promise<Response> {
 
   try {
     if (b.frame && typeof b.frame === 'object') {
+      const snapshotUrl =
+        typeof b.snapshot_url === 'string'
+          ? b.snapshot_url
+          : typeof (b.frame as { snapshot_url?: unknown }).snapshot_url === 'string'
+          ? (b.frame as { snapshot_url: string }).snapshot_url
+          : null;
       await redis.set(
         'live:frame',
-        { ...b.frame, recebido_ms: agora, run_id: runId, cam },
+        {
+          ...b.frame,
+          recebido_ms: agora,
+          run_id: runId,
+          cam,
+          ...(snapshotUrl ? { snapshot_url: snapshotUrl } : {}),
+        },
         { ex: 15 },
       );
     }

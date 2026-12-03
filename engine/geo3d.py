@@ -126,9 +126,16 @@ def _proj_h(self, X, Y, h):
     return float(self.K[0, 0] * Pc[0] / Pc[2] + self.cx), float(self.K[1, 1] * Pc[1] / Pc[2] + self.cy)
 
 
-def _definir_prumo(self, bbox0, z_cg0):
-    """Carga em repouso no quadro de calibracao: guarda o ponto do chao (F) sob o centro dela e a altura do centro."""
+def _definir_prumo(self, bbox0, z_cg0, F=None):
+    """Carga em repouso no quadro de calibracao: guarda o ponto do chao sob o centro dela.
+
+    Quando F for fornecido em metros, ele vem do ponto manual ou da homografia clicada pelo usuario
+    e tem prioridade. Derivar F da caixa da carga funciona apenas como fallback.
+    """
     cx, cy = (bbox0[0] + bbox0[2]) / 2.0, (bbox0[1] + bbox0[3]) / 2.0
+    if F is not None:
+        self.F, self.z_cg0 = (float(F[0]), float(F[1])), float(z_cg0)
+        return True
     zc = self.zc_por_altura(cx, cy, z_cg0)
     if not zc or zc <= 0:
         return False
@@ -423,10 +430,11 @@ class Pendulo3D:
     Raio de balanco R = L sin(a): so cresce se ela esta de fato balancando."""
 
     def __init__(self, g3, bbox0, hook0, z_cg0, altura_ponte=None, L_padrao=4.0, erro_altura=0.3,
-                 theta_max_deg=20.0, theta_piso_deg=2.0, janela_s=0.6, tau_theta=0.15, tau_pivo=0.6, tau_vies=4.0):
+                 theta_max_deg=20.0, theta_piso_deg=2.0, janela_s=0.6, tau_theta=0.15, tau_pivo=0.6, tau_vies=4.0,
+                 prumo_m=None):
         self.g3, self.Hp, self.L_padrao, self.erro_h = g3, altura_ponte, L_padrao, erro_altura
         self.th_max, self.th_piso, self.janela = math.radians(theta_max_deg), math.radians(theta_piso_deg), janela_s
-        self.pronto = g3.definir_prumo(bbox0, z_cg0)
+        self.pronto = g3.definir_prumo(bbox0, z_cg0, F=prumo_m)
         self.S = None
         if self.pronto and hook0 is not None:
             hh, _ = g3.altura_no_prumo(hook0[0], hook0[1])

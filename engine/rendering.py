@@ -56,7 +56,7 @@ def desenhar_pessoa(frame, p, nivel, dur, tecnico=True):
         cv2.rectangle(frame, (x1, y1 - 6), (x1 + int((x2 - x1) * frac), y1 - 2), C_VERMELHO, -1)
 
 
-def desenhar_carga_cabo(frame, box, hook, angulo, aprox, trilha, chao_px, tecnico=True):
+def desenhar_carga_cabo(frame, box, hook, angulo, aprox, trilha, chao_px, tecnico=True, prumo_px=None):
     x1, y1, x2, y2 = map(int, box)
     cx = (x1 + x2) // 2
     if tecnico and len(trilha) > 1:
@@ -80,6 +80,12 @@ def desenhar_carga_cabo(frame, box, hook, angulo, aprox, trilha, chao_px, tecnic
             texto(frame, f"{angulo:.1f} deg", (hx + 8, hy + 18), cor, 0.5, 1)
     elif aprox:
         texto(frame, "GANCHO FORA - APROXIMADO", (x1, y2 + 18), C_AMARELO, 0.5, 1)
+    if prumo_px is not None:
+        px, py = int(prumo_px[0]), int(prumo_px[1])
+        linha_tracejada(frame, (cx, y2), (px, py), C_CIANO)
+        cv2.circle(frame, (px, py), 9, C_VERMELHO, 2, cv2.LINE_AA)
+        cv2.circle(frame, (px, py), 3, C_VERDE, -1, cv2.LINE_AA)
+        texto(frame, f"PRUMO {px},{py}", (px + 12, py - 10), C_VERDE, 0.5, 2)
 
 
 def desenhar_hud(frame, estado, cor_estado, info, sinais, fps, gravando, n_alertas, tecnico=True, aviso=None):

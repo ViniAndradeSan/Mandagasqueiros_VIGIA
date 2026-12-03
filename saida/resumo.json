@@ -1,36 +1,37 @@
 {
-  "video": "sintetico_2.mp4",
+  "video": "cam-offshore.mp4",
   "frames": 1080,
-  "alertas_criticos": 2,
-  "fps_medio": 6.4,
+  "alertas_criticos": 0,
+  "fps_medio": 7.3,
   "pct_indeterminado": 0.0,
   "pct_aproximado": 0.0,
-  "angulo_max_observado_deg": 16.4,
+  "angulo_max_observado_deg": 8.9,
   "cobertura_balanco_pct": 100.0,
-  "escala_px_por_m": 104.5,
+  "escala_px_por_m": 70.0,
   "escala_fonte": "homography_local_scale",
-  "modelo": "yolo26n.pt",
-  "imgsz": 480,
+  "modelo": "yolo26s.pt",
+  "imgsz": 640,
   "largura_carga_m": 0.6,
   "profundidade": {
     "metodo": "prumo+escala",
-    "pct_fusao_escala": 0.0,
-    "pct_prumo_congelado": 74.0,
-    "pct_escala_descartada": 87.1,
+    "pct_fusao_escala": 70.8,
+    "pct_prumo_congelado": 0.0,
+    "pct_escala_descartada": 0.2,
     "erro_altura_admitido_m": 0.1,
     "erro_altura_medio_m": 0.1,
-    "pct_altura_por_gancho": 87.7
+    "pct_altura_por_gancho": 0.0
   },
   "fov": {
     "graus": 70.0,
     "fonte": "manual",
     "calibrado": false,
-    "incerteza_graus": 7.5,
-    "aviso": "FOV NAO CALIBRADO (70 graus, valor informado/padrao; sem lente.json nem GeoCalib); foco da lente (1371 px) difere 24% do estimado pela homografia (1042 px). Delimitacao aproximada e conservadora: pode gerar alarmes adicionais e NAO garante cobertura integral da area de risco.",
-    "foco_diverge_pct": 24.0
+    "incerteza_graus": 10.0,
+    "aviso": "FOV NAO CALIBRADO (70 graus, valor informado/padrao; sem tabuleiro nem confirmacao). Delimitacao aproximada e conservadora: pode gerar alarmes adicionais e NAO garante cobertura integral da area de risco.",
+    "nota": null,
+    "foco_diverge_pct": 121.2
   },
   "zona_conservadora": {
-    "margem_media_m": 1.21,
+    "margem_media_m": 1.04,
     "margem_max_m": 1.5
   }
 }
