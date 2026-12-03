@@ -143,7 +143,7 @@ GET /api/v1/snapshot?run_id=RUN_ID
 
 O cartão local atualiza a imagem e mantém as caixas, zonas e telemetria desenhadas sobre ela.
 
-    ## Método 2 — Ao vivo via Vercel
+## Método 2 — Ao vivo via Vercel
 
     Use este método para permitir que celulares ou computadores externos vejam o estado ao vivo sem instalar o motor no servidor.
 
