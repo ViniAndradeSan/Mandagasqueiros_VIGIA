@@ -1,12 +1,36 @@
 import { Redis } from '@upstash/redis';
 
-const url =
-  process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL ?? '';
-const token =
-  process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN ?? '';
+function limparEnv(nome: string): string {
+  const bruto = process.env[nome]?.trim() ?? '';
+  let valor = bruto;
 
-if (!url || !token) {
-  console.error('[vigia] Redis sem URL/token: configure UPSTASH_* ou KV_REST_API_*.');
+  // Aceita entradas exportadas como "NOME=https://..." ou com aspas.
+  if (valor.startsWith(`${nome}=`)) {
+    valor = valor.slice(nome.length + 1).trim();
+  }
+  if (
+    (valor.startsWith('"') && valor.endsWith('"')) ||
+    (valor.startsWith("'") && valor.endsWith("'"))
+  ) {
+    valor = valor.slice(1, -1).trim();
+  }
+  return valor;
+}
+
+const url =
+  limparEnv('KV_REST_API_URL') ||
+  limparEnv('UPSTASH_REDIS_REST_URL') ||
+  '';
+const token =
+  limparEnv('KV_REST_API_TOKEN') ||
+  limparEnv('UPSTASH_REDIS_REST_TOKEN') ||
+  '';
+
+if (!url.startsWith('https://')) {
+  throw new Error('Redis inválido: use KV_REST_API_URL/UPSTASH_REDIS_REST_URL com URL HTTPS REST');
+}
+if (!token) {
+  throw new Error('Redis inválido: token REST ausente');
 }
 
 export const redis = new Redis({ url, token });
